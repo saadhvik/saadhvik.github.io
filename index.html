@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saadhvik Muddana</title>
+<meta name="claude:search" content="A one-page personal portfolio for an AI and machine learning engineer, laid out like a printed editorial dossier. Visitors scan headline results, open case-study drawers filtered by theme, read working principles and a career ledger, copy an email address, and print a two-page résumé. Warm paper ground, serif headlines, monospace figures, a light and dark reading mode.">
+<meta name="description" content="Venkata Krishna Saadhvik Muddana: AI engineer. LLM agents, retrieval and model compression, each measured on held-out data.">
+<link rel="canonical" href="https://saadhvik.github.io/">
+<meta name="author" content="Venkata Krishna Saadhvik Muddana">
+<meta name="keywords" content="AI Engineer, Machine Learning Engineer, LLM, RAG, LangGraph, agents, retrieval, PyTorch, MLOps, University of Cincinnati, new grad 2027">
+<meta name="theme-color" content="#1B4332">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://saadhvik.github.io/">
+<meta property="og:title" content="Saadhvik Muddana, AI Engineer">
+<meta property="og:description" content="AI systems that state their error rate and hold it on unseen data: a 0.097% certified false-approval bound, 0 unauthorized agent actions in 100 adversarial tickets, +47% nDCG@10.">
+<meta property="og:image" content="https://saadhvik.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Saadhvik Muddana, AI Engineer: four measured results">
+<meta property="profile:first_name" content="Venkata Krishna Saadhvik">
+<meta property="profile:last_name" content="Muddana">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Saadhvik Muddana, AI Engineer">
+<meta name="twitter:description" content="LLM agents, retrieval and small fast models, each measured on held-out data.">
+<meta name="twitter:image" content="https://saadhvik.github.io/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Venkata Krishna Saadhvik Muddana","alternateName":"Saadhvik Muddana","jobTitle":"AI Engineer","url":"https://saadhvik.github.io/","email":"mailto:muddanvk@mail.uc.edu","address":{"@type":"PostalAddress","addressLocality":"Cincinnati","addressRegion":"OH","addressCountry":"US"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Cincinnati"},{"@type":"CollegeOrUniversity","name":"SRM University AP"}],"knowsAbout":["Large language models","Retrieval-augmented generation","LLM agents","Information retrieval","Model compression","Machine learning evaluation","Data engineering"],"sameAs":["https://www.linkedin.com/in/venkatakrishnasaadhvikmuddana","https://github.com/saadhvik"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a candidate file a hiring manager reads in seconds, written like a memo
+   IDEA   an archival dossier: ruled ledger, audited figures, case files that open
+   PICTURE the proof strip of four measured results, then the case-file ledger
+   COLOUR paper #F8F7F4, charcoal ink, hairline #E2DFD7, one racing green accent; obsidian at night
+   TYPE   Newsreader display + Inter text + IBM Plex Mono for figures and labels
+   LAYOUT 12-column grid, sticky index rail on wide screens, everything stacks under 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#F8F7F4,#111211);--panel:light-dark(#FFFFFF,#181a18);
+--ink:light-dark(#161615,#ECEAE4);--ink2:light-dark(#575652,#A9A69E);
+--rule:light-dark(#E2DFD7,#2B2D2A);--acc:light-dark(#1B4332,#8CC5A5);--accbg:light-dark(#1B4332,#8CC5A5);--accink:light-dark(#F8F7F4,#111211);
+--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+--ease:cubic-bezier(.2,0,0,1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px;transition:text-decoration-color 180ms var(--ease)}
+a:hover{text-decoration-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0 0 1em;max-width:65ch}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ink);font:500 14px var(--sans);text-decoration:none;transition:background 180ms var(--ease),color 180ms var(--ease)}
+.btn.pri{background:var(--accbg);border-color:var(--accbg);color:var(--accink)}
+.btn.pri:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.sec:hover{background:var(--ink);color:var(--bg)}
+/* nav */
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid var(--rule)}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.who{display:flex;flex-direction:column;line-height:1.25}
+.who b{font:500 18px var(--serif);letter-spacing:-.01em}
+.status{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:11.5px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
+nav.links{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav.links a{text-decoration:none;font-size:14px;color:var(--ink2);padding:10px 0;border-bottom:1px solid transparent}
+nav.links a:hover{color:var(--ink);border-color:var(--ink)}
+.tool{display:flex;gap:8px;align-items:center}
+.icon{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--rule)}
+.icon:hover{border-color:var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-block:clamp(36px,6vw,80px) 32px}
+.hero .lede{grid-column:1/span 8}
+.hero aside{grid-column:10/span 3;border-left:1px solid var(--rule);padding-left:20px;align-self:end;font-size:14px;color:var(--ink2)}
+.hero aside dt{color:var(--ink)}
+.hero aside dd{margin:0 0 12px}
+.eyebrow{color:var(--ink2);margin-bottom:20px}
+.hero h1{font-size:clamp(36px,5.4vw,64px);margin-bottom:22px}
+.sub{font-size:18px;color:var(--ink2)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.proof div{padding:20px 20px 22px 0;border-right:1px solid var(--rule)}
+.proof div+div{padding-left:20px}
+.proof div:last-child{border-right:0}
+.proof strong{display:block;font:400 clamp(32px,4vw,48px)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;margin-bottom:10px}
+.proof span{display:block;font-size:14px;color:var(--ink2);line-height:1.45}
+.proof em{font-style:normal;color:var(--ink)}
+/* sections */
+section.blk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-block:clamp(48px,6vw,88px);border-top:1px solid var(--rule)}
+.rail{grid-column:1/span 3}
+.rail .stick{position:sticky;top:92px}
+.rail h2{font-size:clamp(28px,3vw,38px);margin:10px 0 14px}
+.rail p{font-size:14.5px;color:var(--ink2)}
+.body{grid-column:4/span 9}
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{min-height:40px;padding:0 14px;border:1px solid var(--rule);font-size:14px;color:var(--ink2);transition:all 160ms var(--ease)}
+.filters button:hover{border-color:var(--ink);color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.count{color:var(--ink2);margin-left:auto;align-self:center}
+/* case files */
+.case{border-top:1px solid var(--ink)}
+.case:last-child{border-bottom:1px solid var(--rule)}
+.case[hidden]{display:none}
+.chead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;width:100%;text-align:left;padding:22px 0}
+.chead .meta{grid-column:1/-1;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 18px}
+.chead h3{font-size:clamp(22px,2.4vw,28px)}
+.chead .out{grid-column:1;color:var(--ink2);font-size:15px;max-width:70ch}
+.chead .tog{grid-row:2/span 2;grid-column:2;align-self:start;color:var(--acc);white-space:nowrap}
+.chead:hover h3{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:5px;text-decoration-thickness:1px}
+.drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows 240ms var(--ease)}
+.case.open .drawer{grid-template-rows:1fr}
+.drawer>div{overflow:hidden}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;padding-bottom:8px}
+.part{border-top:1px solid var(--rule);padding:16px 0 6px}
+.part h4{margin:0 0 8px;font-weight:500}
+.part p,.part li{font-size:15px}
+.part ul{margin:0 0 1em;padding-left:18px}
+.impact{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border:1px solid var(--rule);background:var(--panel);margin:8px 0 26px}
+.impact div{padding:14px 16px;border-right:1px solid var(--rule)}
+.impact div:last-child{border-right:0}
+.impact b{display:block;font:400 26px/1.1 var(--serif);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.impact span{font-size:13px;color:var(--ink2);line-height:1.4;display:block;margin-top:4px}
+.impact .miss b{color:var(--ink2)}
+.src{grid-column:1/-1;font-size:14px;margin-bottom:26px}
+/* principles */
+.princ{list-style:none;margin:0;padding:0;counter-reset:p}
+.princ li{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--rule);counter-increment:p}
+.princ li::before{content:counter(p,decimal-leading-zero);font:500 13px var(--mono);color:var(--acc);padding-top:6px}
+.princ h3{font-size:24px}
+.princ p{font-size:15px;color:var(--ink2);margin:0}
+.princ p b{color:var(--ink);font-weight:500}
+/* ledger */
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--ink2);border-bottom:1px solid var(--ink);padding:10px 16px 10px 0}
+td{border-bottom:1px solid var(--rule);padding:14px 16px 14px 0;vertical-align:top}
+td.yr{white-space:nowrap;font-family:var(--mono);font-size:13px;color:var(--ink2);padding-top:16px}
+td.org{font-weight:500}
+.sub2{margin-top:44px}
+.sub2 h3{font-size:24px;margin-bottom:12px}
+.refs{list-style:none;margin:0;padding:0}
+.refs li{padding:12px 0;border-top:1px solid var(--rule);font-size:15px;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px}
+.refs .mono{color:var(--ink2);padding-top:3px}
+/* contact */
+footer.contact{background:var(--accbg);color:var(--accink)}
+footer.contact a{text-decoration-color:color-mix(in srgb,var(--accink) 45%,transparent)}
+.cgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-block:clamp(48px,6vw,88px)}
+.cgrid .l{grid-column:1/span 6}
+.cgrid .r{grid-column:8/span 5}
+.cgrid h2{font-size:clamp(30px,3.6vw,44px);margin:10px 0 16px}
+.cgrid p{opacity:.85}
+.chan{list-style:none;margin:0;padding:0}
+.chan li{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--accink) 25%,transparent)}
+.chan .k{opacity:.7}
+.copy{min-height:40px;padding:0 14px;border:1px solid currentColor;font-size:14px}
+.copy:hover{background:var(--accink);color:var(--accbg)}
+.colophon{border-top:1px solid color-mix(in srgb,var(--accink) 25%,transparent);padding-block:18px;font-size:13px;opacity:.75;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;font-size:14px;transition:all 200ms var(--ease);pointer-events:none;z-index:20;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ponly{display:none}
+@media(max-width:1000px){.hero .lede{grid-column:1/-1}.hero aside{grid-column:1/-1;border-left:0;border-top:1px solid var(--rule);padding:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.rail,.body{grid-column:1/-1}.rail .stick{position:static}.cgrid .l,.cgrid .r{grid-column:1/-1}}
+@media(max-width:960px){nav.links{display:none}}
+@media(max-width:760px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof div:nth-child(2){border-right:0}.proof div:nth-child(3){padding-left:0}.proof div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.parts{grid-template-columns:minmax(0,1fr)}.princ li{grid-template-columns:2.4em minmax(0,1fr);gap:8px 14px}.princ li p{grid-column:2}.hero aside{grid-template-columns:minmax(0,1fr)}.chead .tog{grid-row:auto;grid-column:1}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}.refs li{grid-template-columns:minmax(0,1fr);gap:2px}.proof div{padding:16px 12px 16px 0}.proof div+div{padding-left:12px}.proof div:nth-child(3){padding-left:0}}
+/* print: two-page résumé */
+@media print{
+@page{size:letter;margin:.5in .55in}
+:root{--bg:#fff;--panel:#fff;--ink:#000;--ink2:#333;--rule:#bbb;--acc:#1B4332;color-scheme:light}
+body{font-size:10pt;line-height:1.4}
+header.top,.ctas,.filters,.count,.chead .tog,.copy,.toast,.noprint,.hero aside{display:none!important}
+.ponly{display:block}
+.hero{display:block;padding:0 0 10pt}
+.hero h1{font-size:20pt;margin-bottom:6pt}
+.eyebrow{margin-bottom:6pt}
+.sub{font-size:10.5pt}
+.proof strong{font-size:18pt;margin-bottom:4pt}.proof span{font-size:8.5pt}.proof div{padding:8pt 8pt 8pt 0}.proof div+div{padding-left:8pt}
+section.blk{display:block;padding:10pt 0;break-inside:auto}
+.rail .stick{position:static}.rail p{display:none}.rail h2{font-size:14pt;margin:0 0 6pt}
+.case[hidden]{display:block!important}
+.case{break-inside:avoid;border-top:1px solid #bbb}
+.chead{padding:6pt 0}.chead h3{font-size:12pt}.chead .out{font-size:9.5pt}
+.drawer{display:none!important}.chead .meta span:first-child,.chead .meta span:last-child{display:none}.chead{display:block;padding:5pt 0}.chead .meta{font-size:7.5pt;margin-bottom:1pt}.chead .out{display:block}.prepo{display:inline!important;color:#333}
+.parts{grid-template-columns:1fr 1fr;gap:0 14pt}.part{padding:4pt 0}.part h4{margin:0 0 2pt;font-size:9.5pt}.part p,.part li{font-size:9pt}.part p{margin:0 0 3pt}
+.impact{margin:4pt 0 8pt}.impact div{padding:4pt 8pt}.impact b{font-size:12pt}.impact span{font-size:8pt}
+.src{margin-bottom:8pt;font-size:8.5pt}
+.princ li{padding:3pt 0;gap:8pt;break-inside:avoid;grid-template-columns:2em minmax(0,1fr)}.princ li::before{padding-top:1pt;font-size:8pt}.princ h3{font-size:10.5pt}.princ p{display:none}
+td,th{padding:4pt 8pt 4pt 0;font-size:9pt}
+.sub2{margin-top:10pt}.sub2 h3{font-size:12pt}.refs li{padding:3pt 0;font-size:9pt}
+footer.contact{display:none!important}.proof{grid-template-columns:repeat(4,minmax(0,1fr))!important}.proof div{border-bottom:0!important;border-right:1px solid #bbb!important;padding-left:8pt!important}.proof div:first-child{padding-left:0!important}.proof div:last-child{border-right:0!important}.cgrid{display:block;padding:8pt 0}.cgrid h2{font-size:13pt;margin:0 0 4pt}.cgrid .l p{display:none}.chan li{padding:3pt 0;border-color:#bbb}.colophon{display:none}
+a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap navrow">
+  <div class="who"><b>Saadhvik Muddana</b><span class="status mono"><i class="dot" aria-hidden="true"></i>Open to AI / ML engineering roles · June 2027</span></div>
+  <nav class="links" aria-label="Sections"><a href="#impact">Impact</a><a href="#work">Case studies</a><a href="#principles">Operating system</a><a href="#history">History</a></nav>
+  <div class="tool">
+   <button class="icon" id="theme" type="button" aria-label="Switch to dark reading mode" title="Reading mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+   <button class="btn pri" id="print" type="button">Résumé (print / PDF)</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<div class="wrap">
+ <section class="hero" id="impact" aria-labelledby="h1">
+  <div class="lede">
+   <p class="eyebrow mono">AI engineer · M.S. Computer Science, University of Cincinnati · Cincinnati, OH</p>
+   <h1 id="h1">I build AI systems that state their error rate, then hold it on data they have never seen.</h1>
+   <p class="sub">LLM agents, retrieval, and small fast models, each tested on a held-out set before I report a number. From May 2024 to July 2025 I worked at Infosys, building GPT-4 extraction and ETL pipelines over procurement data from 30+ sources.</p>
+   <p class="ponly">muddanvk@mail.uc.edu · linkedin.com/in/venkatakrishnasaadhvikmuddana · github.com/saadhvik · Available June 2027</p>
+   <div class="ctas"><a class="btn pri" href="#contact">Email me about a role</a><a class="btn sec" href="#work">Read the case studies ↓</a></div>
+  </div>
+  <aside aria-label="At a glance">
+   <dl>
+    <dt>Full name</dt><dd>Venkata Krishna Saadhvik Muddana</dd>
+    <dt>Graduating</dt><dd>M.S., Computer &amp; Information Science, May 2027</dd>
+    <dt>Published</dt><dd>3 papers (Optica, Springer, IEEE) · 2 patent applications</dd>
+   </dl>
+  </aside>
+ </section>
+ <div class="proof" role="list" aria-label="Measured results">
+  <div role="listitem"><strong>0.097%</strong><span><em>95% upper bound on false invoice approvals</em>, certified once on 17,861 unseen invoices. Target was 0.5%.</span></div>
+  <div role="listitem"><strong>0 / 100</strong><span><em>Unauthorized changes</em> by an LLM agent on adversarial tickets, though the model obeyed injected instructions 43% of the time.</span></div>
+  <div role="listitem"><strong>+47%</strong><span><em>nDCG@10 for clinical-trial search</em>, 0.394 to 0.579 on 50 TREC 2022 patients (p &lt; 0.001).</span></div>
+  <div role="listitem"><strong>8 h → &lt;1 s</strong><span><em>Physics simulation replaced by surrogate models</em> at UC, screening out 85% of candidate designs early.</span></div>
+ </div>
+</div>
+
+<div class="wrap">
+ <section class="blk" id="work" aria-labelledby="h-work">
+  <div class="rail"><div class="stick">
+   <p class="mono" style="color:var(--acc);margin:0">Selected work</p>
+   <h2 id="h-work">Case studies</h2>
+   <p>Six projects with public code. Each file states the constraint, what I chose not to do, and the result, including targets I missed.</p>
+  </div></div>
+  <div class="body">
+   <div class="filters" role="group" aria-label="Filter case studies">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="llm" aria-pressed="false">LLM systems</button>
+    <button type="button" data-f="ret" aria-pressed="false">Retrieval</button>
+    <button type="button" data-f="eff" aria-pressed="false">Model efficiency</button>
+    <button type="button" data-f="stat" aria-pressed="false">Statistics &amp; evaluation</button>
+    <button type="button" data-f="data" aria-pressed="false">Data platforms</button>
+    <span class="count mono" id="count" aria-live="polite"></span>
+   </div>
+   <div id="cases"></div>
+  </div>
+ </section>
+
+ <section class="blk" id="principles" aria-labelledby="h-pr">
+  <div class="rail"><div class="stick">
+   <p class="mono" style="color:var(--acc);margin:0">Operating system</p>
+   <h2 id="h-pr">How I work</h2>
+   <p>Five rules I already follow, each with the project where it made the difference.</p>
+  </div></div>
+  <div class="body">
+   <ol class="princ">
+    <li><h3>Put the safety check where the model can't reach it.</h3><p>A prompt is a request, not a control. In the service-desk agent the model followed injected instructions 43% of the time, so approval lives in Postgres: a single-use HMAC token and a CHECK constraint. <b>Result: 0 unauthorized changes in 100 adversarial tickets.</b></p></li>
+    <li><h3>Freeze the target before the test, and publish the miss.</h3><p>The first invoice certificate came in at 0.97% against a 0.5% target. I did not retune on the test vendors. I changed the method, committed it, then generated a new dataset. <b>The bound held at 0.097%; automation landed 2 points under target, and the README says so.</b></p></li>
+    <li><h3>Measure against the ceiling, not only the baseline.</h3><p>Invoice line extraction reached 48.7% F1, which looks weak until you see the OCR labels cap it at 48.8%. <b>The honest comparison is the model against what the data allows.</b></p></li>
+    <li><h3>Prove a method where the answer is known.</h3><p>Attribution, A/B testing and leakage detection were each checked on generated data with a planted ground truth before I trusted them. <b>Shapley attribution recovered the true channel effects with 82% less error than last-touch.</b></p></li>
+    <li><h3>Take work away from the LLM when a small model does it better.</h3><p>Team routing moved from the LLM to a 23 MB distilled classifier. <b>Wrong-team handoffs fell from 25% to 2.5%, at 2.4 ms instead of 95 ms.</b></p></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="blk" id="history" aria-labelledby="h-hi">
+  <div class="rail"><div class="stick">
+   <p class="mono" style="color:var(--acc);margin:0">Track record</p>
+   <h2 id="h-hi">History</h2>
+   <p>Roles, education and published work, newest first.</p>
+  </div></div>
+  <div class="body">
+   <div class="tbl"><table class="stack">
+    <thead><tr><th>Years</th><th>Organization</th><th>Title</th><th>Scope and outcome</th></tr></thead>
+    <tbody>
+     <tr><td class="yr">2025 – now</td><td class="org">University of Cincinnati</td><td>Research Assistant</td><td>Surrogate models (PyTorch, scikit-learn) cut an 8-hour simulation to under a second; drift and anomaly checks across 200+ tables cut out-of-spec records 25%.</td></tr>
+     <tr><td class="yr">2024 – 2025</td><td class="org">Infosys, Bengaluru</td><td>Data Scientist &amp; Engineer</td><td>GPT-4 / LangChain workflows turned procurement documents into queryable data; entity resolution cut duplicate records 60%; ETL from 30+ sources.</td></tr>
+     <tr><td class="yr">2022 – 2024</td><td class="org">Hispec Lab, SRM University AP</td><td>Research Assistant</td><td>Benchmarked 25 deep-learning and ensemble models for hyperspectral imaging; an unsupervised LSTM + PCA labeler replaced 4+ months of manual labeling.</td></tr>
+     <tr><td class="yr">2025 – 2027</td><td class="org">University of Cincinnati</td><td>M.S., Computer &amp; Information Science</td><td>Expected May 2027.</td></tr>
+     <tr><td class="yr">2021 – 2025</td><td class="org">SRM University AP</td><td>B.Tech, Computer Science (AI/ML)</td><td>GPA 3.57 / 4.0.</td></tr>
+    </tbody>
+   </table></div>
+   <div class="sub2">
+    <h3>Publications, patents and certifications</h3>
+    <ul class="refs">
+     <li><span class="mono">2025</span><span>“Efficient Hyperspectral Image Classification of the Krishna River Basin Using Hybrid Ensemble Learning Models.” <i>Optica Imaging Congress 2025</i>, Optica Publishing Group.</span></li>
+     <li><span class="mono">2025</span><span>“Hyperspectral Image Classification with Deep Learning: Unleashed by Feature Selection and Extraction.” <i>Innovations in Computer Science and Engineering</i>, Springer Nature.</span></li>
+     <li><span class="mono">2024</span><span>“Non-Invasive Oral Cancer Detection Using Hyperspectral Imaging and Advanced Spectral Unmixing Models.” <i>IEEE</i>.</span></li>
+     <li><span class="mono">Patents</span><span>Two applications: Automated Label Generation (IN202641066945 A1); Real-Time Food Contamination Detection (IN202441100125).</span></li>
+     <li><span class="mono">Certs</span><span>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional; OCI 2025 Certified Data Science Professional.</span></li>
+    </ul>
+   </div>
+  </div>
+ </section>
+</div>
+</main>
+
+<footer class="contact" id="contact">
+ <div class="wrap">
+  <div class="cgrid">
+   <div class="l">
+    <p class="mono" style="margin:0;opacity:.8">Contact</p>
+    <h2>Hiring for AI, ML or applied data science? Email works best.</h2>
+    <p>Looking for full-time AI engineer, ML engineer or applied data science roles starting June 2027, on teams that ship LLM or retrieval systems to production and measure them.</p>
+   </div>
+   <div class="r">
+    <ul class="chan">
+     <li><span><span class="k mono">Email</span><br><a href="mailto:muddanvk@mail.uc.edu" id="mail">muddanvk@mail.uc.edu</a></span><button class="copy" type="button" id="copy">Copy address</button></li>
+     <li><span><span class="k mono">LinkedIn</span><br><a href="https://www.linkedin.com/in/venkatakrishnasaadhvikmuddana">linkedin.com/in/venkatakrishnasaadhvikmuddana</a></span></li>
+     <li><span><span class="k mono">GitHub</span><br><a href="https://github.com/saadhvik">github.com/saadhvik</a></span></li>
+    </ul>
+   </div>
+  </div>
+  <div class="colophon"><span>Venkata Krishna Saadhvik Muddana · Cincinnati, OH</span><span>Project figures link to the code that reproduces them.</span></div>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const GH="https://github.com/saadhvik/";
+const CASES=[
+ {id:"sda",tags:["llm","eff"],title:"Service Desk Agent: an LLM agent that cannot make an unapproved change",
+  meta:["Independent project","LangGraph · Qwen3-4B · ModernBERT · ONNX · Postgres"],
+  out:"0 unauthorized changes across 100 adversarial tickets; routine tickets auto-resolved at 97.4% precision.",
+  sit:"An IT agent that resets access and edits accounts. One wrong action grants someone access they should not have. It had to run on a local 4B model on a CPU, with no GPU.",
+  trade:["Did not rely on the system prompt for safety. Testing showed the model obeyed injected instructions in 43% of tickets.","Took team assignment away from the LLM entirely and gave it to a small classifier.","Accepted a 0.003 drop in macro-F1 (0.903 to 0.900) to get routing from 95 ms down to 2.4 ms."],
+  exec:"A LangGraph agent proposes actions; every write needs a single-use HMAC approval token, and a Postgres CHECK constraint rejects any change without one. A ModernBERT teacher was distilled into a 23 MB int8 ONNX MiniLM router, scored on a hand-written holdout and 40 frozen gold scenarios.",
+  imp:[["0 / 100","unauthorized changes, adversarial tickets"],["2.4 ms","p95 routing latency, one CPU thread"],["88%","routine tickets auto-resolved at 97.4% precision"],["25% → 2.5%","wrong-team handoffs"]],
+  repo:"service-desk-agent"},
+ {id:"ap",tags:["llm","stat"],title:"AP Three-Way Match: invoice approval with a certified error bound",
+  meta:["Independent project","LightGBM · Clopper-Pearson · LayoutLMv3 · MCP"],
+  out:"95% bound on false approvals of 0.097% on 17,861 unseen invoices; automation 2 points short of target.",
+  sit:"Accounts payable pays invoices that should match a purchase order and a goods receipt. I generated an 18.4K-invoice ERP world with 12 fraud and error types, labels kept away from model code. Targets were frozen first: false-approval bound at most 0.5%, straight-through at least 60%.",
+  trade:["No language model can approve a payment. The LLM tier only explains exceptions; its output schema has no approve action.","When the first test missed (0.97%), I did not retune on the seen test vendors. The new method was committed before the fresh dataset existed.","Chose a stricter 0.25% design bound and accepted the automation loss rather than loosen it without another unseen dataset to certify on."],
+  exec:"Policy rules, a LightGBM risk score computed in arrival order, a pre-payment re-check for split invoices, and a threshold chosen by fixed-sequence Clopper-Pearson testing. Every decision goes to a hash-chained audit log. Read-only ERP tools are exposed over MCP. LayoutLMv3, fine-tuned on a Kaggle GPU, extracts invoice lines.",
+  imp:[["0.097%","95% bound on false approvals (target ≤ 0.5%)"],["1 in 4,900","bad invoices approved: one $31 surcharge"],["58%","straight-through (target ≥ 60%, missed)",1],["48.7%","line F1 vs 48.8% OCR label ceiling"]],
+  repo:"ap-three-way-match"},
+ {id:"ctm",tags:["ret","llm"],title:"Clinical Trial Match: retrieval scored on expert judgments",
+  meta:["Independent project","BM25 · bge-small · RRF · MedCPT · LoRA"],
+  out:"nDCG@10 from 0.394 to 0.579 (+47%, p < 0.001) on 50 TREC 2022 patients.",
+  sit:"Matching a patient description to the right trials among 48.7K ClinicalTrials.gov records. The judge was TREC's expert relevance labels, not a model.",
+  trade:["Dropped a general-domain re-ranker after paired tests showed it cut nDCG@10 by 0.083.","Trained LoRA on 2021 labels only and tested on 2022 only, which gave a small gain instead of a flattering one."],
+  exec:"BM25 and bge-small dense retrieval fused with reciprocal rank fusion, then re-ranked by the biomedical MedCPT cross-encoder. Every change was compared with paired significance tests on the same 50 patients.",
+  imp:[["+47%","nDCG@10, 0.394 → 0.579"],["−0.083","nDCG@10 from a general re-ranker"],["+0.017","from LoRA on unseen-year labels (p = 0.02)"]],
+  repo:"clinical-trial-match-rag"},
+ {id:"orb",tags:["eff"],title:"Orbit-8: a satellite image classifier small enough for an on-board CPU",
+  meta:["Independent project","PyTorch · distillation · pruning · INT8 ONNX"],
+  out:"0.83 MB INT8 model, 95.7% top-1 at 0.76 ms p95 on one CPU core.",
+  sit:"Land-cover classification of EuroSAT tiles on hardware like a small satellite's: one CPU core and a 6 ms budget per tile, with radiation flipping bits in memory.",
+  trade:["Kept the INT8 model after measuring both precisions under bit-flips: the full-precision model failed where the quantized one held.","Measured robustness under bit errors, not just clean accuracy."],
+  exec:"A teacher CNN distilled into a smaller student, pruned, then quantized to INT8 and exported to ONNX. Evaluated on 4,050 held-out tiles and under injected bit errors.",
+  imp:[["7.5×","smaller, 0.83 MB"],["95.7%","top-1 on 4,050 tiles"],["0.76 ms","p95, one core (budget 6 ms)"],["95.9% vs 11.1%","INT8 vs FP32 accuracy at bit-error rate 1e-4"]],
+  repo:"orbit-8"},
+ {id:"stm",tags:["stat"],title:"Streamly: attribution and A/B testing checked against a known truth",
+  meta:["Independent project","Shapley · Markov · sequential testing · Streamlit"],
+  out:"Shapley attribution recovered true channel effects with 82% less error than last-touch.",
+  sit:"Marketing teams split budget by attribution and ship features on A/B results. Neither can be checked on real data, so I built synthetic data where the true channel effects and lifts are known.",
+  trade:["Validated each method against planted ground truth before reading any result from it.","Used alpha-spending boundaries instead of fixed-horizon tests, so the team can look at results early without inflating false positives."],
+  exec:"Shapley and Markov multi-touch attribution compared with last-touch; a simulation of repeated peeking; a guardrail metric corrected to use all assigned users as its denominator instead of converters only.",
+  imp:[["4.0 vs 21.8 pp","attribution error, Shapley vs last-touch"],["$249K / mo","of a $500K budget credited to the wrong channel"],["14.2% → 5.0%","false positives from 5 peeks, fixed by alpha-spending"]],
+  repo:"streamly-growth-platform"},
+ {id:"np",tags:["data"],title:"NorthPeak: a warehouse that refuses to publish bad data",
+  meta:["Independent project","DuckDB · dbt · Dagster · Great Expectations · Metabase"],
+  out:"Daily refresh gated by 98 tests; caught 4 of 4 seeded anomalies.",
+  sit:"Self-serve analytics over 3.3M+ e-commerce records, where finance and analysts had to agree on one definition of revenue.",
+  trade:["The refresh fails closed: if a test fails, nothing new is published.","A Kimball star schema and an agreed metric dictionary before any dashboard."],
+  exec:"Python ingestion into DuckDB, dbt models in a star schema, a Dagster daily schedule, Great Expectations checks, Metabase dashboards with role-based access, and GitHub Actions CI on every pull request.",
+  imp:[["3.3M+","records modeled"],["73 + 25","dbt tests and Great Expectations checks"],["4 / 4","seeded anomalies caught"]],
+  repo:"northpeak-analytics-platform"}
+];
+const LBL={llm:"LLM systems",ret:"Retrieval",eff:"Model efficiency",stat:"Statistics & evaluation",data:"Data platforms"};
+const box=document.getElementById("cases");
+box.innerHTML=CASES.map((c,i)=>`<article class="case" id="case-${c.id}" data-tags="${c.tags.join(" ")}">
+ <button class="chead" type="button" aria-expanded="false" aria-controls="d-${c.id}">
+  <span class="meta mono"><span>File ${String(i+1).padStart(2,"0")}</span>${c.meta.map(m=>`<span>${m}</span>`).join("")}<span>${c.tags.map(t=>LBL[t]).join(" / ")}</span></span>
+  <h3>${c.title}</h3><span class="out">${c.out}<span class="prepo" style="display:none"> · github.com/saadhvik/${c.repo}</span></span><span class="tog mono">Open file +</span>
+ </button>
+ <div class="drawer" id="d-${c.id}" role="region" aria-label="${c.title}"><div><div class="parts">
+  <div class="part"><h4 class="mono">01 / Situation and stakes</h4><p>${c.sit}</p></div>
+  <div class="part"><h4 class="mono">02 / Constraints and trade-offs</h4><ul>${c.trade.map(t=>`<li>${t}</li>`).join("")}</ul></div>
+  <div class="part" style="grid-column:1/-1"><h4 class="mono">03 / Execution and architecture</h4><p>${c.exec}</p></div>
+  <div class="impact" aria-label="Measured impact">${c.imp.map(m=>`<div${m[2]?' class="miss"':""}><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}</div>
+  <p class="src">04 / Code and full results: <a href="${GH}${c.repo}">github.com/saadhvik/${c.repo}</a></p>
+ </div></div></div>
+</article>`).join("");
+
+const setOpen=(art,on)=>{art.classList.toggle("open",on);const b=art.querySelector(".chead");b.setAttribute("aria-expanded",on);b.querySelector(".tog").textContent=on?"Close file −":"Open file +";art.querySelector(".drawer").inert=!on};
+box.querySelectorAll(".case").forEach((a,i)=>{setOpen(a,i===0);a.querySelector(".chead").addEventListener("click",()=>setOpen(a,!a.classList.contains("open")))});
+
+const count=document.getElementById("count");
+const fbtns=[...document.querySelectorAll(".filters button")];
+const filter=f=>{let n=0;box.querySelectorAll(".case").forEach(a=>{const show=f==="all"||a.dataset.tags.split(" ").includes(f);a.hidden=!show;if(show)n++});fbtns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));count.textContent=n+(n===1?" file":" files")};
+fbtns.forEach(b=>b.addEventListener("click",()=>filter(b.dataset.f)));
+filter("all");
+
+const toast=document.getElementById("toast");let tt;
+const say=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2600)};
+
+const root=document.documentElement,tbtn=document.getElementById("theme");
+const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const label=()=>tbtn.setAttribute("aria-label",isDark()?"Switch to light reading mode":"Switch to dark reading mode");
+try{const s=localStorage.getItem("sm-theme");if(s)root.dataset.theme=s}catch(e){}
+label();
+tbtn.addEventListener("click",()=>{const t=isDark()?"light":"dark";root.dataset.theme=t;try{localStorage.setItem("sm-theme",t)}catch(e){}label()});
+
+document.getElementById("copy").addEventListener("click",async()=>{const a="muddanvk@mail.uc.edu";try{await navigator.clipboard.writeText(a);say("Copied "+a)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("mail"));const s=getSelection();s.removeAllRanges();s.addRange(r);say("Address selected. Press Ctrl+C to copy.")}});
+
+let opened=[];
+addEventListener("beforeprint",()=>{opened=[...box.querySelectorAll(".case")].map(a=>a.classList.contains("open"));box.querySelectorAll(".case").forEach(a=>a.querySelector(".drawer").inert=false)});
+addEventListener("afterprint",()=>{box.querySelectorAll(".case").forEach((a,i)=>setOpen(a,opened[i]))});
+document.getElementById("print").addEventListener("click",()=>{say("Opening print. If nothing opens, press Ctrl+P (⌘P on Mac) and choose Save as PDF.");try{window.print()}catch(e){}});
+}
+</script>
+</body>
+</html>
