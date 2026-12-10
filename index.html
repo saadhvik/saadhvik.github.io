@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://saadhvik.github.io/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Venkata Krishna Saadhvik Muddana","alternateName":"Saadhvik Muddana","jobTitle":"AI Engineer","url":"https://saadhvik.github.io/","email":"mailto:muddanvk@mail.uc.edu","address":{"@type":"PostalAddress","addressLocality":"Cincinnati","addressRegion":"OH","addressCountry":"US"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Cincinnati"},{"@type":"CollegeOrUniversity","name":"SRM University AP"}],"knowsAbout":["Large language models","Retrieval-augmented generation","LLM agents","Information retrieval","Model compression","Machine learning evaluation","Data engineering"],"sameAs":["https://www.linkedin.com/in/venkatakrishnasaadhvikmuddana","https://github.com/saadhvik"]}
+{"@context":"https://schema.org","@type":"Person","name":"Venkata Krishna Saadhvik Muddana","alternateName":"Saadhvik Muddana","jobTitle":"AI Engineer","url":"https://saadhvik.github.io/","email":["mailto:muddanvk@mail.uc.edu","mailto:muddanasaadhvik2004@gmail.com"],"address":{"@type":"PostalAddress","addressLocality":"Cincinnati","addressRegion":"OH","addressCountry":"US"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Cincinnati"},{"@type":"CollegeOrUniversity","name":"SRM University AP"}],"knowsAbout":["Large language models","Retrieval-augmented generation","LLM agents","Information retrieval","Model compression","Machine learning evaluation","Data engineering"],"sameAs":["https://www.linkedin.com/in/venkatakrishnasaadhvikmuddana","https://github.com/saadhvik"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -219,7 +219,7 @@ a{text-decoration:none}
    <p class="eyebrow mono">AI engineer · M.S. Computer Science, University of Cincinnati · Cincinnati, OH</p>
    <h1 id="h1">I build AI systems that state their error rate, then hold it on data they have never seen.</h1>
    <p class="sub">LLM agents, retrieval, and small fast models, each tested on a held-out set before I report a number. From May 2024 to July 2025 I worked at Infosys, building GPT-4 extraction and ETL pipelines over procurement data from 30+ sources.</p>
-   <p class="ponly">muddanvk@mail.uc.edu · linkedin.com/in/venkatakrishnasaadhvikmuddana · github.com/saadhvik · Available June 2027</p>
+   <p class="ponly">muddanvk@mail.uc.edu · muddanasaadhvik2004@gmail.com · linkedin.com/in/venkatakrishnasaadhvikmuddana · github.com/saadhvik · Available June 2027</p>
    <div class="ctas"><a class="btn pri" href="#contact">Email me about a role</a><a class="btn sec" href="#work">Read the case studies ↓</a></div>
   </div>
   <aside aria-label="At a glance">
@@ -318,7 +318,8 @@ a{text-decoration:none}
    </div>
    <div class="r">
     <ul class="chan">
-     <li><span><span class="k mono">Email</span><br><a href="mailto:muddanvk@mail.uc.edu" id="mail">muddanvk@mail.uc.edu</a></span><button class="copy" type="button" id="copy">Copy address</button></li>
+     <li><span><span class="k mono">Email</span><br><a href="mailto:muddanvk@mail.uc.edu" id="mail">muddanvk@mail.uc.edu</a></span><button class="copy" type="button" id="copy" data-a="muddanvk@mail.uc.edu" data-m="mail">Copy address</button></li>
+     <li><span><span class="k mono">Personal email</span><br><a href="mailto:muddanasaadhvik2004@gmail.com" id="mail2">muddanasaadhvik2004@gmail.com</a></span><button class="copy" type="button" data-a="muddanasaadhvik2004@gmail.com" data-m="mail2">Copy address</button></li>
      <li><span><span class="k mono">LinkedIn</span><br><a href="https://www.linkedin.com/in/venkatakrishnasaadhvikmuddana">linkedin.com/in/venkatakrishnasaadhvikmuddana</a></span></li>
      <li><span><span class="k mono">GitHub</span><br><a href="https://github.com/saadhvik">github.com/saadhvik</a></span></li>
     </ul>
@@ -417,7 +418,7 @@ try{const s=localStorage.getItem("sm-theme");if(s)root.dataset.theme=s}catch(e){
 label();
 tbtn.addEventListener("click",()=>{const t=isDark()?"light":"dark";root.dataset.theme=t;try{localStorage.setItem("sm-theme",t)}catch(e){}label()});
 
-document.getElementById("copy").addEventListener("click",async()=>{const a="muddanvk@mail.uc.edu";try{await navigator.clipboard.writeText(a);say("Copied "+a)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("mail"));const s=getSelection();s.removeAllRanges();s.addRange(r);say("Address selected. Press Ctrl+C to copy.")}});
+document.querySelectorAll(".copy").forEach(btn=>btn.addEventListener("click",async()=>{const a=btn.dataset.a;try{await navigator.clipboard.writeText(a);say("Copied "+a)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(btn.dataset.m));const s=getSelection();s.removeAllRanges();s.addRange(r);say("Address selected. Press Ctrl+C to copy.")}}));
 
 let opened=[];
 addEventListener("beforeprint",()=>{opened=[...box.querySelectorAll(".case")].map(a=>a.classList.contains("open"));box.querySelectorAll(".case").forEach(a=>a.querySelector(".drawer").inert=false)});
