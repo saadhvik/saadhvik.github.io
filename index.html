@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saadhvik Muddana</title>
-<meta name="claude:search" content="A one-page personal portfolio for an AI and machine learning engineer, laid out like a printed editorial dossier. Visitors scan headline results, open case-study drawers filtered by theme, read working principles and a career ledger, copy an email address, and print a two-page résumé. Warm paper ground, serif headlines, monospace figures, a light and dark reading mode.">
-<meta name="description" content="Venkata Krishna Saadhvik Muddana: AI engineer. LLM agents, retrieval and model compression, each measured on held-out data.">
+<title>Saadhvik Muddana · AI Engineer</title>
+<meta name="description" content="Venkata Krishna Saadhvik Muddana: AI engineer. LLM agents, retrieval and model compression, each measured on held-out data. Walk through the lab, or read the plain résumé.">
 <link rel="canonical" href="https://saadhvik.github.io/">
 <meta name="author" content="Venkata Krishna Saadhvik Muddana">
 <meta name="keywords" content="AI Engineer, Machine Learning Engineer, LLM, RAG, LangGraph, agents, retrieval, PyTorch, MLOps, University of Cincinnati, new grad 2027">
-<meta name="theme-color" content="#1B4332">
+<meta name="theme-color" content="#F6F4EE">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://saadhvik.github.io/">
 <meta property="og:title" content="Saadhvik Muddana, AI Engineer">
@@ -18,8 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Saadhvik Muddana, AI Engineer: four measured results">
-<meta property="profile:first_name" content="Venkata Krishna Saadhvik">
-<meta property="profile:last_name" content="Muddana">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Saadhvik Muddana, AI Engineer">
 <meta name="twitter:description" content="LLM agents, retrieval and small fast models, each measured on held-out data.">
@@ -30,352 +27,273 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE  work: a candidate file a hiring manager reads in seconds, written like a memo
-   IDEA   an archival dossier: ruled ledger, audited figures, case files that open
-   PICTURE the proof strip of four measured results, then the case-file ledger
-   COLOUR paper #F8F7F4, charcoal ink, hairline #E2DFD7, one racing green accent; obsidian at night
-   TYPE   Newsreader display + Inter text + IBM Plex Mono for figures and labels
-   LAYOUT 12-column grid, sticky index rail on wide screens, everything stacks under 760px */
-:root{color-scheme:light dark;
---bg:light-dark(#F8F7F4,#111211);--panel:light-dark(#FFFFFF,#181a18);
---ink:light-dark(#161615,#ECEAE4);--ink2:light-dark(#575652,#A9A69E);
---rule:light-dark(#E2DFD7,#2B2D2A);--acc:light-dark(#1B4332,#8CC5A5);--accbg:light-dark(#1B4332,#8CC5A5);--accink:light-dark(#F8F7F4,#111211);
---serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
---ease:cubic-bezier(.2,0,0,1)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px;transition:text-decoration-color 180ms var(--ease)}
-a:hover{text-decoration-color:var(--acc)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
-.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums}
-.num{font-variant-numeric:tabular-nums}
-h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
-p{margin:0 0 1em;max-width:65ch}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ink);font:500 14px var(--sans);text-decoration:none;transition:background 180ms var(--ease),color 180ms var(--ease)}
-.btn.pri{background:var(--accbg);border-color:var(--accbg);color:var(--accink)}
-.btn.pri:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.btn.sec:hover{background:var(--ink);color:var(--bg)}
-/* nav */
-header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid var(--rule)}
-.navrow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
-.who{display:flex;flex-direction:column;line-height:1.25}
-.who b{font:500 18px var(--serif);letter-spacing:-.01em}
-.status{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:11.5px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
-nav.links{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-nav.links a{text-decoration:none;font-size:14px;color:var(--ink2);padding:10px 0;border-bottom:1px solid transparent}
-nav.links a:hover{color:var(--ink);border-color:var(--ink)}
-.tool{display:flex;gap:8px;align-items:center}
-.icon{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--rule)}
-.icon:hover{border-color:var(--ink)}
-/* hero */
-.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-block:clamp(36px,6vw,80px) 32px}
-.hero .lede{grid-column:1/span 8}
-.hero aside{grid-column:10/span 3;border-left:1px solid var(--rule);padding-left:20px;align-self:end;font-size:14px;color:var(--ink2)}
-.hero aside dt{color:var(--ink)}
-.hero aside dd{margin:0 0 12px}
-.eyebrow{color:var(--ink2);margin-bottom:20px}
-.hero h1{font-size:clamp(36px,5.4vw,64px);margin-bottom:22px}
-.sub{font-size:18px;color:var(--ink2)}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
-.proof div{padding:20px 20px 22px 0;border-right:1px solid var(--rule)}
-.proof div+div{padding-left:20px}
-.proof div:last-child{border-right:0}
-.proof strong{display:block;font:400 clamp(32px,4vw,48px)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;margin-bottom:10px}
-.proof span{display:block;font-size:14px;color:var(--ink2);line-height:1.45}
-.proof em{font-style:normal;color:var(--ink)}
-/* sections */
-section.blk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-block:clamp(48px,6vw,88px);border-top:1px solid var(--rule)}
-.rail{grid-column:1/span 3}
-.rail .stick{position:sticky;top:92px}
-.rail h2{font-size:clamp(28px,3vw,38px);margin:10px 0 14px}
-.rail p{font-size:14.5px;color:var(--ink2)}
-.body{grid-column:4/span 9}
-/* filter */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.filters button{min-height:40px;padding:0 14px;border:1px solid var(--rule);font-size:14px;color:var(--ink2);transition:all 160ms var(--ease)}
-.filters button:hover{border-color:var(--ink);color:var(--ink)}
-.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.count{color:var(--ink2);margin-left:auto;align-self:center}
-/* case files */
-.case{border-top:1px solid var(--ink)}
-.case:last-child{border-bottom:1px solid var(--rule)}
-.case[hidden]{display:none}
-.chead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;width:100%;text-align:left;padding:22px 0}
-.chead .meta{grid-column:1/-1;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 18px}
-.chead h3{font-size:clamp(22px,2.4vw,28px)}
-.chead .out{grid-column:1;color:var(--ink2);font-size:15px;max-width:70ch}
-.chead .tog{grid-row:2/span 2;grid-column:2;align-self:start;color:var(--acc);white-space:nowrap}
-.chead:hover h3{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:5px;text-decoration-thickness:1px}
-.drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows 240ms var(--ease)}
-.case.open .drawer{grid-template-rows:1fr}
-.drawer>div{overflow:hidden}
-.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;padding-bottom:8px}
-.part{border-top:1px solid var(--rule);padding:16px 0 6px}
-.part h4{margin:0 0 8px;font-weight:500}
-.part p,.part li{font-size:15px}
-.part ul{margin:0 0 1em;padding-left:18px}
-.impact{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border:1px solid var(--rule);background:var(--panel);margin:8px 0 26px}
-.impact div{padding:14px 16px;border-right:1px solid var(--rule)}
-.impact div:last-child{border-right:0}
-.impact b{display:block;font:400 26px/1.1 var(--serif);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
-.impact span{font-size:13px;color:var(--ink2);line-height:1.4;display:block;margin-top:4px}
-.impact .miss b{color:var(--ink2)}
-.src{grid-column:1/-1;font-size:14px;margin-bottom:26px}
-/* principles */
-.princ{list-style:none;margin:0;padding:0;counter-reset:p}
-.princ li{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--rule);counter-increment:p}
-.princ li::before{content:counter(p,decimal-leading-zero);font:500 13px var(--mono);color:var(--acc);padding-top:6px}
-.princ h3{font-size:24px}
-.princ p{font-size:15px;color:var(--ink2);margin:0}
-.princ p b{color:var(--ink);font-weight:500}
-/* ledger */
-.tbl{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-weight:500;color:var(--ink2);border-bottom:1px solid var(--ink);padding:10px 16px 10px 0}
-td{border-bottom:1px solid var(--rule);padding:14px 16px 14px 0;vertical-align:top}
-td.yr{white-space:nowrap;font-family:var(--mono);font-size:13px;color:var(--ink2);padding-top:16px}
-td.org{font-weight:500}
-.sub2{margin-top:44px}
-.sub2 h3{font-size:24px;margin-bottom:12px}
-.refs{list-style:none;margin:0;padding:0}
-.refs li{padding:12px 0;border-top:1px solid var(--rule);font-size:15px;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px}
-.refs .mono{color:var(--ink2);padding-top:3px}
-/* contact */
-footer.contact{background:var(--accbg);color:var(--accink)}
-footer.contact a{text-decoration-color:color-mix(in srgb,var(--accink) 45%,transparent)}
-.cgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-block:clamp(48px,6vw,88px)}
-.cgrid .l{grid-column:1/span 6}
-.cgrid .r{grid-column:8/span 5}
-.cgrid h2{font-size:clamp(30px,3.6vw,44px);margin:10px 0 16px}
-.cgrid p{opacity:.85}
-.chan{list-style:none;margin:0;padding:0}
-.chan li{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--accink) 25%,transparent)}
-.chan .k{opacity:.7}
-.copy{min-height:40px;padding:0 14px;border:1px solid currentColor;font-size:14px}
-.copy:hover{background:var(--accink);color:var(--accbg)}
-.colophon{border-top:1px solid color-mix(in srgb,var(--accink) 25%,transparent);padding-block:18px;font-size:13px;opacity:.75;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;font-size:14px;transition:all 200ms var(--ease);pointer-events:none;z-index:20;max-width:calc(100% - 32px)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.ponly{display:none}
-@media(max-width:1000px){.hero .lede{grid-column:1/-1}.hero aside{grid-column:1/-1;border-left:0;border-top:1px solid var(--rule);padding:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.rail,.body{grid-column:1/-1}.rail .stick{position:static}.cgrid .l,.cgrid .r{grid-column:1/-1}}
-@media(max-width:960px){nav.links{display:none}}
-@media(max-width:760px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof div:nth-child(2){border-right:0}.proof div:nth-child(3){padding-left:0}.proof div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.parts{grid-template-columns:minmax(0,1fr)}.princ li{grid-template-columns:2.4em minmax(0,1fr);gap:8px 14px}.princ li p{grid-column:2}.hero aside{grid-template-columns:minmax(0,1fr)}.chead .tog{grid-row:auto;grid-column:1}}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}.refs li{grid-template-columns:minmax(0,1fr);gap:2px}.proof div{padding:16px 12px 16px 0}.proof div+div{padding-left:12px}.proof div:nth-child(3){padding-left:0}}
-/* print: two-page résumé */
-@media print{
-@page{size:letter;margin:.5in .55in}
-:root{--bg:#fff;--panel:#fff;--ink:#000;--ink2:#333;--rule:#bbb;--acc:#1B4332;color-scheme:light}
-body{font-size:10pt;line-height:1.4}
-header.top,.ctas,.filters,.count,.chead .tog,.copy,.toast,.noprint,.hero aside{display:none!important}
-.ponly{display:block}
-.hero{display:block;padding:0 0 10pt}
-.hero h1{font-size:20pt;margin-bottom:6pt}
-.eyebrow{margin-bottom:6pt}
-.sub{font-size:10.5pt}
-.proof strong{font-size:18pt;margin-bottom:4pt}.proof span{font-size:8.5pt}.proof div{padding:8pt 8pt 8pt 0}.proof div+div{padding-left:8pt}
-section.blk{display:block;padding:10pt 0;break-inside:auto}
-.rail .stick{position:static}.rail p{display:none}.rail h2{font-size:14pt;margin:0 0 6pt}
-.case[hidden]{display:block!important}
-.case{break-inside:avoid;border-top:1px solid #bbb}
-.chead{padding:6pt 0}.chead h3{font-size:12pt}.chead .out{font-size:9.5pt}
-.drawer{display:none!important}.chead .meta span:first-child,.chead .meta span:last-child{display:none}.chead{display:block;padding:5pt 0}.chead .meta{font-size:7.5pt;margin-bottom:1pt}.chead .out{display:block}.prepo{display:inline!important;color:#333}
-.parts{grid-template-columns:1fr 1fr;gap:0 14pt}.part{padding:4pt 0}.part h4{margin:0 0 2pt;font-size:9.5pt}.part p,.part li{font-size:9pt}.part p{margin:0 0 3pt}
-.impact{margin:4pt 0 8pt}.impact div{padding:4pt 8pt}.impact b{font-size:12pt}.impact span{font-size:8pt}
-.src{margin-bottom:8pt;font-size:8.5pt}
-.princ li{padding:3pt 0;gap:8pt;break-inside:avoid;grid-template-columns:2em minmax(0,1fr)}.princ li::before{padding-top:1pt;font-size:8pt}.princ h3{font-size:10.5pt}.princ p{display:none}
-td,th{padding:4pt 8pt 4pt 0;font-size:9pt}
-.sub2{margin-top:10pt}.sub2 h3{font-size:12pt}.refs li{padding:3pt 0;font-size:9pt}
-footer.contact{display:none!important}.proof{grid-template-columns:repeat(4,minmax(0,1fr))!important}.proof div{border-bottom:0!important;border-right:1px solid #bbb!important;padding-left:8pt!important}.proof div:first-child{padding-left:0!important}.proof div:last-child{border-right:0!important}.cgrid{display:block;padding:8pt 0}.cgrid h2{font-size:13pt;margin:0 0 4pt}.cgrid .l p{display:none}.chan li{padding:3pt 0;border-color:#bbb}.colophon{display:none}
-a{text-decoration:none}
+/* IDEA   a sketchbook lab you walk through: every line pencil-drawn in code, one green ink for what matters
+   TYPE   Kalam (lettering) + Patrick Hand (notes) + Inter (reading) + Plex Mono (labels)
+   MOTION scroll = walk; nothing moves that the visitor didn't cause, except a waving robot */
+:root{--paper:#F6F4EE;--card:#FFFDF8;--ink:#2B2A27;--ink2:#5B5852;--faint:#CFCAC0;--acc:#1B4332;--acc2:#2D6A4F;
+--hand:"Kalam","Segoe Print","Comic Sans MS",cursive;--note:"Patrick Hand","Segoe Print",cursive;--sans:"Inter",system-ui,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+--rough:255px 15px 225px 15px/15px 225px 15px 255px;--rough2:15px 255px 15px 225px/225px 15px 255px 15px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 var(--note);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+body.locked{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--paper);padding:10px 14px;font:500 14px var(--sans);text-decoration:none}
+.skip:focus{top:12px}
+.sk{display:block;overflow:visible}
+.sk path{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sk path.th{stroke-width:1}
+.sk path.acc{stroke:var(--acc);stroke-width:2.2}
+.sk path.fill{fill:var(--card)}
+.sk path.nf{fill:none}
+.sk path.lite{stroke:var(--faint)}
+.sk text{font-family:var(--hand);fill:var(--ink);stroke:none}
+.sk text.acc{fill:var(--acc)}
+.hb{border:2px solid var(--ink);border-radius:var(--rough);background:var(--card)}
+.paperbg{background-color:var(--paper);background-image:var(--noise)}
+/* ---------- gate ---------- */
+#gate{position:fixed;inset:0;z-index:40;transition:opacity .9s ease,transform 1.1s cubic-bezier(.6,0,.2,1);transform-origin:50% 60%}
+#gate svg.scene{position:absolute;inset:0;width:100%;height:100%}
+#gate.out{opacity:0;transform:scale(3.2);pointer-events:none}
+#door{cursor:pointer}
+#door:focus{outline:none}
+#door:focus-visible .doorframe{stroke:var(--acc);stroke-width:4}
+#door:hover .leaf path{stroke:var(--acc)}
+.leaf{transform-box:fill-box;transition:transform .8s cubic-bezier(.5,0,.2,1)}
+#leafL{transform-origin:0 50%}#leafR{transform-origin:100% 50%}
+#gate.opening #leafL,#gate.opening #leafR{transform:scaleX(.12)}
+.wave{transform-box:fill-box;transform-origin:10% 90%;animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-22deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-18deg)}}
+.gnote{position:absolute;left:50%;bottom:clamp(10px,3vh,28px);transform:translateX(-50%) rotate(-1deg);padding:8px 20px 10px;text-align:center;width:min(92vw,520px);box-shadow:3px 4px 0 rgba(43,42,39,.12)}
+.gnote h1{font:700 clamp(22px,3.2vw,28px)/1.1 var(--hand);margin:0 0 2px}
+.gnote p{margin:2px 0;font-size:17px;color:var(--ink2)}
+.gnote .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.pill{min-height:44px;padding:6px 18px;border:2px solid var(--ink);border-radius:var(--rough2);background:var(--card);font:20px var(--note);display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .15s ease,background .15s ease,color .15s ease}
+.pill:hover{transform:translateY(-2px) rotate(-1deg)}
+.pill.go{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.toggle{text-decoration:underline dotted;text-underline-offset:4px;font-weight:700;color:var(--ink)}
+/* ---------- corridor ---------- */
+#stage{position:fixed;inset:0;overflow:hidden;perspective:var(--P,700px);perspective-origin:50% 46%}
+#world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+#world>*{position:absolute;left:0;top:0;backface-visibility:hidden}
+.wallL,.wallR{background-color:#F3F1EA;background-image:var(--wall)}
+.floor{background-color:#EFEBE2;background-image:var(--floor)}
+.ceil{background-color:#F7F6F1;background-image:var(--ceil)}
+.endw{background-color:#FBFAF6;background-image:var(--wall);display:grid;place-items:center;text-align:center}
+.base{background-image:var(--base);background-size:400px 60px}
+.lamp{background:radial-gradient(closest-side,#fff 60%,rgba(255,255,255,0));}
+.lamp svg{width:100%;height:100%}
+#track{height:var(--track,800vh)}
+.ex{transition:opacity .2s linear}
+.frame{display:block}
+.frame svg{width:100%;height:100%}
+.frame:hover path.fr{stroke:var(--acc)}
+.frame:hover{transform-origin:50% 50%}
+.title3d{text-align:center;pointer-events:none}
+.title3d .big{font:700 var(--tf,110px)/1 var(--hand);color:transparent;-webkit-text-stroke:2.2px var(--ink);letter-spacing:.02em;position:relative;display:inline-block}
+.title3d .big::after{content:attr(data-t);position:absolute;left:3px;top:3px;-webkit-text-stroke:1px var(--ink);opacity:.45}
+.title3d .sub{font:calc(var(--tf,110px)*.24) var(--hand);color:var(--ink2);margin-top:6px}
+.title3d .sub b{color:var(--acc);font-weight:700}
+.board{padding:26px 30px;box-shadow:6px 8px 0 rgba(43,42,39,.10);cursor:pointer;text-align:left}
+.board h3{font:700 34px/1.1 var(--hand);margin:0 0 14px}
+.board .k{font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}
+.grid2 b{display:block;font:700 46px/1 var(--hand);color:var(--acc)}
+.grid2 span{display:block;font-size:19px;line-height:1.2;color:var(--ink)}
+.note{background:#FFF8DC;padding:30px 30px 24px;transform-origin:50% 0;cursor:pointer;text-align:left;box-shadow:5px 7px 0 rgba(43,42,39,.10)}
+.note .pin{position:absolute;left:50%;top:-12px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--acc);border:2px solid var(--ink)}
+.note h3{font:700 36px/1.1 var(--hand);margin:0 0 8px}
+.note p{margin:0 0 8px;font-size:22px;line-height:1.25}
+.cork{background:#E6D5B5;padding:24px 28px;cursor:pointer;text-align:left;box-shadow:6px 8px 0 rgba(43,42,39,.12)}
+.cork h3{font:700 34px/1 var(--hand);margin:0 0 14px}
+.stickies{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sticky{background:#FFF3A8;padding:12px 12px 14px;font-size:19px;line-height:1.15;box-shadow:2px 3px 0 rgba(43,42,39,.15);border:1.5px solid rgba(43,42,39,.5)}
+.sticky:nth-child(2n){background:#FDE2C8;transform:rotate(2deg)}.sticky:nth-child(3n){background:#D8EDDF;transform:rotate(-2deg)}
+.sticky i{font:500 12px var(--mono);font-style:normal;color:var(--ink2);display:block;margin-bottom:4px}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2.5px solid var(--ink)}
+.tl li{position:relative;margin:0 0 12px;font-size:20px;line-height:1.2}
+.tl li::before{content:"";position:absolute;left:-31px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--card);border:2.5px solid var(--ink)}
+.tl b{font-family:var(--hand)}
+.tl i{font:500 13px var(--mono);font-style:normal;color:var(--ink2);display:block}
+.endbox{max-width:90%}
+.endbox .k{font:500 15px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.endbox h2{font:700 var(--ef,72px)/1.05 var(--hand);margin:8px 0 22px}
+.endbox h2 em{font-style:normal;color:var(--acc)}
+.endbox .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.endbox .pill{font-size:calc(var(--ef,72px)*.32);min-height:calc(var(--ef,72px)*.8);padding:6px 26px}
+.prop svg{width:100%;height:100%}
+/* ---------- HUD ---------- */
+.hud{position:fixed;top:14px;right:14px;z-index:20;display:flex;gap:10px}
+.hbtn{width:50px;height:50px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:var(--rough);background:var(--card);box-shadow:2px 3px 0 rgba(43,42,39,.15);transition:transform .15s ease}
+.hbtn:hover{transform:rotate(-4deg) scale(1.05)}
+.hbtn svg{width:28px;height:28px}
+.hbtn[aria-pressed=true]{background:#E4F0E8}
+.tag{position:fixed;top:14px;left:14px;z-index:20;padding:6px 14px 8px;max-width:calc(100vw - 220px);box-shadow:2px 3px 0 rgba(43,42,39,.15);text-decoration:none;display:block}
+.tag b{font:700 19px/1.1 var(--hand);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag span{font-size:15px;color:var(--ink2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:6px;margin-top:6px;border-radius:3px;background:var(--faint);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(94vw,560px);pointer-events:none}
+.dock>*{pointer-events:auto}
+.near{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 20px;width:100%;box-shadow:3px 4px 0 rgba(43,42,39,.15);transition:opacity .2s ease,transform .2s ease}
+.near[hidden]{display:flex;opacity:0;transform:translateY(12px);pointer-events:none}
+.near div{flex:1;min-width:0}
+.near small{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);display:block}
+.near b{font:700 21px/1.15 var(--hand);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast{display:flex;align-items:center;gap:12px;padding:10px 18px 12px;width:auto;max-width:100%;box-shadow:3px 4px 0 rgba(43,42,39,.15);transition:opacity .3s ease,transform .3s ease}
+.toast[hidden]{display:flex;opacity:0;transform:translateY(10px);pointer-events:none}
+.toast svg{width:30px;height:30px;flex:none}
+.toast b{font:700 15px var(--mono);letter-spacing:.12em;text-transform:uppercase;display:block}
+.toast span{font-size:17px;color:var(--ink2)}
+.toast .chk{stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .5s .15s ease}
+.toast.done .chk{stroke-dashoffset:0}
+.hint{font-size:16px;color:var(--ink2);background:color-mix(in srgb,var(--paper) 85%,transparent);padding:2px 10px;border-radius:8px}
+/* ---------- dialogs ---------- */
+dialog.sheet{border:0;padding:0;background:transparent;width:min(880px,calc(100vw - 20px));max-height:calc(100dvh - 24px);color:var(--ink)}
+dialog.sheet::backdrop{background:rgba(43,42,39,.45);backdrop-filter:blur(3px)}
+dialog.sheet[open]{animation:pop .28s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) rotate(-1deg) scale(.97)}}
+.page{position:relative;padding:clamp(22px,4vw,44px) clamp(18px,4.5vw,52px) 30px;max-height:calc(100dvh - 24px);overflow:auto;background:var(--card) repeating-linear-gradient(180deg,transparent 0 33px,#E3E8EC 33px 34px);border:2px solid var(--ink);border-radius:18px 6px 22px 8px/8px 20px 6px 18px;font:16px/1.65 var(--sans)}
+.page .x{position:sticky;float:right;top:0;margin:-8px -10px 0 12px;z-index:2}
+.page .k{font:500 12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:0}
+.page h2{font:700 clamp(28px,4.2vw,40px)/1.1 var(--hand);margin:6px 0 10px;text-wrap:balance}
+.page h3{font:700 23px/1.2 var(--hand);margin:22px 0 4px;color:var(--acc)}
+.page p,.page li{max-width:68ch}
+.page ul{padding-left:20px;margin:6px 0}
+.page .lead{font-size:17.5px;color:var(--ink2)}
+.imp{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin:14px 0 6px}
+.imp div{border:2px solid var(--ink);border-radius:var(--rough2);background:#fff;padding:10px 14px 12px}
+.imp b{display:block;font:700 27px/1.1 var(--hand);color:var(--acc);white-space:nowrap}
+.imp span{display:block;font-size:13.5px;line-height:1.35;color:var(--ink2)}
+.imp .miss b{color:#9B2C2C}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:22px;padding-top:14px;border-top:2px dashed var(--faint)}
+.foot .pill{font-size:18px}
+.list{list-style:none;padding:0;margin:8px 0}
+.list li{border-top:2px dashed var(--faint);padding:10px 0;display:grid;grid-template-columns:7.5em 1fr;gap:12px;max-width:none}
+.list li .y{font:500 13px var(--mono);color:var(--ink2);padding-top:3px}
+.princ{counter-reset:p;list-style:none;padding:0}
+.princ li{counter-increment:p;border-top:2px dashed var(--faint);padding:12px 0 12px 46px;position:relative;max-width:none}
+.princ li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:10px;font:700 24px var(--hand);color:var(--acc)}
+.princ b{font-family:var(--hand);font-size:21px;display:block;line-height:1.2;margin-bottom:2px}
+.menu{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.menu button{width:100%;text-align:left;padding:10px 16px;border:2px solid var(--ink);border-radius:var(--rough2);background:#fff;font:20px var(--note);display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px}
+.menu button:hover{background:#E4F0E8}
+.menu small{font:500 12px var(--mono);color:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
+.troph{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.troph li{display:flex;gap:14px;align-items:center;border:2px solid var(--ink);border-radius:var(--rough);background:#fff;padding:10px 16px}
+.troph li.off{opacity:.55;border-style:dashed}
+.troph svg{width:34px;height:34px;flex:none}
+.troph b{font:700 14px var(--mono);letter-spacing:.12em;display:block}
+.chan{list-style:none;padding:0;margin:10px 0}
+.chan li{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:2px dashed var(--faint);padding:12px 0;max-width:none}
+.chan .y{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);display:block}
+@media(max-width:640px){
+ html,body{font-size:17px}
+ .hbtn{width:46px;height:46px}.hud{gap:7px;top:10px;right:10px}.tag{top:10px;left:10px;max-width:calc(100vw - 190px);padding:5px 10px 7px}.tag b{font-size:16px}.tag span{font-size:13px}
+ .list li{grid-template-columns:1fr;gap:0}
+ .near b{font-size:18px}
 }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<header class="top">
- <div class="wrap navrow">
-  <div class="who"><b>Saadhvik Muddana</b><span class="status mono"><i class="dot" aria-hidden="true"></i>Open to AI / ML engineering roles · June 2027</span></div>
-  <nav class="links" aria-label="Sections"><a href="#impact">Impact</a><a href="#work">Case studies</a><a href="#principles">Operating system</a><a href="#history">History</a></nav>
-  <div class="tool">
-   <button class="icon" id="theme" type="button" aria-label="Switch to dark reading mode" title="Reading mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
-   <button class="btn pri" id="print" type="button">Résumé (print / PDF)</button>
-  </div>
- </div>
-</header>
+<body class="locked">
+<a class="skip" href="classic.html">Skip to the plain résumé version</a>
 
-<main>
-<div class="wrap">
- <section class="hero" id="impact" aria-labelledby="h1">
-  <div class="lede">
-   <p class="eyebrow mono">AI engineer · M.S. Computer Science, University of Cincinnati · Cincinnati, OH</p>
-   <h1 id="h1">I build AI systems that state their error rate, then hold it on data they have never seen.</h1>
-   <p class="sub">LLM agents, retrieval, and small fast models, each tested on a held-out set before I report a number. From May 2024 to July 2025 I worked at Infosys, building GPT-4 extraction and ETL pipelines over procurement data from 30+ sources.</p>
-   <p class="ponly">muddanvk@mail.uc.edu · muddanasaadhvik2004@gmail.com · linkedin.com/in/venkatakrishnasaadhvikmuddana · github.com/saadhvik · Available June 2027</p>
-   <div class="ctas"><a class="btn pri" href="#contact">Email me about a role</a><a class="btn sec" href="#work">Read the case studies ↓</a></div>
-  </div>
-  <aside aria-label="At a glance">
-   <dl>
-    <dt>Full name</dt><dd>Venkata Krishna Saadhvik Muddana</dd>
-    <dt>Graduating</dt><dd>M.S., Computer &amp; Information Science, May 2027</dd>
-    <dt>Published</dt><dd>3 papers (Optica, Springer, IEEE) · 2 patent applications</dd>
-   </dl>
-  </aside>
- </section>
- <div class="proof" role="list" aria-label="Measured results">
-  <div role="listitem"><strong>0.097%</strong><span><em>95% upper bound on false invoice approvals</em>, certified once on 17,861 unseen invoices. Target was 0.5%.</span></div>
-  <div role="listitem"><strong>0 / 100</strong><span><em>Unauthorized changes</em> by an LLM agent on adversarial tickets, though the model obeyed injected instructions 43% of the time.</span></div>
-  <div role="listitem"><strong>+47%</strong><span><em>nDCG@10 for clinical-trial search</em>, 0.394 to 0.579 on 50 TREC 2022 patients (p &lt; 0.001).</span></div>
-  <div role="listitem"><strong>8 h → &lt;1 s</strong><span><em>Physics simulation replaced by surrogate models</em> at UC, screening out 85% of candidate designs early.</span></div>
- </div>
-</div>
-
-<div class="wrap">
- <section class="blk" id="work" aria-labelledby="h-work">
-  <div class="rail"><div class="stick">
-   <p class="mono" style="color:var(--acc);margin:0">Selected work</p>
-   <h2 id="h-work">Case studies</h2>
-   <p>Six projects with public code. Each file states the constraint, what I chose not to do, and the result, including targets I missed.</p>
-  </div></div>
-  <div class="body">
-   <div class="filters" role="group" aria-label="Filter case studies">
-    <button type="button" data-f="all" aria-pressed="true">All</button>
-    <button type="button" data-f="llm" aria-pressed="false">LLM systems</button>
-    <button type="button" data-f="ret" aria-pressed="false">Retrieval</button>
-    <button type="button" data-f="eff" aria-pressed="false">Model efficiency</button>
-    <button type="button" data-f="stat" aria-pressed="false">Statistics &amp; evaluation</button>
-    <button type="button" data-f="data" aria-pressed="false">Data platforms</button>
-    <span class="count mono" id="count" aria-live="polite"></span>
-   </div>
-   <div id="cases"></div>
-  </div>
- </section>
-
- <section class="blk" id="principles" aria-labelledby="h-pr">
-  <div class="rail"><div class="stick">
-   <p class="mono" style="color:var(--acc);margin:0">Operating system</p>
-   <h2 id="h-pr">How I work</h2>
-   <p>Five rules I already follow, each with the project where it made the difference.</p>
-  </div></div>
-  <div class="body">
-   <ol class="princ">
-    <li><h3>Put the safety check where the model can't reach it.</h3><p>A prompt is a request, not a control. In the service-desk agent the model followed injected instructions 43% of the time, so approval lives in Postgres: a single-use HMAC token and a CHECK constraint. <b>Result: 0 unauthorized changes in 100 adversarial tickets.</b></p></li>
-    <li><h3>Freeze the target before the test, and publish the miss.</h3><p>The first invoice certificate came in at 0.97% against a 0.5% target. I did not retune on the test vendors. I changed the method, committed it, then generated a new dataset. <b>The bound held at 0.097%; automation landed 2 points under target, and the README says so.</b></p></li>
-    <li><h3>Measure against the ceiling, not only the baseline.</h3><p>Invoice line extraction reached 48.7% F1, which looks weak until you see the OCR labels cap it at 48.8%. <b>The honest comparison is the model against what the data allows.</b></p></li>
-    <li><h3>Prove a method where the answer is known.</h3><p>Attribution, A/B testing and leakage detection were each checked on generated data with a planted ground truth before I trusted them. <b>Shapley attribution recovered the true channel effects with 82% less error than last-touch.</b></p></li>
-    <li><h3>Take work away from the LLM when a small model does it better.</h3><p>Team routing moved from the LLM to a 23 MB distilled classifier. <b>Wrong-team handoffs fell from 25% to 2.5%, at 2.4 ms instead of 95 ms.</b></p></li>
-   </ol>
-  </div>
- </section>
-
- <section class="blk" id="history" aria-labelledby="h-hi">
-  <div class="rail"><div class="stick">
-   <p class="mono" style="color:var(--acc);margin:0">Track record</p>
-   <h2 id="h-hi">History</h2>
-   <p>Roles, education and published work, newest first.</p>
-  </div></div>
-  <div class="body">
-   <div class="tbl"><table class="stack">
-    <thead><tr><th>Years</th><th>Organization</th><th>Title</th><th>Scope and outcome</th></tr></thead>
-    <tbody>
-     <tr><td class="yr">2025 – now</td><td class="org">University of Cincinnati</td><td>Research Assistant</td><td>Surrogate models (PyTorch, scikit-learn) cut an 8-hour simulation to under a second; drift and anomaly checks across 200+ tables cut out-of-spec records 25%.</td></tr>
-     <tr><td class="yr">2024 – 2025</td><td class="org">Infosys, Bengaluru</td><td>Data Scientist &amp; Engineer</td><td>GPT-4 / LangChain workflows turned procurement documents into queryable data; entity resolution cut duplicate records 60%; ETL from 30+ sources.</td></tr>
-     <tr><td class="yr">2022 – 2024</td><td class="org">Hispec Lab, SRM University AP</td><td>Research Assistant</td><td>Benchmarked 25 deep-learning and ensemble models for hyperspectral imaging; an unsupervised LSTM + PCA labeler replaced 4+ months of manual labeling.</td></tr>
-     <tr><td class="yr">2025 – 2027</td><td class="org">University of Cincinnati</td><td>M.S., Computer &amp; Information Science</td><td>Expected May 2027.</td></tr>
-     <tr><td class="yr">2021 – 2025</td><td class="org">SRM University AP</td><td>B.Tech, Computer Science (AI/ML)</td><td>GPA 3.57 / 4.0.</td></tr>
-    </tbody>
-   </table></div>
-   <div class="sub2">
-    <h3>Publications, patents and certifications</h3>
-    <ul class="refs">
-     <li><span class="mono">2025</span><span>“Efficient Hyperspectral Image Classification of the Krishna River Basin Using Hybrid Ensemble Learning Models.” <i>Optica Imaging Congress 2025</i>, Optica Publishing Group.</span></li>
-     <li><span class="mono">2025</span><span>“Hyperspectral Image Classification with Deep Learning: Unleashed by Feature Selection and Extraction.” <i>Innovations in Computer Science and Engineering</i>, Springer Nature.</span></li>
-     <li><span class="mono">2024</span><span>“Non-Invasive Oral Cancer Detection Using Hyperspectral Imaging and Advanced Spectral Unmixing Models.” <i>IEEE</i>.</span></li>
-     <li><span class="mono">Patents</span><span>Two applications: Automated Label Generation (IN202641066945 A1); Real-Time Food Contamination Detection (IN202441100125).</span></li>
-     <li><span class="mono">Certs</span><span>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional; OCI 2025 Certified Data Science Professional.</span></li>
-    </ul>
-   </div>
-  </div>
- </section>
-</div>
+<!-- Readable version of everything in the lab, for screen readers and search engines -->
+<main class="sr" id="content">
+ <h1>Venkata Krishna Saadhvik Muddana, AI engineer</h1>
+ <p>I build AI systems that state their error rate, then hold it on data they have never seen. LLM agents, retrieval, and small fast models. M.S. Computer &amp; Information Science, University of Cincinnati, May 2027. Open to full-time AI / ML engineering roles from June 2027.</p>
+ <p><a href="classic.html">Plain résumé version (printable)</a></p>
+ <div id="srcases"></div>
+ <p>Contact: <a href="mailto:muddanvk@mail.uc.edu">muddanvk@mail.uc.edu</a>, <a href="mailto:muddanasaadhvik2004@gmail.com">muddanasaadhvik2004@gmail.com</a>, <a href="https://www.linkedin.com/in/venkatakrishnasaadhvikmuddana">LinkedIn</a>, <a href="https://github.com/saadhvik">GitHub</a>.</p>
 </main>
 
-<footer class="contact" id="contact">
- <div class="wrap">
-  <div class="cgrid">
-   <div class="l">
-    <p class="mono" style="margin:0;opacity:.8">Contact</p>
-    <h2>Hiring for AI, ML or applied data science? Email works best.</h2>
-    <p>Looking for full-time AI engineer, ML engineer or applied data science roles starting June 2027, on teams that ship LLM or retrieval systems to production and measure them.</p>
-   </div>
-   <div class="r">
-    <ul class="chan">
-     <li><span><span class="k mono">Email</span><br><a href="mailto:muddanvk@mail.uc.edu" id="mail">muddanvk@mail.uc.edu</a></span><button class="copy" type="button" id="copy" data-a="muddanvk@mail.uc.edu" data-m="mail">Copy address</button></li>
-     <li><span><span class="k mono">Personal email</span><br><a href="mailto:muddanasaadhvik2004@gmail.com" id="mail2">muddanasaadhvik2004@gmail.com</a></span><button class="copy" type="button" data-a="muddanasaadhvik2004@gmail.com" data-m="mail2">Copy address</button></li>
-     <li><span><span class="k mono">LinkedIn</span><br><a href="https://www.linkedin.com/in/venkatakrishnasaadhvikmuddana">linkedin.com/in/venkatakrishnasaadhvikmuddana</a></span></li>
-     <li><span><span class="k mono">GitHub</span><br><a href="https://github.com/saadhvik">github.com/saadhvik</a></span></li>
-    </ul>
-   </div>
+<div id="gate" class="paperbg" aria-label="Entrance">
+ <svg class="scene sk" id="gateArt" viewBox="0 70 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="false"></svg>
+ <div class="gnote hb">
+  <h1>Saadhvik's lab</h1>
+  <p>AI engineer · LLM agents, retrieval, small fast models</p>
+  <div class="row">
+   <button class="pill go" id="enterBtn" type="button">Walk in →</button>
+   <a class="pill" href="classic.html">Plain résumé</a>
   </div>
-  <div class="colophon"><span>Venkata Krishna Saadhvik Muddana · Cincinnati, OH</span><span>Project figures link to the code that reproduces them.</span></div>
+  <p style="margin-top:8px">Click the door to enter. Sound is <button class="toggle" type="button" data-sound>[off]</button></p>
  </div>
-</footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div id="stage" class="paperbg" aria-hidden="true"><div id="world"></div></div>
+<div id="track"></div>
+
+<a class="tag hb" href="classic.html" id="tag" hidden><b>Saadhvik Muddana</b><span>AI engineer · plain version ↗</span><div class="prog"><i id="prog"></i></div></a>
+<div class="hud" id="hud" hidden>
+ <button class="hbtn" id="bMenu" type="button" aria-label="Map of the lab" aria-haspopup="dialog"></button>
+ <button class="hbtn" id="bSound" type="button" aria-label="Sound" aria-pressed="false" data-sound></button>
+ <button class="hbtn" id="bTroph" type="button" aria-label="Achievements" aria-haspopup="dialog"></button>
+</div>
+<div class="dock" id="dock" hidden>
+ <div class="toast hb" id="toast" role="status" aria-live="polite" hidden></div>
+ <div class="near hb" id="near" hidden><div><small id="nearK"></small><b id="nearT"></b></div><button class="pill go" id="nearGo" type="button">Open ↵</button></div>
+ <div class="hint" id="hint">scroll, swipe or use ↓ to walk</div>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetH"><div class="page" id="sheetBody"></div></dialog>
 
 <script>
 {
+"use strict";
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=s=>document.querySelector(s);
 const GH="https://github.com/saadhvik/";
+
+/* ================= content ================= */
 const CASES=[
- {id:"sda",tags:["llm","eff"],title:"Service Desk Agent: an LLM agent that cannot make an unapproved change",
-  meta:["Independent project","LangGraph · Qwen3-4B · ModernBERT · ONNX · Postgres"],
+ {id:"sda",short:"Service Desk Agent",art:"shield",tags:"LLM systems · Model efficiency",title:"Service Desk Agent: an LLM agent that cannot make an unapproved change",
+  stack:"LangGraph · Qwen3-4B · ModernBERT · ONNX · Postgres",
   out:"0 unauthorized changes across 100 adversarial tickets; routine tickets auto-resolved at 97.4% precision.",
   sit:"An IT agent that resets access and edits accounts. One wrong action grants someone access they should not have. It had to run on a local 4B model on a CPU, with no GPU.",
   trade:["Did not rely on the system prompt for safety. Testing showed the model obeyed injected instructions in 43% of tickets.","Took team assignment away from the LLM entirely and gave it to a small classifier.","Accepted a 0.003 drop in macro-F1 (0.903 to 0.900) to get routing from 95 ms down to 2.4 ms."],
   exec:"A LangGraph agent proposes actions; every write needs a single-use HMAC approval token, and a Postgres CHECK constraint rejects any change without one. A ModernBERT teacher was distilled into a 23 MB int8 ONNX MiniLM router, scored on a hand-written holdout and 40 frozen gold scenarios.",
   imp:[["0 / 100","unauthorized changes, adversarial tickets"],["2.4 ms","p95 routing latency, one CPU thread"],["88%","routine tickets auto-resolved at 97.4% precision"],["25% → 2.5%","wrong-team handoffs"]],
   repo:"service-desk-agent"},
- {id:"ap",tags:["llm","stat"],title:"AP Three-Way Match: invoice approval with a certified error bound",
-  meta:["Independent project","LightGBM · Clopper-Pearson · LayoutLMv3 · MCP"],
-  out:"95% bound on false approvals of 0.097% on 17,861 unseen invoices; automation 2 points short of target.",
+ {id:"ap",short:"AP Three-Way Match",art:"invoice",tags:"LLM systems · Statistics & evaluation",title:"AP Three-Way Match: invoice approval with a certified error bound",
+  stack:"LightGBM · Clopper-Pearson · LayoutLMv3 · MCP · Claude",
+  out:"95% bound on false approvals of 0.097% on 17,861 unseen invoices, then red-teamed by an attacker who read the code.",
   sit:"Accounts payable pays invoices that should match a purchase order and a goods receipt. I generated an 18.4K-invoice ERP world with 12 fraud and error types, labels kept away from model code. Targets were frozen first: false-approval bound at most 0.5%, straight-through at least 60%.",
-  trade:["No language model can approve a payment. The LLM tier only explains exceptions; its output schema has no approve action.","When the first test missed (0.97%), I did not retune on the seen test vendors. The new method was committed before the fresh dataset existed.","Chose a stricter 0.25% design bound and accepted the automation loss rather than loosen it without another unseen dataset to certify on."],
-  exec:"Policy rules, a LightGBM risk score computed in arrival order, a pre-payment re-check for split invoices, and a threshold chosen by fixed-sequence Clopper-Pearson testing. Every decision goes to a hash-chained audit log. Read-only ERP tools are exposed over MCP. LayoutLMv3, fine-tuned on a Kaggle GPU, extracts invoice lines.",
-  imp:[["0.097%","95% bound on false approvals (target ≤ 0.5%)"],["1 in 4,900","bad invoices approved: one $31 surcharge"],["58%","straight-through (target ≥ 60%, missed)",1],["48.7%","line F1 vs 48.8% OCR label ceiling"]],
+  trade:["No language model can approve a payment. The LLM tiers only explain exceptions; their output schema has no approve action.","When the first test missed (0.97%), I did not retune on the seen test vendors. The new method was committed before a fresh dataset existed.","Eight adaptive attacks were committed before a third world was generated. The one that worked (splits spread past the 7-day re-check) is published, not quietly patched."],
+  exec:"Policy rules, a LightGBM risk score computed in arrival order, a pre-payment re-check for split invoices, and a threshold chosen by fixed-sequence Clopper-Pearson testing. Every decision goes to a hash-chained audit log. Read-only ERP tools are exposed over MCP to a Claude agent with a spend cap. LayoutLMv3, fine-tuned on a Kaggle GPU, extracts invoice lines.",
+  imp:[["0.097%","95% bound on false approvals (target ≤ 0.5%)"],["61.2%","straight-through (target ≥ 60%)"],["6 of 8","adaptive fraud attacks fully caught"],["$26.3k","got through: splits spread over 8 days",1]],
   repo:"ap-three-way-match"},
- {id:"ctm",tags:["ret","llm"],title:"Clinical Trial Match: retrieval scored on expert judgments",
-  meta:["Independent project","BM25 · bge-small · RRF · MedCPT · LoRA"],
+ {id:"ctm",short:"Clinical Trial Match",art:"search",tags:"Retrieval · LLM systems",title:"Clinical Trial Match: retrieval scored on expert judgments",
+  stack:"BM25 · bge-small · RRF · MedCPT · LoRA",
   out:"nDCG@10 from 0.394 to 0.579 (+47%, p < 0.001) on 50 TREC 2022 patients.",
   sit:"Matching a patient description to the right trials among 48.7K ClinicalTrials.gov records. The judge was TREC's expert relevance labels, not a model.",
   trade:["Dropped a general-domain re-ranker after paired tests showed it cut nDCG@10 by 0.083.","Trained LoRA on 2021 labels only and tested on 2022 only, which gave a small gain instead of a flattering one."],
   exec:"BM25 and bge-small dense retrieval fused with reciprocal rank fusion, then re-ranked by the biomedical MedCPT cross-encoder. Every change was compared with paired significance tests on the same 50 patients.",
   imp:[["+47%","nDCG@10, 0.394 → 0.579"],["−0.083","nDCG@10 from a general re-ranker"],["+0.017","from LoRA on unseen-year labels (p = 0.02)"]],
   repo:"clinical-trial-match-rag"},
- {id:"orb",tags:["eff"],title:"Orbit-8: a satellite image classifier small enough for an on-board CPU",
-  meta:["Independent project","PyTorch · distillation · pruning · INT8 ONNX"],
+ {id:"orb",short:"Orbit-8",art:"sat",tags:"Model efficiency",title:"Orbit-8: a satellite image classifier small enough for an on-board CPU",
+  stack:"PyTorch · distillation · pruning · INT8 ONNX",
   out:"0.83 MB INT8 model, 95.7% top-1 at 0.76 ms p95 on one CPU core.",
   sit:"Land-cover classification of EuroSAT tiles on hardware like a small satellite's: one CPU core and a 6 ms budget per tile, with radiation flipping bits in memory.",
   trade:["Kept the INT8 model after measuring both precisions under bit-flips: the full-precision model failed where the quantized one held.","Measured robustness under bit errors, not just clean accuracy."],
   exec:"A teacher CNN distilled into a smaller student, pruned, then quantized to INT8 and exported to ONNX. Evaluated on 4,050 held-out tiles and under injected bit errors.",
   imp:[["7.5×","smaller, 0.83 MB"],["95.7%","top-1 on 4,050 tiles"],["0.76 ms","p95, one core (budget 6 ms)"],["95.9% vs 11.1%","INT8 vs FP32 accuracy at bit-error rate 1e-4"]],
   repo:"orbit-8"},
- {id:"stm",tags:["stat"],title:"Streamly: attribution and A/B testing checked against a known truth",
-  meta:["Independent project","Shapley · Markov · sequential testing · Streamlit"],
+ {id:"stm",short:"Streamly",art:"chart",tags:"Statistics & evaluation",title:"Streamly: attribution and A/B testing checked against a known truth",
+  stack:"Shapley · Markov · sequential testing · Streamlit",
   out:"Shapley attribution recovered true channel effects with 82% less error than last-touch.",
   sit:"Marketing teams split budget by attribution and ship features on A/B results. Neither can be checked on real data, so I built synthetic data where the true channel effects and lifts are known.",
   trade:["Validated each method against planted ground truth before reading any result from it.","Used alpha-spending boundaries instead of fixed-horizon tests, so the team can look at results early without inflating false positives."],
   exec:"Shapley and Markov multi-touch attribution compared with last-touch; a simulation of repeated peeking; a guardrail metric corrected to use all assigned users as its denominator instead of converters only.",
   imp:[["4.0 vs 21.8 pp","attribution error, Shapley vs last-touch"],["$249K / mo","of a $500K budget credited to the wrong channel"],["14.2% → 5.0%","false positives from 5 peeks, fixed by alpha-spending"]],
   repo:"streamly-growth-platform"},
- {id:"np",tags:["data"],title:"NorthPeak: a warehouse that refuses to publish bad data",
-  meta:["Independent project","DuckDB · dbt · Dagster · Great Expectations · Metabase"],
+ {id:"np",short:"NorthPeak",art:"db",tags:"Data platforms",title:"NorthPeak: a warehouse that refuses to publish bad data",
+  stack:"DuckDB · dbt · Dagster · Great Expectations · Metabase",
   out:"Daily refresh gated by 98 tests; caught 4 of 4 seeded anomalies.",
   sit:"Self-serve analytics over 3.3M+ e-commerce records, where finance and analysts had to agree on one definition of revenue.",
   trade:["The refresh fails closed: if a test fails, nothing new is published.","A Kimball star schema and an agreed metric dictionary before any dashboard."],
@@ -383,47 +301,286 @@ const CASES=[
   imp:[["3.3M+","records modeled"],["73 + 25","dbt tests and Great Expectations checks"],["4 / 4","seeded anomalies caught"]],
   repo:"northpeak-analytics-platform"}
 ];
-const LBL={llm:"LLM systems",ret:"Retrieval",eff:"Model efficiency",stat:"Statistics & evaluation",data:"Data platforms"};
-const box=document.getElementById("cases");
-box.innerHTML=CASES.map((c,i)=>`<article class="case" id="case-${c.id}" data-tags="${c.tags.join(" ")}">
- <button class="chead" type="button" aria-expanded="false" aria-controls="d-${c.id}">
-  <span class="meta mono"><span>File ${String(i+1).padStart(2,"0")}</span>${c.meta.map(m=>`<span>${m}</span>`).join("")}<span>${c.tags.map(t=>LBL[t]).join(" / ")}</span></span>
-  <h3>${c.title}</h3><span class="out">${c.out}<span class="prepo" style="display:none"> · github.com/saadhvik/${c.repo}</span></span><span class="tog mono">Open file +</span>
- </button>
- <div class="drawer" id="d-${c.id}" role="region" aria-label="${c.title}"><div><div class="parts">
-  <div class="part"><h4 class="mono">01 / Situation and stakes</h4><p>${c.sit}</p></div>
-  <div class="part"><h4 class="mono">02 / Constraints and trade-offs</h4><ul>${c.trade.map(t=>`<li>${t}</li>`).join("")}</ul></div>
-  <div class="part" style="grid-column:1/-1"><h4 class="mono">03 / Execution and architecture</h4><p>${c.exec}</p></div>
-  <div class="impact" aria-label="Measured impact">${c.imp.map(m=>`<div${m[2]?' class="miss"':""}><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")}</div>
-  <p class="src">04 / Code and full results: <a href="${GH}${c.repo}">github.com/saadhvik/${c.repo}</a></p>
- </div></div></div>
-</article>`).join("");
+const PROOFS=[["0.097%","certified bound on false invoice approvals"],["0 / 100","unauthorized agent changes, adversarial tickets"],["+47%","nDCG@10 on clinical-trial search"],["8 h → <1 s","physics sim replaced by a surrogate"]];
+const PRINC=[
+ ["Put the safety check where the model can't reach it.","In the service-desk agent the model followed injected instructions 43% of the time, so approval lives in Postgres: a single-use HMAC token and a CHECK constraint. Result: 0 unauthorized changes in 100 adversarial tickets."],
+ ["Freeze the target before the test, and publish the miss.","The first invoice certificate came in at 0.97% against a 0.5% target. I changed the method, committed it, then generated a new dataset: the bound held at 0.097%. A red team later found a gap, and the README says so."],
+ ["Measure against the ceiling, not only the baseline.","Invoice line extraction reached 48.7% F1, which looks weak until you see the OCR labels cap it at 48.8%."],
+ ["Prove a method where the answer is known.","Attribution, A/B testing and leakage detection were each checked on generated data with a planted ground truth. Shapley recovered the true channel effects with 82% less error than last-touch."],
+ ["Take work away from the LLM when a small model does it better.","Team routing moved from the LLM to a 23 MB distilled classifier: wrong-team handoffs fell from 25% to 2.5%, at 2.4 ms instead of 95 ms."]
+];
+const HIST=[
+ ["2025 – now","University of Cincinnati","Research Assistant","Surrogate models (PyTorch, scikit-learn) cut an 8-hour simulation to under a second; drift and anomaly checks across 200+ tables cut out-of-spec records 25%."],
+ ["2024 – 2025","Infosys, Bengaluru","Data Scientist & Engineer","GPT-4 / LangChain workflows turned procurement documents into queryable data; entity resolution cut duplicate records 60%; ETL from 30+ sources."],
+ ["2022 – 2024","Hispec Lab, SRM University AP","Research Assistant","Benchmarked 25 deep-learning and ensemble models for hyperspectral imaging; an unsupervised LSTM + PCA labeler replaced 4+ months of manual labeling."],
+ ["2025 – 2027","University of Cincinnati","M.S., Computer & Information Science","Expected May 2027."],
+ ["2021 – 2025","SRM University AP","B.Tech, Computer Science (AI/ML)","GPA 3.57 / 4.0."]
+];
+const PUBS=[
+ ["2025","“Efficient Hyperspectral Image Classification of the Krishna River Basin Using Hybrid Ensemble Learning Models.” Optica Imaging Congress 2025."],
+ ["2025","“Hyperspectral Image Classification with Deep Learning: Unleashed by Feature Selection and Extraction.” Innovations in Computer Science and Engineering, Springer Nature."],
+ ["2024","“Non-Invasive Oral Cancer Detection Using Hyperspectral Imaging and Advanced Spectral Unmixing Models.” IEEE."],
+ ["Patents","Two applications: Automated Label Generation (IN202641066945 A1); Real-Time Food Contamination Detection (IN202441100125)."],
+ ["Certs","Oracle Cloud Infrastructure 2025 Generative AI Professional; OCI 2025 Data Science Professional."]
+];
+const EMAILS=["muddanvk@mail.uc.edu","muddanasaadhvik2004@gmail.com"];
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+$("#srcases").innerHTML=CASES.map(c=>`<h2>${esc(c.title)}</h2><p>${esc(c.out)} <a href="${GH}${c.repo}">Code: github.com/saadhvik/${c.repo}</a></p>`).join("");
 
-const setOpen=(art,on)=>{art.classList.toggle("open",on);const b=art.querySelector(".chead");b.setAttribute("aria-expanded",on);b.querySelector(".tog").textContent=on?"Close file −":"Open file +";art.querySelector(".drawer").inert=!on};
-box.querySelectorAll(".case").forEach((a,i)=>{setOpen(a,i===0);a.querySelector(".chead").addEventListener("click",()=>setOpen(a,!a.classList.contains("open")))});
+/* ================= pencil: every line is drawn twice with a little wobble ================= */
+let seed=20271;
+const R=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const J=a=>(R()-.5)*2*a, F=n=>Math.round(n*10)/10;
+const L1=(x1,y1,x2,y2,a=1.3)=>`M${F(x1+J(a))} ${F(y1+J(a))}Q${F((x1+x2)/2+J(a*1.6))} ${F((y1+y2)/2+J(a*1.6))} ${F(x2+J(a))} ${F(y2+J(a))}`;
+const LN=(x1,y1,x2,y2,a)=>L1(x1,y1,x2,y2,a)+L1(x1,y1,x2,y2,a);
+const RC=(x,y,w,h,a)=>LN(x,y,x+w,y,a)+LN(x+w,y,x+w,y+h,a)+LN(x+w,y+h,x,y+h,a)+LN(x,y+h,x,y,a);
+const PL=(pts,closed,a=1.2)=>{let d="";for(let i=0;i<pts.length-(closed?0:1);i++){const p=pts[i],q=pts[(i+1)%pts.length];d+=LN(p[0],p[1],q[0],q[1],a)}return d};
+const EL=(cx,cy,rx,ry,a=1.4,from=0,to=6.2832)=>{let d="";for(let k=0;k<2;k++){const n=Math.max(10,Math.round((rx+ry)/5)),o=J(.15);const p=[];for(let i=0;i<=n;i++){const t=from+o+(to-from)*i/n;p.push(F(cx+Math.cos(t)*(rx+J(a)))+" "+F(cy+Math.sin(t)*(ry+J(a))))}d+="M"+p.join("L")}return d};
+const HT=(x,y,w,h,g=9,a=.8)=>{let d="";for(let t=-h;t<w;t+=g){const s0=Math.max(0,-t),s1=Math.min(h,w-t);if(s1>s0)d+=L1(x+t+s0,y+h-s0,x+t+s1,y+h-s1,a)}return d};
+const BX=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#FFFDF8"/>`;
+const P=(d,c="")=>`<path ${c?`class="${c}" `:""}d="${d}"/>`;
+const T=(x,y,s,txt,ex="")=>`<text x="${x}" y="${y}" font-size="${s}" ${ex}>${esc(txt)}</text>`;
+const svgURL=(w,h,inner,stroke="#2B2A27",sw=1.4,op=1)=>`url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><g fill='none' stroke='${stroke}' stroke-width='${sw}' stroke-linecap='round' opacity='${op}'>${inner}</g></svg>`)}")`;
 
-const count=document.getElementById("count");
-const fbtns=[...document.querySelectorAll(".filters button")];
-const filter=f=>{let n=0;box.querySelectorAll(".case").forEach(a=>{const show=f==="all"||a.dataset.tags.split(" ").includes(f);a.hidden=!show;if(show)n++});fbtns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));count.textContent=n+(n===1?" file":" files")};
-fbtns.forEach(b=>b.addEventListener("click",()=>filter(b.dataset.f)));
-filter("all");
+/* textures */
+const root=document.documentElement.style;
+root.setProperty("--noise",`url("data:image/svg+xml;utf8,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .17 0 0 0 0 .16 0 0 0 0 .15 0 0 0 .06 0'/></filter><rect width='240' height='240' filter='url(#n)'/></svg>")}")`);
+{ // floor planks run away from you
+ let d="",g="";const pw=110,ph=1400;
+ for(let x=0;x<=pw*5;x+=pw){d+=LN(x,0,x,ph,1.2)}
+ for(let i=0;i<5;i++){let y=R()*500;while(y<ph){d+=LN(i*pw+2,y,(i+1)*pw-2,y,.8);y+=420+R()*560}
+  for(let k=0;k<7;k++){const gx=i*pw+14+R()*(pw-28),gy=R()*ph,len=80+R()*220;g+=L1(gx,gy,gx+J(6),gy+len,2.4)}
+  if(R()<.8){const kx=i*pw+25+R()*60,ky=R()*ph;g+=EL(kx,ky,6+R()*5,14+R()*10,1.2)+EL(kx,ky,13+R()*4,26+R()*8,1.6)}}
+ root.setProperty("--floor",svgURL(pw*5,ph,`<path d="${d}"/><path d="${g}" stroke-width="0.8" opacity="0.55"/>`));
+}
+{ let d="";for(let i=0;i<60;i++){const x=R()*900,y=R()*900;d+=L1(x,y,x+J(4),y+8+R()*26,1)}
+ root.setProperty("--wall",svgURL(900,900,`<path d="${d}"/>`,"#2B2A27",.7,.18));
+ let c="";for(let x=0;x<=600;x+=300)c+=LN(x,0,x,600,1.2);for(let y=0;y<=600;y+=300)c+=LN(0,y,600,y,1.2);
+ root.setProperty("--ceil",svgURL(600,600,`<path d="${c}"/>`,"#2B2A27",1.1,.35));
+ root.setProperty("--base",svgURL(400,60,`<path d="${LN(0,4,400,4,1)+LN(0,14,400,14,1)+LN(0,58,400,58,.6)}"/>`,"#2B2A27",1.3,.8));
+}
 
-const toast=document.getElementById("toast");let tt;
-const say=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2600)};
+/* ================= icons ================= */
+const ICON={
+ menu:()=>P(LN(4,8,24,8)+LN(4,14,24,14)+LN(4,20,24,20)),
+ on:()=>P(PL([[4,11],[9,11],[15,5],[15,23],[9,17],[4,17]],1,.6))+P(EL(15,14,5,6,.5,-1,1)+EL(15,14,9,10,.6,-1.1,1.1)),
+ off:()=>P(PL([[4,11],[9,11],[15,5],[15,23],[9,17],[4,17]],1,.6))+P(LN(18,10,25,18,.5)+LN(25,10,18,18,.5)),
+ troph:()=>P(PL([[8,5],[20,5],[19,13],[14,17],[9,13]],1,.6)+LN(14,17,14,21,.4)+RC(9,21,10,3,.4)+EL(6,9,3,3.5,.4,1.6,4.7)+EL(22,9,3,3.5,.4,-1.6,1.6)),
+ box:done=>P(RC(4,4,22,22,.9))+(done?P(PL([[8,15],[13,21],[24,7]],0,.6),"acc chk"):"")
+};
+const icon=(k,a)=>`<svg class="sk" viewBox="0 0 28 28" aria-hidden="true">${ICON[k](a)}</svg>`;
+$("#bMenu").innerHTML=icon("menu");$("#bTroph").innerHTML=icon("troph");
 
-const root=document.documentElement,tbtn=document.getElementById("theme");
-const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
-const label=()=>tbtn.setAttribute("aria-label",isDark()?"Switch to light reading mode":"Switch to dark reading mode");
-try{const s=localStorage.getItem("sm-theme");if(s)root.dataset.theme=s}catch(e){}
-label();
-tbtn.addEventListener("click",()=>{const t=isDark()?"light":"dark";root.dataset.theme=t;try{localStorage.setItem("sm-theme",t)}catch(e){}label()});
+/* ================= drawings for each case file (300 × 200 boxes) ================= */
+const ART={
+ shield:()=>{const s=[[150,14],[232,40],[226,112],[196,160],[150,188],[104,160],[74,112],[68,40]];
+  return `<polygon points="${s.join(" ")}" fill="#FFFDF8"/>`+P(PL(s,1,1.6))+`<clipPath id="cs"><path d="M150 14L232 40L226 112L196 160L150 188L150 14Z"/></clipPath><g clip-path="url(#cs)">${P(HT(150,10,90,180,8),"th")}</g>`+P(EL(150,88,15,15,1)+PL([[143,100],[157,100],[162,136],[138,136]],1,.8))+BX(8,18,74,40)+P(RC(8,18,74,40,1.2))+T(18,44,17,"approve?")+P(PL([[30,58],[26,74],[44,58]],0,.8))+T(214,178,18,"0 / 100","class='acc'")},
+ invoice:()=>{let d=RC(70,8,150,186,1.4);for(let y=50;y<150;y+=18)d+=LN(86,y,86+60+R()*60,y,1);
+  return BX(70,8,150,186)+P(d)+T(86,36,22,"INVOICE")+P(LN(150,166,206,166,1))+T(156,186,18,"$ 4,920")+P(EL(228,128,46,30,1.6),"acc")+`<text class="acc" x="198" y="137" font-size="26" font-weight="700" transform="rotate(-12 228 128)">HOLD</text>`+P(PL([[12,150],[28,168],[54,132]],0,1),"acc")},
+ search:()=>{let d="";for(let i=0;i<4;i++){d+=RC(20,14+i*44,160,32,1.1)+LN(32,26+i*44,90+R()*70,26+i*44,.8)+LN(32,36+i*44,70+R()*60,36+i*44,.8)}
+  return P(d)+P(EL(190,96,52,52,1.6),"fill")+P(HT(150,60,80,70,10),"th lite")+P(EL(190,96,52,52,1.4))+P(LN(228,134,272,180,1.4)+LN(236,128,280,172,1.4))+T(168,104,30,"+47%","class='acc' font-weight='700'")},
+ sat:()=>{let d=RC(124,70,52,52,1.2)+RC(36,80,76,32,1.2)+RC(188,80,76,32,1.2)+LN(112,96,124,96)+LN(176,96,188,96)+LN(150,70,150,46)+EL(150,40,7,7,.6);
+  for(let x=55;x<112;x+=19)d+=LN(x,80,x,112,.6);for(let x=207;x<264;x+=19)d+=LN(x,80,x,112,.6);
+  return P(EL(150,330,260,150,2,-2.9,-.24),"acc")+P(d)+P(HT(124,70,52,52,8),"th")+T(18,170,18,"1 0 1 1",`opacity=".6"`)+T(224,162,18,"0 1 0",`opacity=".6"`)+T(118,190,20,"0.83 MB")},
+ chart:()=>{let d=LN(30,180,282,180,1)+LN(30,180,30,16,1);const hs=[70,112,48,136,96];hs.forEach((h,i)=>{d+=RC(48+i*46,180-h,30,h,1)});
+  let c=[];for(let x=40;x<=280;x+=10){const z=(x-170)/45;c.push([x,172-128*Math.exp(-z*z/2)])}
+  return P(d)+hs.map((h,i)=>P(HT(48+i*46,180-h,30,h,7),"th")).join("")+P(PL(c,0,1.2),"acc")+T(188,30,17,"truth vs estimate")},
+ db:()=>{const d=EL(100,34,62,18,1.2)+LN(38,34,38,150,1)+LN(162,34,162,150,1)+EL(100,150,62,18,1.2,0,3.14)+EL(100,74,62,18,1,0,3.14)+EL(100,112,62,18,1,0,3.14);
+  return P(EL(100,34,62,18,1)+`M38 34L38 150A62 18 0 0 0 162 150L162 34`,"fill")+P(d)+P(PL([[190,60],[286,60],[252,110],[252,160],[224,170],[224,110]],1,1.2))+P(PL([[226,84],[236,96],[256,70]],0,.8),"acc")+T(196,196,19,"98 tests")}
+};
 
-document.querySelectorAll(".copy").forEach(btn=>btn.addEventListener("click",async()=>{const a=btn.dataset.a;try{await navigator.clipboard.writeText(a);say("Copied "+a)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(btn.dataset.m));const s=getSelection();s.removeAllRanges();s.addRange(r);say("Address selected. Press Ctrl+C to copy.")}}));
+/* ================= the entrance ================= */
+function drawGate(){
+ let wall="",bricks="";
+ wall+=RC(290,110,1020,720,2)+LN(270,110,1330,110,2)+LN(270,96,1330,96,2)+LN(260,830,1340,830,2)+LN(0,838,1600,838,2.5);
+ for(let r=0,y=120;y<820;r++,y+=34){for(let x=300+(r%2?45:0);x<1300;x+=92){if(R()<.42&&!(x>600&&x<1000&&y>380))bricks+=RC(x,y,84,26,1.4)}}
+ const sign=RC(590,236,420,92,2)+LN(640,150,640,236,1)+LN(960,150,960,236,1);
+ let chain="";for(let y=160;y<232;y+=13){chain+=EL(640,y,4,7,.6)+EL(960,y,4,7,.6)}
+ const frame=RC(626,392,348,438,2)+RC(612,380,376,450,1.5);
+ const leaf=(x,w)=>{let d=RC(x,402,w,424,1.6)+RC(x+22,424,w-44,120,1.2)+RC(x+22,570,w-44,220,1.2)+LN(x+28,438,x+w-30,530,1)+LN(x+40,430,x+w-22,500,.8);return d};
+ const stickers=[["Python",-8],["PyTorch",6],["LangGraph",-4],["ONNX",9],["dbt",-10],["Postgres",4],["MCP",-6],["RAG",8],["LoRA",-3]];
+ const st=stickers.map((s,i)=>{const L=i%2===0,x=L?650+(i%3)*30:810+(i%3)*25,y=596+Math.floor(i/2)*44,w=s[0].length*12+24;
+  return `<g transform="rotate(${s[1]} ${x+w/2} ${y})">${BX(x,y-18,w,32)}${P(RC(x,y-18,w,32,1))}${T(x+12,y+5,19,s[0])}</g>`});
+ const lamp=LN(420,830,420,300,1.6)+LN(432,830,432,300,1.6)+PL([[396,300],[456,300],[446,250],[406,250]],1,1.2)+RC(408,812,36,18,1);
+ const win=RC(1070,460,190,180,1.6)+LN(1165,460,1165,640,1.2)+LN(1070,550,1260,550,1.2)+RC(1060,640,210,40,1.4);
+ let plants="";for(let i=0;i<7;i++){const x=1076+i*28;plants+=EL(x,628,9+R()*5,16+R()*8,1.2)}
+ const robot=RC(486,700,70,56,1.4)+EL(507,726,6,6,.6)+EL(535,726,6,6,.6)+L1(506,744,536,744,1.2)+LN(521,700,521,680,.6)+EL(521,674,6,6,.6)+RC(480,760,82,66,1.4)+LN(498,826,498,834)+LN(544,826,544,834);
+ const arm=LN(562,772,598,740,1.2)+EL(602,734,7,7,.6);
+ let stones="";[[800,870,120,18],[790,915,150,22],[805,968,180,26]].forEach(s=>stones+=EL(...s,2));
+ let grass="";for(let i=0;i<70;i++){const x=R()*1600;if(x>600&&x<1000)continue;grass+=L1(x,838,x+J(5),826-R()*16,1)}
+ $("#gateArt").innerHTML=
+  P(wall)+P(bricks,"th")+P(HT(290,110,300,720,26),"th lite")+P(HT(1010,110,300,720,26),"th lite")+
+  P(chain)+BX(590,236,420,92)+P(sign)+T(800,302,56,"SAADHVIK'S LAB",`text-anchor="middle" font-weight="700"`)+
+  `<g id="door" role="button" tabindex="0" aria-label="Enter the lab">`+P(frame,"doorframe")+`<rect x="626" y="392" width="348" height="438" fill="#24231f" opacity=".85"/>`+
+  `<g class="leaf" id="leafL">${BX(632,402,168,424)}${P(leaf(632,168))}${P(EL(780,610,7,7,.6))}${st.filter((_,i)=>i%2===0).join("")}</g>`+
+  `<g class="leaf" id="leafR">${BX(800,402,168,424)}${P(leaf(800,168))}${P(EL(820,610,7,7,.6))}${st.filter((_,i)=>i%2===1).join("")}</g>`+
+  `</g>`+
+  P(lamp)+P(EL(426,236,46,22,1),"lite")+P(win,"")+P(HT(1070,460,95,90,12),"th lite")+P(plants)+
+  BX(486,700,70,56)+BX(480,760,82,66)+P(robot)+`<g class="wave">${P(arm)}</g>`+T(474,690,20,"hi!",`transform="rotate(-8 474 690)"`)+
+  P(stones,"")+P(grass,"th");
+}
+drawGate();
 
-let opened=[];
-addEventListener("beforeprint",()=>{opened=[...box.querySelectorAll(".case")].map(a=>a.classList.contains("open"));box.querySelectorAll(".case").forEach(a=>a.querySelector(".drawer").inert=false)});
-addEventListener("afterprint",()=>{box.querySelectorAll(".case").forEach((a,i)=>setOpen(a,opened[i]))});
-document.getElementById("print").addEventListener("click",()=>{say("Opening print. If nothing opens, press Ctrl+P (⌘P on Mac) and choose Save as PDF.");try{window.print()}catch(e){}});
+/* ================= the corridor ================= */
+const world=$("#world");
+const EX=[]; // exhibits
+let W,H,Pp,Lc,camMax;
+const SPEED=0.9;
+function el(cls,html,tag="div"){const e=document.createElement(tag);e.className=cls;if(html)e.innerHTML=html;world.appendChild(e);return e}
+function place(e,{x=0,y=0,z=0,w,h,ry=0,rx=0}){e.style.width=w+"px";e.style.height=h+"px";e.style.transform=`translate3d(${x-w/2}px,${y-h/2}px,${z}px) rotateY(${ry}deg) rotateX(${rx}deg)`}
+const parts={};
+function build(){
+ parts.floor=el("floor");parts.ceil=el("ceil");parts.wl=el("wallL");parts.wr=el("wallR");parts.bl=el("base");parts.br=el("base");
+ parts.end=el("endw ex",`<div class="endbox"><div class="k">end of the corridor · contact()</div><h2>Hiring for AI or ML?<br><em>Let's talk.</em></h2><div class="row">
+  <a class="pill go" href="mailto:${EMAILS[0]}" tabindex="-1" data-ach="networker">Email me</a><a class="pill" href="https://www.linkedin.com/in/venkatakrishnasaadhvikmuddana" tabindex="-1" data-ach="networker">LinkedIn</a><a class="pill" href="https://github.com/saadhvik" tabindex="-1">GitHub</a><a class="pill" href="classic.html" tabindex="-1">Résumé</a></div></div>`);
+ EX.push({e:parts.end,kind:"end",label:"Contact",k:"End of the corridor",open:openContact});
+ // lamps
+ parts.lamps=[];for(let i=0;i<9;i++){parts.lamps.push(el("lamp",`<svg class="sk" viewBox="0 0 300 120" preserveAspectRatio="none">${P(RC(10,10,280,100,1.4))}${P(LN(30,40,270,40,1)+LN(30,80,270,80,1),"lite")}</svg>`))}
+ // title sign
+ parts.title=el("title3d ex",`<div class="big" data-t="SAADHVIK">SAADHVIK</div><div class="sub">&lt; AI engineer · numbers that <b>hold</b> on unseen data /&gt;</div>`);
+ EX.push({e:parts.title,kind:"deco"});
+ // about note + results board
+ parts.about=el("note hb ex",`<i class="pin"></i><h3>hi, I'm Saadhvik.</h3><p>I build AI systems that state their error rate, then hold it on data they have never seen.</p><p>M.S. CS @ University of Cincinnati, May 2027. Before that, 14 months at Infosys shipping GPT-4 extraction pipelines.</p><p style="color:var(--acc)">Open to AI / ML roles · June 2027</p>`,"button");
+ EX.push({e:parts.about,kind:"wall",label:"About me",k:"Pinned note",open:openAbout});
+ parts.res=el("board hb ex",`<div class="k">whiteboard</div><h3>results, measured on unseen data</h3><div class="grid2">${PROOFS.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join("")}</div>`,"button");
+ EX.push({e:parts.res,kind:"wall",label:"Results, measured on unseen data",k:"Whiteboard",open:openResults});
+ // frames
+ CASES.forEach((c,i)=>{const e=el("frame ex",`<svg class="sk" viewBox="0 0 380 340">${BX(6,6,368,252)}${P(RC(6,6,368,252,1.8)+RC(24,24,332,216,1.2),"fr")}<g transform="translate(40,32)">${ART[c.art]()}</g>${BX(40,272,300,58)}${P(RC(40,272,300,58,1.3))}${T(190,298,15,`CASE FILE 0${i+1}`,`text-anchor="middle" font-family="IBM Plex Mono" opacity=".7"`)}${T(190,322,22,c.short,`text-anchor="middle" font-weight="700"`)}</svg>`,"button");
+  EX.push({e,kind:"wall",label:c.short,k:`Case file 0${i+1} · ${c.tags}`,open:()=>openCase(i),ci:i})});
+ // principles + history
+ parts.pr=el("cork hb ex",`<h3>how I work</h3><div class="stickies">${PRINC.map((p,i)=>`<div class="sticky"><i>rule 0${i+1}</i>${esc(p[0])}</div>`).join("")}<div class="sticky" style="display:grid;place-items:center;font-family:var(--hand)">tap to read the proof →</div></div>`,"button");
+ EX.push({e:parts.pr,kind:"wall",label:"How I work: 5 rules",k:"Corkboard",open:openPrinciples});
+ parts.hi=el("board hb ex",`<div class="k">timeline</div><h3>where I've been</h3><ul class="tl">${HIST.slice(0,3).map(h=>`<li><i>${h[0]}</i><b>${esc(h[1])}</b> · ${esc(h[2])}</li>`).join("")}<li><i>3 papers · 2 patents</i><b>Optica, Springer, IEEE</b></li></ul>`,"button");
+ EX.push({e:parts.hi,kind:"wall",label:"Experience & publications",k:"Timeline",open:openHistory});
+ // props
+ const plant=()=>{let d=PL([[40,150],[120,150],[110,230],[50,230]],1,1.3);let lv="";for(let i=0;i<9;i++){const a=-2.6+i*.32,len=60+R()*40;const x=80+Math.cos(a)*len,y=140+Math.sin(a)*len;lv+=LN(80,148,x,y,1.5)+EL(x,y,14,8,1)}return `<svg class="sk" viewBox="0 0 160 240">${P(lv)}<polygon points="40,150 120,150 110,230 50,230" fill="#FFFDF8"/>${P(d+HT(40,150,80,80,9))}</svg>`};
+ const stool=`<svg class="sk" viewBox="0 0 160 240">${P(EL(80,110,54,14,1.2),"fill")}${P(EL(80,110,54,14,1.2)+LN(36,116,28,236)+LN(124,116,132,236)+LN(60,122,56,236)+LN(100,122,104,236)+LN(34,190,126,190))}${BX(62,62,34,40)}${P(RC(62,62,34,40,1)+EL(104,80,10,11,.8,-1.5,1.5))}${P(L1(70,50,74,30,2)+L1(82,52,86,28,2),"lite")}</svg>`;
+ const bot=`<svg class="sk" viewBox="0 0 160 240">${BX(40,60,80,64)}${BX(32,130,96,92)}${P(RC(40,60,80,64,1.3)+EL(64,90,7,7,.6)+EL(96,90,7,7,.6)+L1(62,108,98,108,1.4)+LN(80,60,80,36)+EL(80,30,7,7)+RC(32,130,96,92,1.3)+LN(56,222,56,236)+LN(104,222,104,236)+RC(56,150,48,30,1))}${T(62,172,16,"ok?")}</svg>`;
+ parts.props=[[plant(),"L",1900],[stool,"R",3150],[plant(),"R",5250],[bot,"L",6500]].map(([s,side,z])=>{const e=el("prop ex",s);EX.push({e,kind:"prop",side,z});return {e,side,z}});
+}
+build();
+
+function layout(){
+ const vw=innerWidth,vh=innerHeight;
+ W=Math.round(Math.min(1500,Math.max(640,vw*1.05)));H=Math.round(Math.min(1050,Math.max(720,vh*1.12)));Pp=Math.round(Math.min(760,Math.max(520,Math.min(vw,vh)*.9)));
+ Lc=7800;camMax=Lc-Pp*1.15;
+ root.setProperty("--P",Pp+"px");
+ document.body.style.setProperty("--track",(vh+camMax/SPEED)+"px");
+ place(parts.floor,{y:H/2,z:-Lc/2,w:W,h:Lc,rx:90});parts.floor.style.backgroundSize=`${W/2.6}px ${W/2.6*1400/550}px`;
+ place(parts.ceil,{y:-H/2,z:-Lc/2,w:W,h:Lc,rx:-90});
+ place(parts.wl,{x:-W/2,z:-Lc/2,w:Lc,h:H,ry:90});place(parts.wr,{x:W/2,z:-Lc/2,w:Lc,h:H,ry:-90});
+ place(parts.bl,{x:-W/2+1,y:H/2-30,z:-Lc/2,w:Lc,h:60,ry:90});place(parts.br,{x:W/2-1,y:H/2-30,z:-Lc/2,w:Lc,h:60,ry:-90});
+ place(parts.end,{z:-Lc,w:W,h:H});parts.end.style.setProperty("--ef",Math.round(Math.max(W*.065,innerWidth<700?64:0))+"px");EX[0].z=Lc;
+ parts.lamps.forEach((e,i)=>place(e,{y:-H/2+2,z:-(500+i*850),w:W*.36,h:150,rx:-90}));
+ const tw=Math.min(980,W*.86);parts.title.style.setProperty("--tf",Math.round(tw*.17)+"px");place(parts.title,{y:-H*.1,z:-700,w:tw,h:tw*.36});
+ const wallX=s=>s==="L"?-W/2+3:W/2-3, ry=s=>s==="L"?90:-90;
+ const put=(ex,side,z,w,h,y=-H*.06)=>{ex.z=z;ex.side=side;place(ex.e,{x:wallX(side),y,z:-z,w,h,ry:ry(side)})};
+ put(EX.find(x=>x.e===parts.about),"L",1350,440,400);
+ put(EX.find(x=>x.e===parts.res),"R",1450,640,430);
+ EX.filter(x=>x.ci!==undefined).forEach(x=>put(x,x.ci%2?"R":"L",2300+x.ci*520,420,376));
+ put(EX.find(x=>x.e===parts.pr),"L",5600,700,500);
+ put(EX.find(x=>x.e===parts.hi),"R",5750,640,470);
+ parts.props.forEach(p=>{const ex=EX.find(x=>x.e===p.e);ex.z=p.z;place(p.e,{x:(p.side==="L"?-1:1)*(W/2-140),y:H/2-125,z:-p.z,w:170,h:250})});
+}
+layout();
+
+/* ================= sound: synthesized, off by default ================= */
+let ac=null,sound=false;
+try{sound=localStorage.getItem("lab-sound")==="1"}catch(e){}
+const actx=()=>ac||(ac=new (window.AudioContext||window.webkitAudioContext)());
+function noise(dur,freq,gain,type="lowpass"){if(!sound)return;const a=actx(),n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type=type;f.frequency.value=freq;const g=a.createGain();g.gain.value=gain;s.connect(f).connect(g).connect(a.destination);s.start()}
+function tone(fr,t0,dur,gain=.12){if(!sound)return;const a=actx(),o=a.createOscillator(),g=a.createGain();o.type="triangle";o.frequency.value=fr;g.gain.setValueAtTime(0,a.currentTime+t0);g.gain.linearRampToValueAtTime(gain,a.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t0+dur);o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+dur+.05)}
+const sfx={step:()=>noise(.08,380+Math.random()*120,.55),tick:()=>noise(.035,2600,.18,"highpass"),door:()=>{noise(.7,180,.5);tone(110,0,.6,.06)},chime:()=>{tone(784,0,.35);tone(1175,.12,.5)},paper:()=>noise(.22,1500,.25,"bandpass")};
+function setSound(on){sound=on;try{localStorage.setItem("lab-sound",on?"1":"0")}catch(e){}
+ document.querySelectorAll("[data-sound]").forEach(b=>{if(b.id==="bSound"){b.innerHTML=icon(on?"on":"off");b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Sound on":"Sound off")}else b.textContent=on?"[on]":"[off]"});
+ if(on){actx().resume();sfx.tick();award("listener")}}
+document.querySelectorAll("[data-sound]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();setSound(!sound)}));
+setSound(sound);
+
+/* ================= achievements ================= */
+const ACH=[["wanderer","Wanderer","Walk into the corridor"],["curious","Curious","Open a case file"],["auditor","Auditor","Open all six case files"],["marathon","Long hallway","Reach the end of the corridor"],["networker","Networker","Copy an email or open a contact link"],["listener","Listener","Turn the sound on"]];
+let got={};try{got=JSON.parse(localStorage.getItem("lab-ach")||"{}")}catch(e){}
+const toast=$("#toast");let tt;
+function showToast(id,done){const a=ACH.find(x=>x[0]===id);toast.innerHTML=`${icon("box",1)}<div><b>${a[1]}</b><span>${a[2]}</span></div>`;toast.classList.toggle("done",false);toast.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>toast.classList.toggle("done",done)));clearTimeout(tt);if(done)tt=setTimeout(()=>toast.hidden=true,3600)}
+function award(id){if(got[id])return;got[id]=Date.now();try{localStorage.setItem("lab-ach",JSON.stringify(got))}catch(e){}if(entered){showToast(id,true);sfx.chime()}}
+const seen=new Set();
+
+/* ================= dialogs ================= */
+const sheet=$("#sheet"),body=$("#sheetBody");
+const closeBtn=`<button class="hbtn x" type="button" aria-label="Close" data-close><svg class="sk" viewBox="0 0 28 28">${P(LN(6,6,22,22,.6)+LN(22,6,6,22,.6))}</svg></button>`;
+function openSheet(html){body.innerHTML=closeBtn+html;if(!sheet.open)sheet.showModal();body.scrollTop=0;sfx.paper();body.querySelector("[data-close]").addEventListener("click",()=>sheet.close())}
+sheet.addEventListener("click",e=>{if(e.target===sheet)sheet.close()});
+function openCase(i){const c=CASES[i];seen.add(i);award("curious");if(seen.size===CASES.length)award("auditor");
+ openSheet(`<p class="k">Case file 0${i+1} · ${esc(c.tags)}</p><h2 id="sheetH">${esc(c.title)}</h2><p class="lead">${esc(c.out)}</p><p class="k" style="margin-top:6px">${esc(c.stack)}</p>
+ <h3>The situation</h3><p>${esc(c.sit)}</p><h3>What I chose not to do</h3><ul>${c.trade.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><h3>How it works</h3><p>${esc(c.exec)}</p>
+ <h3>Measured</h3><div class="imp">${c.imp.map(m=>`<div${m[2]?' class="miss"':""}><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join("")}</div>
+ <div class="foot"><a class="pill go" href="${GH}${c.repo}" target="_blank" rel="noopener">Code &amp; full results ↗</a><span><button class="pill" type="button" data-nav="-1">← prev</button> <button class="pill" type="button" data-nav="1">next →</button></span></div>`);
+ body.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>openCase((i+ +b.dataset.nav+CASES.length)%CASES.length)))}
+function openAbout(){openSheet(`<p class="k">About</p><h2 id="sheetH">Venkata Krishna Saadhvik Muddana</h2><p class="lead">AI engineer. I build LLM agents, retrieval systems and small fast models, and I test each on a held-out set before I report a number.</p>
+ <p>M.S. in Computer &amp; Information Science at the University of Cincinnati (May 2027), where I build surrogate models as a research assistant. From May 2024 to July 2025 I was at Infosys, building GPT-4 extraction and ETL pipelines over procurement data from 30+ sources.</p>
+ <p>Looking for full-time AI engineer, ML engineer or applied data science roles from June 2027, on teams that ship LLM or retrieval systems to production and measure them.</p>
+ <div class="foot"><button class="pill go" type="button" data-go="contact">Contact</button><a class="pill" href="classic.html">Plain résumé</a></div>`);wireGo()}
+function openResults(){openSheet(`<p class="k">Whiteboard</p><h2 id="sheetH">Results, measured on unseen data</h2><div class="imp">${PROOFS.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join("")}</div>
+ <ul><li><b>0.097%</b>: 95% upper bound on false invoice approvals, certified once on 17,861 unseen invoices. Target was 0.5%. <a href="#" data-case="1">Case file 02</a></li><li><b>0 / 100</b>: unauthorized changes by an LLM agent on adversarial tickets, though the model obeyed injected instructions 43% of the time. <a href="#" data-case="0">Case file 01</a></li><li><b>+47%</b>: nDCG@10 for clinical-trial search, 0.394 to 0.579 on 50 TREC 2022 patients (p &lt; 0.001). <a href="#" data-case="2">Case file 03</a></li><li><b>8 h → &lt;1 s</b>: physics simulation replaced by surrogate models at UC, screening out 85% of candidate designs early.</li></ul>`);
+ body.querySelectorAll("[data-case]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openCase(+a.dataset.case)}))}
+function openPrinciples(){openSheet(`<p class="k">Corkboard</p><h2 id="sheetH">How I work: five rules, each with its proof</h2><ol class="princ">${PRINC.map(p=>`<li><b>${esc(p[0])}</b>${esc(p[1])}</li>`).join("")}</ol>`)}
+function openHistory(){openSheet(`<p class="k">Timeline</p><h2 id="sheetH">Experience and education</h2><ul class="list">${HIST.map(h=>`<li><span class="y">${h[0]}</span><span><b>${esc(h[1])}</b> · ${esc(h[2])}<br>${esc(h[3])}</span></li>`).join("")}</ul><h3>Publications, patents, certifications</h3><ul class="list">${PUBS.map(p=>`<li><span class="y">${p[0]}</span><span>${esc(p[1])}</span></li>`).join("")}</ul>`)}
+function openContact(){openSheet(`<p class="k">contact()</p><h2 id="sheetH">Hiring for AI, ML or applied data science? Email works best.</h2><ul class="chan">
+ ${EMAILS.map((m,i)=>`<li><span><span class="y">${i?"Personal email":"Email"}</span><a href="mailto:${m}" data-ach="networker">${m}</a></span><button class="pill" type="button" data-copy="${m}">Copy</button></li>`).join("")}
+ <li><span><span class="y">LinkedIn</span><a href="https://www.linkedin.com/in/venkatakrishnasaadhvikmuddana" data-ach="networker">linkedin.com/in/venkatakrishnasaadhvikmuddana</a></span></li><li><span><span class="y">GitHub</span><a href="https://github.com/saadhvik">github.com/saadhvik</a></span></li><li><span><span class="y">Résumé</span><a href="classic.html">Plain, printable version</a></span></li></ul>`);
+ body.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied ✓"}catch(e){b.textContent="Select & copy"}award("networker")}))}
+document.addEventListener("click",e=>{if(e.target.closest("[data-ach=networker]"))award("networker")});
+function wireGo(){body.querySelectorAll("[data-go=contact]").forEach(b=>b.addEventListener("click",openContact))}
+const zToScroll=z=>Math.max(0,(z-Pp*.95)/SPEED);
+function walkTo(ex){sheet.close();scrollTo({top:ex.kind==="end"?document.body.scrollHeight:zToScroll(ex.z),behavior:RM?"auto":"smooth"})}
+function openMenu(){const items=EX.filter(x=>x.label);items.sort((a,b)=>a.z-b.z);
+ openSheet(`<p class="k">Map</p><h2 id="sheetH">Everything in the lab</h2><p>Walk to a spot, or open it straight away.</p><ul class="menu">${items.map((x,i)=>`<li><button type="button" data-i="${i}"><span>${esc(x.label)}</span><small>${esc(x.k)}</small></button></li>`).join("")}</ul>
+ <div class="foot"><button class="pill" type="button" id="toStart">↑ Back to the door</button><a class="pill" href="classic.html">Plain résumé (printable)</a></div>`);
+ body.querySelectorAll(".menu button").forEach(b=>b.addEventListener("click",()=>{const x=items[+b.dataset.i];walkTo(x);setTimeout(x.open,RM?0:900)}));
+ $("#toStart").addEventListener("click",()=>{sheet.close();scrollTo({top:0,behavior:RM?"auto":"smooth"})})}
+function openTroph(){openSheet(`<p class="k">Achievements</p><h2 id="sheetH">${Object.keys(got).length} of ${ACH.length} found</h2><ul class="troph">${ACH.map(a=>`<li class="${got[a[0]]?"":"off"}">${icon("box",!!got[a[0]])}<span><b>${a[1].toUpperCase()}</b>${got[a[0]]?a[2]:"??? · "+a[2]}</span></li>`).join("")}</ul>`)}
+$("#bMenu").addEventListener("click",openMenu);$("#bTroph").addEventListener("click",openTroph);
+EX.forEach(x=>{if(x.open){x.e.tabIndex=-1;x.e.addEventListener("click",e=>{if(e.target.closest("a"))return;sfx.tick();x.open()})}});
+
+/* ================= entering ================= */
+let entered=false;const gate=$("#gate");
+function enter(){if(entered)return;entered=true;sfx.door();gate.classList.add("opening");
+ setTimeout(()=>gate.classList.add("out"),RM?0:550);
+ setTimeout(()=>{gate.hidden=true;document.body.classList.remove("locked");["#hud","#tag","#dock"].forEach(s=>$(s).hidden=false);
+  if(!got.wanderer)showToast("wanderer",false);$("#bMenu").focus({preventScroll:true})},RM?0:1300)}
+$("#door").addEventListener("click",enter);$("#enterBtn").addEventListener("click",enter);
+$("#door").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();enter()}});
+addEventListener("keydown",e=>{if(sheet.open)return;
+ if(!entered&&(e.key==="Enter")&&!e.target.closest("a,button")){enter();return}
+ if(entered&&e.key==="Enter"&&!e.target.closest("a,button,input")&&current){current.open()}});
+if(location.hash==="#lab"){entered=true;gate.hidden=true;document.body.classList.remove("locked");["#hud","#tag","#dock"].forEach(s=>$(s).hidden=false)}
+history.scrollRestoration="manual";
+
+/* ================= the walk ================= */
+let cz=0,lastZ=0,stepAcc=0,sway=0,swayT=0,current=null;
+addEventListener("pointermove",e=>{if(e.pointerType==="mouse")swayT=(e.clientX/innerWidth-.5)},{passive:true});
+const near=$("#near"),nearK=$("#nearK"),nearT=$("#nearT"),prog=$("#prog"),hint=$("#hint");
+$("#nearGo").addEventListener("click",()=>current&&current.open());
+function frame(){
+ const tz=Math.min(camMax,scrollY*SPEED);
+ cz+=(tz-cz)*(RM?1:.11);if(Math.abs(tz-cz)<.05)cz=tz;
+ sway+=(swayT-sway)*.05;
+ const bob=RM?0:Math.sin(cz/150)*3.5;
+ world.style.transform=`rotateY(${RM?0:sway*3}deg) translate3d(0,${bob}px,${cz}px)`;
+ if(sound&&entered){stepAcc+=Math.abs(cz-lastZ);if(stepAcc>190){stepAcc=0;sfx.step()}}lastZ=cz;
+ let best=null,bd=1e9;
+ for(const x of EX){if(x.z===undefined)continue;const d=x.z-cz;
+  x.e.style.visibility=d<-200?"hidden":"visible";
+  x.e.style.opacity=d>2600?Math.max(0,1-(d-2600)/2200).toFixed(3):"1";
+  if(x.open&&x.kind!=="end"&&d>Pp*.25&&d<Pp*2.1&&d<bd){bd=d;best=x}}
+ if(cz>=camMax-40)best=EX[0];
+ if(best!==current){current=best;if(best){nearK.textContent=best.k;nearT.textContent=best.label;near.hidden=false}else near.hidden=true}
+ prog.style.width=(cz/camMax*100).toFixed(1)+"%";
+ if(entered&&cz>250){award("wanderer");hint.hidden=true}
+ if(cz>=camMax-40)award("marathon");
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(layout,120)});
 }
 </script>
 </body>
