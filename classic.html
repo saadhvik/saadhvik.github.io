@@ -13,7 +13,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://saadhvik.github.io/">
 <meta property="og:title" content="Saadhvik Muddana, AI Engineer">
-<meta property="og:description" content="AI systems that state their error rate and hold it on unseen data: a 0.097% certified false-approval bound, 0 unauthorized agent actions in 100 adversarial tickets, +47% nDCG@10.">
+<meta property="og:description" content="AI systems that state their error rate and hold it on unseen data: a 0.156% certified false-approval bound, 0 unauthorized agent actions in 100 adversarial tickets, +47% nDCG@10.">
 <meta property="og:image" content="https://saadhvik.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -218,7 +218,7 @@ a{text-decoration:none}
   <div class="lede">
    <p class="eyebrow mono">AI engineer · M.S. Computer Science, University of Cincinnati · Cincinnati, OH</p>
    <h1 id="h1">I build AI systems that state their error rate, then hold it on data they have never seen.</h1>
-   <p class="sub">LLM agents, retrieval, and small fast models, each tested on a held-out set before I report a number. From May 2024 to July 2025 I worked at Infosys, building GPT-4 extraction and ETL pipelines over procurement data from 30+ sources.</p>
+   <p class="sub">LLM agents, retrieval, and small fast models, each tested on a held-out set before I report a number. From May 2024 to July 2025 I worked at Infosys, building an ML platform for corporate data scientists and analyzing large datasets in Spark and Hive to improve technician safety.</p>
    <p class="ponly">muddanvk@mail.uc.edu · muddanasaadhvik2004@gmail.com · linkedin.com/in/venkatakrishnasaadhvikmuddana · github.com/saadhvik · Available June 2027</p>
    <div class="ctas"><a class="btn pri" href="#contact">Email me about a role</a><a class="btn sec" href="#work">Read the case studies ↓</a></div>
   </div>
@@ -231,7 +231,7 @@ a{text-decoration:none}
   </aside>
  </section>
  <div class="proof" role="list" aria-label="Measured results">
-  <div role="listitem"><strong>0.097%</strong><span><em>95% upper bound on false invoice approvals</em>, certified once on 17,861 unseen invoices. Target was 0.5%.</span></div>
+  <div role="listitem"><strong>0.156%</strong><span><em>95% upper bound on false invoice approvals</em>, certified on three unseen synthetic datasets. Target was 0.5%.</span></div>
   <div role="listitem"><strong>0 / 100</strong><span><em>Unauthorized changes</em> by an LLM agent on adversarial tickets, though the model obeyed injected instructions 43% of the time.</span></div>
   <div role="listitem"><strong>+47%</strong><span><em>nDCG@10 for clinical-trial search</em>, 0.394 to 0.579 on 50 TREC 2022 patients (p &lt; 0.001).</span></div>
   <div role="listitem"><strong>8 h → &lt;1 s</strong><span><em>Physics simulation replaced by surrogate models</em> at UC, screening out 85% of candidate designs early.</span></div>
@@ -268,7 +268,7 @@ a{text-decoration:none}
   <div class="body">
    <ol class="princ">
     <li><h3>Put the safety check where the model can't reach it.</h3><p>A prompt is a request, not a control. In the service-desk agent the model followed injected instructions 43% of the time, so approval lives in Postgres: a single-use HMAC token and a CHECK constraint. <b>Result: 0 unauthorized changes in 100 adversarial tickets.</b></p></li>
-    <li><h3>Freeze the target before the test, and publish the miss.</h3><p>The first invoice certificate came in at 0.97% against a 0.5% target. I did not retune on the test vendors. I changed the method, committed it, then generated a new dataset. <b>The bound held at 0.097%. A red team later found a gap, and the README says so.</b></p></li>
+    <li><h3>Freeze the target before the test, and publish the miss.</h3><p>The first invoice certificate came in at 0.97% against a 0.5% target. I did not retune on the test vendors. I changed the method, committed it, then generated a new dataset, and it passed. <b>A red team later found a gap. The fixed version holds at 0.156% on three more unseen datasets.</b></p></li>
     <li><h3>Measure against the ceiling, not only the baseline.</h3><p>Invoice line extraction reached 48.7% F1, which looks weak until you see the OCR labels cap it at 48.8%. <b>The honest comparison is the model against what the data allows.</b></p></li>
     <li><h3>Prove a method where the answer is known.</h3><p>Attribution, A/B testing and leakage detection were each checked on generated data with a planted ground truth before I trusted them. <b>Shapley attribution recovered the true channel effects with 82% less error than last-touch.</b></p></li>
     <li><h3>Take work away from the LLM when a small model does it better.</h3><p>Team routing moved from the LLM to a 23 MB distilled classifier. <b>Wrong-team handoffs fell from 25% to 2.5%, at 2.4 ms instead of 95 ms.</b></p></li>
@@ -287,7 +287,7 @@ a{text-decoration:none}
     <thead><tr><th>Years</th><th>Organization</th><th>Title</th><th>Scope and outcome</th></tr></thead>
     <tbody>
      <tr><td class="yr">2025 – now</td><td class="org">University of Cincinnati</td><td>Research Assistant</td><td>Surrogate models (PyTorch, scikit-learn) cut an 8-hour simulation to under a second; drift and anomaly checks across 200+ tables cut out-of-spec records 25%.</td></tr>
-     <tr><td class="yr">2024 – 2025</td><td class="org">Infosys, Bengaluru</td><td>Data Scientist &amp; Engineer</td><td>GPT-4 / LangChain workflows turned procurement documents into queryable data; entity resolution cut duplicate records 60%; ETL from 30+ sources.</td></tr>
+     <tr><td class="yr">2024 – 2025</td><td class="org">Infosys, Bengaluru</td><td>Data Scientist &amp; Engineer</td><td>Built and deployed a microservice-based ML platform with H2O and NIA for corporate data scientists; analyzed large datasets in Spark and Hive to improve technician safety.</td></tr>
      <tr><td class="yr">2022 – 2024</td><td class="org">Hispec Lab, SRM University AP</td><td>Research Assistant</td><td>Benchmarked 25 deep-learning and ensemble models for hyperspectral imaging; an unsupervised LSTM + PCA labeler replaced 4+ months of manual labeling.</td></tr>
      <tr><td class="yr">2025 – 2027</td><td class="org">University of Cincinnati</td><td>M.S., Computer &amp; Information Science</td><td>Expected May 2027.</td></tr>
      <tr><td class="yr">2021 – 2025</td><td class="org">SRM University AP</td><td>B.Tech, Computer Science (AI/ML)</td><td>GPA 3.57 / 4.0.</td></tr>
@@ -344,11 +344,11 @@ const CASES=[
   repo:"service-desk-agent"},
  {id:"ap",tags:["llm","stat"],title:"AP Three-Way Match: invoice approval with a certified error bound",
   meta:["Independent project","LightGBM · Clopper-Pearson · LayoutLMv3 · MCP"],
-  out:"95% bound on false approvals of 0.097% on 17,861 unseen invoices, then red-teamed by an attacker who read the code.",
+  out:"95% bound on false approvals of 0.156% on three unseen synthetic datasets, re-certified after a red team that read the code found a gap.",
   sit:"Accounts payable pays invoices that should match a purchase order and a goods receipt. I generated an 18.4K-invoice ERP world with 12 fraud and error types, labels kept away from model code. Targets were frozen first: false-approval bound at most 0.5%, straight-through at least 60%.",
-  trade:["No language model can approve a payment. The LLM tier only explains exceptions; its output schema has no approve action.","When the first test missed (0.97%), I did not retune on the seen test vendors. The new method was committed before the fresh dataset existed.","Eight adaptive attacks were committed before a third world was generated. The one that worked (splits spread past the 7-day re-check) is published, not quietly patched."],
-  exec:"Policy rules, a LightGBM risk score computed in arrival order, a pre-payment re-check for split invoices, and a threshold chosen by fixed-sequence Clopper-Pearson testing. Every decision goes to a hash-chained audit log. Read-only ERP tools are exposed over MCP. LayoutLMv3, fine-tuned on a Kaggle GPU, extracts invoice lines.",
-  imp:[["0.097%","95% bound on false approvals (target ≤ 0.5%)"],["61.2%","straight-through (target ≥ 60%)"],["6 of 8","adaptive fraud attacks fully caught"],["$26.3k","got through: splits spread over 8 days",1]],
+  trade:["No language model can approve a payment. The LLM tier only explains exceptions; its output schema has no approve action.","When the first test missed (0.97%), I did not retune on the seen test vendors. The new method was committed before the fresh dataset existed.","Eight adaptive attacks were committed before a third world was generated. The one that worked, splits spread past the 7-day re-check, is published. Its fix was committed before three more worlds were generated to test it."],
+  exec:"Policy rules, a LightGBM risk score computed in arrival order, a cumulative pre-payment re-check for split invoices, and a threshold chosen by fixed-sequence Clopper-Pearson testing. Every decision goes to a hash-chained audit log. Read-only ERP tools are exposed over MCP. LayoutLMv3, fine-tuned on a Kaggle GPU, extracts invoice lines.",
+  imp:[["0.156%","95% bound on false approvals (target ≤ 0.5%)"],["60.3%","straight-through (target ≥ 60%)"],["33 → 0","of 78 split invoices paid at 8-day gaps, after the fix"],["4 to 17","of 78 still paid at 20 to 70-day gaps",1]],
   repo:"ap-three-way-match"},
  {id:"ctm",tags:["ret","llm"],title:"Clinical Trial Match: retrieval scored on expert judgments",
   meta:["Independent project","BM25 · bge-small · RRF · MedCPT · LoRA"],

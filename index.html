@@ -12,7 +12,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://saadhvik.github.io/">
 <meta property="og:title" content="Saadhvik Muddana, AI Engineer">
-<meta property="og:description" content="AI systems that state their error rate and hold it on unseen data: a 0.097% certified false-approval bound, 0 unauthorized agent actions in 100 adversarial tickets, +47% nDCG@10.">
+<meta property="og:description" content="AI systems that state their error rate and hold it on unseen data: a 0.156% certified false-approval bound, 0 unauthorized agent actions in 100 adversarial tickets, +47% nDCG@10.">
 <meta property="og:image" content="https://saadhvik.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -262,11 +262,11 @@ const CASES=[
   repo:"service-desk-agent"},
  {id:"ap",short:"AP Three-Way Match",art:"invoice",tags:"LLM systems · Statistics & evaluation",title:"AP Three-Way Match: invoice approval with a certified error bound",
   stack:"LightGBM · Clopper-Pearson · LayoutLMv3 · MCP · Claude",
-  out:"95% bound on false approvals of 0.097% on 17,861 unseen invoices, then red-teamed by an attacker who read the code.",
+  out:"95% bound on false approvals of 0.156% on three unseen synthetic datasets, re-certified after a red team that read the code found a gap.",
   sit:"Accounts payable pays invoices that should match a purchase order and a goods receipt. I generated an 18.4K-invoice ERP world with 12 fraud and error types, labels kept away from model code. Targets were frozen first: false-approval bound at most 0.5%, straight-through at least 60%.",
-  trade:["No language model can approve a payment. The LLM tiers only explain exceptions; their output schema has no approve action.","When the first test missed (0.97%), I did not retune on the seen test vendors. The new method was committed before a fresh dataset existed.","Eight adaptive attacks were committed before a third world was generated. The one that worked (splits spread past the 7-day re-check) is published, not quietly patched."],
-  exec:"Policy rules, a LightGBM risk score computed in arrival order, a pre-payment re-check for split invoices, and a threshold chosen by fixed-sequence Clopper-Pearson testing. Every decision goes to a hash-chained audit log. Read-only ERP tools are exposed over MCP to a Claude agent with a spend cap. LayoutLMv3, fine-tuned on a Kaggle GPU, extracts invoice lines.",
-  imp:[["0.097%","95% bound on false approvals (target ≤ 0.5%)"],["61.2%","straight-through (target ≥ 60%)"],["6 of 8","adaptive fraud attacks fully caught"],["$26.3k","got through: splits spread over 8 days",1]],
+  trade:["No language model can approve a payment. The LLM tiers only explain exceptions; their output schema has no approve action.","When the first test missed (0.97%), I did not retune on the seen test vendors. The new method was committed before a fresh dataset existed.","Eight adaptive attacks were committed before a third world was generated. The one that worked, splits spread past the 7-day re-check, is published. Its fix was committed before three more worlds were generated to test it."],
+  exec:"Policy rules, a LightGBM risk score computed in arrival order, a cumulative pre-payment re-check for split invoices, and a threshold chosen by fixed-sequence Clopper-Pearson testing. Every decision goes to a hash-chained audit log. Read-only ERP tools are exposed over MCP to a Claude agent with a spend cap. LayoutLMv3, fine-tuned on a Kaggle GPU, extracts invoice lines.",
+  imp:[["0.156%","95% bound on false approvals (target ≤ 0.5%)"],["60.3%","straight-through (target ≥ 60%)"],["33 → 0","of 78 split invoices paid at 8-day gaps, after the fix"],["4 to 17","of 78 still paid at 20 to 70-day gaps",1]],
   repo:"ap-three-way-match"},
  {id:"ctm",short:"Clinical Trial Match",art:"search",tags:"Retrieval · LLM systems",title:"Clinical Trial Match: retrieval scored on expert judgments",
   stack:"BM25 · bge-small · RRF · MedCPT · LoRA",
@@ -301,17 +301,17 @@ const CASES=[
   imp:[["3.3M+","records modeled"],["73 + 25","dbt tests and Great Expectations checks"],["4 / 4","seeded anomalies caught"]],
   repo:"northpeak-analytics-platform"}
 ];
-const PROOFS=[["0.097%","certified bound on false invoice approvals"],["0 / 100","unauthorized agent changes, adversarial tickets"],["+47%","nDCG@10 on clinical-trial search"],["8 h → <1 s","physics sim replaced by a surrogate"]];
+const PROOFS=[["0.156%","certified bound on false invoice approvals"],["0 / 100","unauthorized agent changes, adversarial tickets"],["+47%","nDCG@10 on clinical-trial search"],["8 h → <1 s","physics sim replaced by a surrogate"]];
 const PRINC=[
  ["Put the safety check where the model can't reach it.","In the service-desk agent the model followed injected instructions 43% of the time, so approval lives in Postgres: a single-use HMAC token and a CHECK constraint. Result: 0 unauthorized changes in 100 adversarial tickets."],
- ["Freeze the target before the test, and publish the miss.","The first invoice certificate came in at 0.97% against a 0.5% target. I changed the method, committed it, then generated a new dataset: the bound held at 0.097%. A red team later found a gap, and the README says so."],
+ ["Freeze the target before the test, and publish the miss.","The first invoice certificate came in at 0.97% against a 0.5% target. I changed the method, committed it, then generated a new dataset, and it passed. A red team later found a gap. The fixed version holds at 0.156% on three more unseen datasets."],
  ["Measure against the ceiling, not only the baseline.","Invoice line extraction reached 48.7% F1, which looks weak until you see the OCR labels cap it at 48.8%."],
  ["Prove a method where the answer is known.","Attribution, A/B testing and leakage detection were each checked on generated data with a planted ground truth. Shapley recovered the true channel effects with 82% less error than last-touch."],
  ["Take work away from the LLM when a small model does it better.","Team routing moved from the LLM to a 23 MB distilled classifier: wrong-team handoffs fell from 25% to 2.5%, at 2.4 ms instead of 95 ms."]
 ];
 const HIST=[
  ["2025 – now","University of Cincinnati","Research Assistant","Surrogate models (PyTorch, scikit-learn) cut an 8-hour simulation to under a second; drift and anomaly checks across 200+ tables cut out-of-spec records 25%."],
- ["2024 – 2025","Infosys, Bengaluru","Data Scientist & Engineer","GPT-4 / LangChain workflows turned procurement documents into queryable data; entity resolution cut duplicate records 60%; ETL from 30+ sources."],
+ ["2024 – 2025","Infosys, Bengaluru","Data Scientist & Engineer","Built and deployed a microservice-based ML platform with H2O and NIA for corporate data scientists; analyzed large datasets in Spark and Hive to improve technician safety."],
  ["2022 – 2024","Hispec Lab, SRM University AP","Research Assistant","Benchmarked 25 deep-learning and ensemble models for hyperspectral imaging; an unsupervised LSTM + PCA labeler replaced 4+ months of manual labeling."],
  ["2025 – 2027","University of Cincinnati","M.S., Computer & Information Science","Expected May 2027."],
  ["2021 – 2025","SRM University AP","B.Tech, Computer Science (AI/ML)","GPA 3.57 / 4.0."]
@@ -440,7 +440,7 @@ function build(){
  parts.title=el("title3d ex",`<div class="big" data-t="SAADHVIK">SAADHVIK</div><div class="sub">&lt; AI engineer · numbers that <b>hold</b> on unseen data /&gt;</div>`);
  EX.push({e:parts.title,kind:"deco"});
  // about note + results board
- parts.about=el("note hb ex",`<i class="pin"></i><h3>hi, I'm Saadhvik.</h3><p>I build AI systems that state their error rate, then hold it on data they have never seen.</p><p>M.S. CS @ University of Cincinnati, May 2027. Before that, 14 months at Infosys shipping GPT-4 extraction pipelines.</p><p style="color:var(--acc)">Open to AI / ML roles · June 2027</p>`,"button");
+ parts.about=el("note hb ex",`<i class="pin"></i><h3>hi, I'm Saadhvik.</h3><p>I build AI systems that state their error rate, then hold it on data they have never seen.</p><p>M.S. CS @ University of Cincinnati, May 2027. Before that, 14 months at Infosys building an ML platform for data scientists.</p><p style="color:var(--acc)">Open to AI / ML roles · June 2027</p>`,"button");
  EX.push({e:parts.about,kind:"wall",label:"About me",k:"Pinned note",open:openAbout});
  parts.res=el("board hb ex",`<div class="k">whiteboard</div><h3>results, measured on unseen data</h3><div class="grid2">${PROOFS.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join("")}</div>`,"button");
  EX.push({e:parts.res,kind:"wall",label:"Results, measured on unseen data",k:"Whiteboard",open:openResults});
@@ -517,11 +517,11 @@ function openCase(i){const c=CASES[i];seen.add(i);award("curious");if(seen.size=
  <div class="foot"><a class="pill go" href="${GH}${c.repo}" target="_blank" rel="noopener">Code &amp; full results ↗</a><span><button class="pill" type="button" data-nav="-1">← prev</button> <button class="pill" type="button" data-nav="1">next →</button></span></div>`);
  body.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>openCase((i+ +b.dataset.nav+CASES.length)%CASES.length)))}
 function openAbout(){openSheet(`<p class="k">About</p><h2 id="sheetH">Venkata Krishna Saadhvik Muddana</h2><p class="lead">AI engineer. I build LLM agents, retrieval systems and small fast models, and I test each on a held-out set before I report a number.</p>
- <p>M.S. in Computer &amp; Information Science at the University of Cincinnati (May 2027), where I build surrogate models as a research assistant. From May 2024 to July 2025 I was at Infosys, building GPT-4 extraction and ETL pipelines over procurement data from 30+ sources.</p>
+ <p>M.S. in Computer &amp; Information Science at the University of Cincinnati (May 2027), where I build surrogate models as a research assistant. From May 2024 to July 2025 I was at Infosys, building an ML platform for corporate data scientists and analyzing large datasets in Spark and Hive to improve technician safety.</p>
  <p>Looking for full-time AI engineer, ML engineer or applied data science roles from June 2027, on teams that ship LLM or retrieval systems to production and measure them.</p>
  <div class="foot"><button class="pill go" type="button" data-go="contact">Contact</button><a class="pill" href="classic.html">Plain résumé</a></div>`);wireGo()}
 function openResults(){openSheet(`<p class="k">Whiteboard</p><h2 id="sheetH">Results, measured on unseen data</h2><div class="imp">${PROOFS.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join("")}</div>
- <ul><li><b>0.097%</b>: 95% upper bound on false invoice approvals, certified once on 17,861 unseen invoices. Target was 0.5%. <a href="#" data-case="1">Case file 02</a></li><li><b>0 / 100</b>: unauthorized changes by an LLM agent on adversarial tickets, though the model obeyed injected instructions 43% of the time. <a href="#" data-case="0">Case file 01</a></li><li><b>+47%</b>: nDCG@10 for clinical-trial search, 0.394 to 0.579 on 50 TREC 2022 patients (p &lt; 0.001). <a href="#" data-case="2">Case file 03</a></li><li><b>8 h → &lt;1 s</b>: physics simulation replaced by surrogate models at UC, screening out 85% of candidate designs early.</li></ul>`);
+ <ul><li><b>0.156%</b>: 95% upper bound on false invoice approvals, certified on three unseen synthetic datasets. Target was 0.5%. <a href="#" data-case="1">Case file 02</a></li><li><b>0 / 100</b>: unauthorized changes by an LLM agent on adversarial tickets, though the model obeyed injected instructions 43% of the time. <a href="#" data-case="0">Case file 01</a></li><li><b>+47%</b>: nDCG@10 for clinical-trial search, 0.394 to 0.579 on 50 TREC 2022 patients (p &lt; 0.001). <a href="#" data-case="2">Case file 03</a></li><li><b>8 h → &lt;1 s</b>: physics simulation replaced by surrogate models at UC, screening out 85% of candidate designs early.</li></ul>`);
  body.querySelectorAll("[data-case]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openCase(+a.dataset.case)}))}
 function openPrinciples(){openSheet(`<p class="k">Corkboard</p><h2 id="sheetH">How I work: five rules, each with its proof</h2><ol class="princ">${PRINC.map(p=>`<li><b>${esc(p[0])}</b>${esc(p[1])}</li>`).join("")}</ol>`)}
 function openHistory(){openSheet(`<p class="k">Timeline</p><h2 id="sheetH">Experience and education</h2><ul class="list">${HIST.map(h=>`<li><span class="y">${h[0]}</span><span><b>${esc(h[1])}</b> · ${esc(h[2])}<br>${esc(h[3])}</span></li>`).join("")}</ul><h3>Publications, patents, certifications</h3><ul class="list">${PUBS.map(p=>`<li><span class="y">${p[0]}</span><span>${esc(p[1])}</span></li>`).join("")}</ul>`)}
