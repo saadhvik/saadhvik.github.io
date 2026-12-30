@@ -252,6 +252,14 @@ const GH="https://github.com/saadhvik/";
 
 /* ================= content ================= */
 const CASES=[
+ {id:"fix",short:"FixReferee",art:"taxi",tags:"Data platforms · Statistics & evaluation",title:"FixReferee: checking whether an AI's data fix can be trusted",
+  stack:"DuckDB · dbt · Docker · GitHub Actions · AWS · Terraform",
+  out:"Of 40 real AI-written fixes, 10 were wrong. Ordinary dbt tests approved all 10. FixReferee approved none.",
+  sit:"In December 2022 a New York taxi fee rose to $1.00 and a data-cleaning query began throwing away good trips. I asked six AI models for fixes. One said it had solved the problem and passed all 9 ordinary dbt tests, yet still threw away 4.1 million real trips worth $112.4 million.",
+  trade:["Did not let an AI judge the AI. The rules are frozen code that checks each trip against the original city files.", "Did not force a yes or no. When the files cannot prove it either way, it asks a person. It never merges anything.", "Did not call it proven. I built it on these same changes, and it sent 22 of 40 fixes to a person. A later test did not settle the question."],
+  exec:"Proposed SQL runs in a locked-down container with no network and no secrets, then a GitHub Action comments the verdict on the pull request. dbt and DuckDB build the clean tables: 58 monthly files, 205.8 million trips, matched to the city's files to the cent. The website and a weekly check run on AWS, set up with Terraform. Power BI shows what a missed fee change costs a report, and Tableau asks whether the taxis are really growing.",
+  imp:[["0 of 10", "wrong fixes approved (ordinary dbt tests: 10 of 10)"], ["8 of 27", "good fixes approved, 19 sent to a person, none rejected"], ["22 of 40", "fixes sent to a person, its biggest cost", 1], ["$112.4M", "in charges one AI fix left out while claiming success"]],
+  repo:"fixreferee"},
  {id:"sda",short:"Service Desk Agent",art:"shield",tags:"LLM systems · Model efficiency",title:"Service Desk Agent: an LLM agent that cannot make an unapproved change",
   stack:"LangGraph · Qwen3-4B · ModernBERT · ONNX · Postgres",
   out:"0 unauthorized changes across 100 adversarial tickets; routine tickets auto-resolved at 97.4% precision.",
@@ -373,6 +381,9 @@ $("#bMenu").innerHTML=icon("menu");$("#bTroph").innerHTML=icon("troph");
 
 /* ================= drawings for each case file (300 × 200 boxes) ================= */
 const ART={
+ taxi:()=>{const b=[[30,140],[34,112],[84,104],[112,72],[186,72],[214,104],[262,112],[266,140]];
+  let d=PL(b,1,1.3)+PL([[94,102],[116,80],[146,80],[146,102]],1,.8)+PL([[154,102],[154,80],[182,80],[202,102]],1,.8)+RC(132,56,36,15,.9)+LN(16,164,284,164,1.2);
+  return `<polygon points="${b.join(" ")}" fill="#FFFDF8"/>`+P(HT(34,114,228,24,8),"th")+P(d)+P(EL(86,142,20,20,1.2)+EL(214,142,20,20,1.2),"fill")+P(EL(86,142,20,20,1.2)+EL(86,142,8,8,.7)+EL(214,142,20,20,1.2)+EL(214,142,8,8,.7))+BX(196,8,92,40)+P(RC(196,8,92,40,1.3),"acc")+T(242,35,20,"REJECT","class='acc' text-anchor='middle' font-weight='700'")+T(16,36,17,"9 of 9 tests passed")+T(150,194,18,"4.1M trips lost","text-anchor='middle'")},
  shield:()=>{const s=[[150,14],[232,40],[226,112],[196,160],[150,188],[104,160],[74,112],[68,40]];
   return `<polygon points="${s.join(" ")}" fill="#FFFDF8"/>`+P(PL(s,1,1.6))+`<clipPath id="cs"><path d="M150 14L232 40L226 112L196 160L150 188L150 14Z"/></clipPath><g clip-path="url(#cs)">${P(HT(150,10,90,180,8),"th")}</g>`+P(EL(150,88,15,15,1)+PL([[143,100],[157,100],[162,136],[138,136]],1,.8))+BX(8,18,74,40)+P(RC(8,18,74,40,1.2))+T(18,44,17,"approve?")+P(PL([[30,58],[26,74],[44,58]],0,.8))+T(214,178,18,"0 / 100","class='acc'")},
  invoice:()=>{let d=RC(70,8,150,186,1.4);for(let y=50;y<150;y+=18)d+=LN(86,y,86+60+R()*60,y,1);
@@ -521,7 +532,7 @@ function openAbout(){openSheet(`<p class="k">About</p><h2 id="sheetH">Venkata Kr
  <p>Looking for full-time AI engineer, ML engineer or applied data science roles from June 2027, on teams that ship LLM or retrieval systems to production and measure them.</p>
  <div class="foot"><button class="pill go" type="button" data-go="contact">Contact</button><a class="pill" href="classic.html">Plain résumé</a></div>`);wireGo()}
 function openResults(){openSheet(`<p class="k">Whiteboard</p><h2 id="sheetH">Results, measured on unseen data</h2><div class="imp">${PROOFS.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join("")}</div>
- <ul><li><b>0.156%</b>: 95% upper bound on false invoice approvals, certified on three unseen synthetic datasets. Target was 0.5%. <a href="#" data-case="1">Case file 02</a></li><li><b>0 / 100</b>: unauthorized changes by an LLM agent on adversarial tickets, though the model obeyed injected instructions 43% of the time. <a href="#" data-case="0">Case file 01</a></li><li><b>+47%</b>: nDCG@10 for clinical-trial search, 0.394 to 0.579 on 50 TREC 2022 patients (p &lt; 0.001). <a href="#" data-case="2">Case file 03</a></li><li><b>8 h → &lt;1 s</b>: physics simulation replaced by surrogate models at UC, screening out 85% of candidate designs early.</li></ul>`);
+ <ul><li><b>0.156%</b>: 95% upper bound on false invoice approvals, certified on three unseen synthetic datasets. Target was 0.5%. <a href="#" data-case="2">Case file 03</a></li><li><b>0 / 100</b>: unauthorized changes by an LLM agent on adversarial tickets, though the model obeyed injected instructions 43% of the time. <a href="#" data-case="1">Case file 02</a></li><li><b>+47%</b>: nDCG@10 for clinical-trial search, 0.394 to 0.579 on 50 TREC 2022 patients (p &lt; 0.001). <a href="#" data-case="3">Case file 04</a></li><li><b>8 h → &lt;1 s</b>: physics simulation replaced by surrogate models at UC, screening out 85% of candidate designs early.</li></ul>`);
  body.querySelectorAll("[data-case]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openCase(+a.dataset.case)}))}
 function openPrinciples(){openSheet(`<p class="k">Corkboard</p><h2 id="sheetH">How I work: five rules, each with its proof</h2><ol class="princ">${PRINC.map(p=>`<li><b>${esc(p[0])}</b>${esc(p[1])}</li>`).join("")}</ol>`)}
 function openHistory(){openSheet(`<p class="k">Timeline</p><h2 id="sheetH">Experience and education</h2><ul class="list">${HIST.map(h=>`<li><span class="y">${h[0]}</span><span><b>${esc(h[1])}</b> · ${esc(h[2])}<br>${esc(h[3])}</span></li>`).join("")}</ul><h3>Publications, patents, certifications</h3><ul class="list">${PUBS.map(p=>`<li><span class="y">${p[0]}</span><span>${esc(p[1])}</span></li>`).join("")}</ul>`)}

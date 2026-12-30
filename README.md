@@ -5,6 +5,7 @@ Personal site of Venkata Krishna Saadhvik Muddana, AI engineer (M.S. Computer & 
 Live: https://saadhvik.github.io
 
 One static HTML file, no build step. Case studies link to the repositories that reproduce every project figure:
+[fixreferee](https://github.com/saadhvik/fixreferee) ·
 [service-desk-agent](https://github.com/saadhvik/service-desk-agent) ·
 [ap-three-way-match](https://github.com/saadhvik/ap-three-way-match) ·
 [clinical-trial-match-rag](https://github.com/saadhvik/clinical-trial-match-rag) ·
