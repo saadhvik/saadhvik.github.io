@@ -509,7 +509,7 @@ document.querySelectorAll("[data-sound]").forEach(b=>b.addEventListener("click",
 setSound(sound);
 
 /* ================= achievements ================= */
-const ACH=[["wanderer","Wanderer","Walk into the corridor"],["curious","Curious","Open a case file"],["auditor","Auditor","Open all six case files"],["marathon","Long hallway","Reach the end of the corridor"],["networker","Networker","Copy an email or open a contact link"],["listener","Listener","Turn the sound on"]];
+const ACH=[["wanderer","Wanderer","Walk into the corridor"],["curious","Curious","Open a case file"],["auditor","Auditor","Open all seven case files"],["marathon","Long hallway","Reach the end of the corridor"],["networker","Networker","Copy an email or open a contact link"],["listener","Listener","Turn the sound on"]];
 let got={};try{got=JSON.parse(localStorage.getItem("lab-ach")||"{}")}catch(e){}
 const toast=$("#toast");let tt;
 function showToast(id,done){const a=ACH.find(x=>x[0]===id);toast.innerHTML=`${icon("box",1)}<div><b>${a[1]}</b><span>${a[2]}</span></div>`;toast.classList.toggle("done",false);toast.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>toast.classList.toggle("done",done)));clearTimeout(tt);if(done)tt=setTimeout(()=>toast.hidden=true,3600)}
