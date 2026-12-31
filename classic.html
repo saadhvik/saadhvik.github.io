@@ -297,7 +297,7 @@ a{text-decoration:none}
     <h3>Publications, patents and certifications</h3>
     <ul class="refs">
      <li><span class="mono">2025</span><span>“Efficient Hyperspectral Image Classification of the Krishna River Basin Using Hybrid Ensemble Learning Models.” <i>Optica Imaging Congress 2025</i>, Optica Publishing Group.</span></li>
-     <li><span class="mono">2025</span><span>“Hyperspectral Image Classification with Deep Learning: Unleashed by Feature Selection and Extraction.” <i>Innovations in Computer Science and Engineering</i>, Springer Nature.</span></li>
+     <li><span class="mono">2025</span><span>“Hyperspectral Image Classification with Deep Learning: Unleashed by Feature Selection and Extraction.” <i>Hybrid Intelligent Systems</i>, Springer Nature.</span></li>
      <li><span class="mono">2024</span><span>“Non-Invasive Oral Cancer Detection Using Hyperspectral Imaging and Advanced Spectral Unmixing Models.” <i>IEEE</i>.</span></li>
      <li><span class="mono">Patents</span><span>Two applications: Automated Label Generation (IN202641066945 A1); Real-Time Food Contamination Detection (IN202441100125).</span></li>
      <li><span class="mono">Certs</span><span>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional; OCI 2025 Certified Data Science Professional.</span></li>
@@ -336,11 +336,11 @@ const GH="https://github.com/saadhvik/";
 const CASES=[
  {id:"fix",tags:["data","stat"],title:"FixReferee: checking whether an AI's data fix can be trusted",
   meta:["Independent project","DuckDB · dbt · Docker · GitHub Actions · AWS · Terraform"],
-  out:"Of 40 real AI-written fixes, 10 were wrong. Ordinary dbt tests approved all 10. FixReferee approved none.",
-  sit:"In December 2022 a New York taxi fee rose to $1.00 and a data-cleaning query began throwing away good trips. I asked six AI models for fixes. One said it had solved the problem and passed all 9 ordinary dbt tests, yet still threw away 4.1 million real trips worth $112.4 million.",
-  trade:["Did not let an AI judge the AI. The rules are frozen code that checks each trip against the original city files.", "Did not force a yes or no. When the files cannot prove it either way, it asks a person. It never merges anything.", "Did not call it proven. I built it on these same changes, and it sent 22 of 40 fixes to a person. A later test did not settle the question."],
+  out:"Of 40 real AI-written fixes, 10 were wrong. Ordinary dbt tests approved all 10. FixReferee approved none, but the answer key shares its main rule, so that isn't proof yet.",
+  sit:"In December 2022 a New York taxi fee rose from $0.30 to $1.00. I replayed that change on the city's public files, with a data-cleaning query that still expected the old fee, and asked six AI models to fix it. One said it had solved the problem and passed all 9 ordinary dbt tests, yet still threw away 4.1 million real trips. It's a what-if: I know of no real report that missed them.",
+  trade:["Did not let an AI judge the AI. The rules are frozen code that checks each trip against the original city files.", "Did not force a yes or no. When the files cannot prove it either way, it asks a person. It never merges anything.", "Did not call it proven. I built it on these same changes, and my answer key uses FixReferee's own main rule. By an earlier key without that rule, it approved 3 of 25 wrong fixes. A later test did not settle the question."],
   exec:"Proposed SQL runs in a locked-down container with no network and no secrets, then a GitHub Action comments the verdict on the pull request. dbt and DuckDB build the clean tables: 58 monthly files, 205.8 million trips, matched to the city's files to the cent. The website and a weekly check run on AWS, set up with Terraform. Power BI shows what a missed fee change costs a report, and Tableau asks whether the taxis are really growing.",
-  imp:[["0 of 10", "wrong fixes approved (ordinary dbt tests: 10 of 10)"], ["8 of 27", "good fixes approved, 19 sent to a person, none rejected"], ["22 of 40", "fixes sent to a person, its biggest cost", 1], ["$112.4M", "in charges one AI fix left out while claiming success"]],
+  imp:[["0 of 10", "wrong fixes approved, by an answer key that shares its rule"], ["3 of 25", "wrong fixes approved, by an earlier key without that rule"], ["8 of 27", "good fixes approved; the other 19 went to a person"], ["$112.4M", "in charges one AI fix would have left out: a what-if, not a real loss"]],
   repo:"fixreferee"},
  {id:"sda",tags:["llm","eff"],title:"Service Desk Agent: an LLM agent that cannot make an unapproved change",
   meta:["Independent project","LangGraph · Qwen3-4B · ModernBERT · ONNX · Postgres"],
