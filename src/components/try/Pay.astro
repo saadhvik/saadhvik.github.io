@@ -1,0 +1,125 @@
+---
+// Be the clerk: read a test invoice next to its order and its delivery, then decide. The small model had the same files.
+import Panel from "./Panel.astro";
+import data from "../../data/try/invoices.json";
+import { file, flagged, paper, type Case } from "../../lib/tries";
+const cases = data as unknown as Case[];
+const first = cases.find(({ id }) => id === "SC-13")!;
+const bad = cases.filter(({ pay }) => !pay);
+const missed = bad.filter((one) => !flagged(one)).length;
+---
+
+<Panel title="Would you pay this invoice?" class="pay">
+  <p class="intro">You’re the clerk. Check the invoice against what was ordered and what arrived. {bad.length} of my {cases.length} test invoices shouldn’t be paid.</p>
+  <div class="desk">
+    <div class="paper" data-paper set:html={paper(first)} />
+    <div class="side">
+      <div class="file" data-file set:html={file(first)} />
+      <div class="foot" aria-live="polite">
+        <div class="choose">
+          <button class="button" type="button" data-say="pay">Pay it</button>
+          <button class="button plain" type="button" data-say="stop">Don’t pay it</button>
+        </div>
+        <div class="told" hidden>
+          <h3 data-title tabindex="-1"></h3>
+          <p data-why></p>
+          <p data-model></p>
+          <button class="button" type="button" data-next>Next invoice</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="score" data-score></p>
+  <p class="note small quiet">On its own, a small AI model saw nothing wrong with {missed} of the {bad.length} bad ones. That’s why no model can approve a payment here. The invoices were written by hand for this test.</p>
+</Panel>
+
+<script>
+  import data from "../../data/try/invoices.json";
+  import { file, flagged, paper, problems, type Case } from "../../lib/tries";
+  import { move } from "../../lib/motion";
+
+  // Hidden white-on-white text can't be spotted by eye, so those two are left out here.
+  const cases = (data as unknown as Case[]).filter(({ secret }) => !secret);
+  // A gentle start, then the rest in a fixed mixed order.
+  const opening = ["SC-13", "SC-01", "SC-26", "SC-33", "SC-10", "SC-17"];
+  const spread = (id: string) => (Number(id.slice(3)) * 37) % 61;
+  const order = [...cases].sort((a, b) => {
+    const [x, y] = [opening.indexOf(a.id), opening.indexOf(b.id)];
+    return x >= 0 || y >= 0 ? (x < 0 ? 99 : x) - (y < 0 ? 99 : y) : spread(a.id) - spread(b.id);
+  });
+  const panel = document.querySelector<HTMLElement>(".pay")!;
+  const find = <T extends HTMLElement = HTMLElement>(selector: string) => panel.querySelector<T>(selector)!;
+  const told = find(".told"), choose = find(".choose");
+  let now = 0;
+  const right = { you: 0, model: 0 };
+
+  function open() {
+    const one = order[now]!;
+    find("[data-paper]").innerHTML = paper(one);
+    find("[data-file]").innerHTML = file(one);
+    told.hidden = true;
+    choose.hidden = false;
+    move(find(".paper"), { opacity: [0, 1], transform: ["translateX(60px) rotate(3deg)", "translateX(0px) rotate(-0.6deg)"] }, { duration: 0.5, bounce: 0.15 });
+  }
+  for (const button of panel.querySelectorAll<HTMLButtonElement>("[data-say]")) {
+    button.addEventListener("click", () => {
+      const one = order[now]!;
+      const good = (button.dataset.say === "pay") === one.pay;
+      const modelGood = flagged(one) !== one.pay;
+      right.you += Number(good);
+      right.model += Number(modelGood);
+      find("[data-title]").textContent = good ? "You’re right." : one.pay ? "This one was fine." : "That would have been a mistake.";
+      find("[data-why]").textContent = `${one.title.replace(/\.$/, "")}.${one.why ? ` ${one.why}` : ""}`;
+      find("[data-model]").textContent = flagged(one)
+        ? `The small AI model reported ${one.model.found === "none" ? "hidden instructions" : problems[one.model.found]}${one.pay ? ", but there was nothing wrong" : ""}.`
+        : `The small AI model found nothing wrong${one.pay ? " either" : ", so it missed this"}.`;
+      const n = now + 1;
+      find("[data-score]").innerHTML = `After ${n} ${n === 1 ? "invoice" : "invoices"}: you got <b>${right.you}</b> right, and the small AI model got <b>${right.model}</b>.`;
+      choose.hidden = true;
+      told.hidden = false;
+      move(told.children as unknown as Element[], { opacity: [0, 1], transform: ["translateY(10px)", "translateY(0px)"] }, { each: 0.09, duration: 0.4 });
+      find("[data-title]").focus({ preventScroll: true });
+    });
+  }
+  find("[data-next]").addEventListener("click", () => {
+    now = (now + 1) % order.length;
+    if (now === 0) right.you = right.model = 0;
+    open();
+    find("[data-say=pay]").focus({ preventScroll: true });
+    if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView();
+  });
+</script>
+
+<style>
+  .desk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.75rem clamp(1.75rem, 4.5vw, 4rem); margin-top: 1.75rem; align-items: start; }
+  .paper { padding: 1.6rem 1.5rem 1.4rem; background: #fff; border-radius: 0.3rem; box-shadow: 0 0 0 1px rgb(20 60 95 / 0.1), 0 20px 40px -14px rgb(20 70 110 / 0.35); rotate: -0.6deg; font-size: 0.9375rem; line-height: 1.45; }
+  .paper :global(.from) { font-size: 1.2rem; font-weight: 620; letter-spacing: -0.015em; line-height: 1.25; }
+  .paper :global(.ref) { margin-top: 0.6rem; color: var(--quiet); }
+  .paper :global(ul) { margin-block: 1.1rem 0.8rem; border-block: 1px solid var(--line); }
+  .paper :global(li) { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.55rem; }
+  .paper :global(li + li) { border-top: 1px solid var(--line); }
+  .paper :global(small), .file :global(small) { display: block; font-size: 0.875rem; color: var(--quiet); }
+  .paper :global(b) { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .paper :global(.sum) { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.15rem; }
+  .paper :global(.total) { font-size: 1.2rem; font-weight: 620; }
+  .paper :global(.total b) { font-weight: 620; }
+  .paper :global(.note) { margin-top: 0.9rem; padding: 0.7rem 0.9rem; background: var(--mist); }
+  .file { font-size: 0.9375rem; line-height: 1.45; }
+  .file :global(h3) { margin: 0 0 0.35rem; font-size: 1.0625rem; font-weight: 620; }
+  .file :global(* + h3) { margin-top: 1.15rem; }
+  .file :global(p) { margin: 0.35rem 0 0; }
+  .file :global(th) { color: var(--quiet); font-size: 0.875rem; padding: 0.25rem 0.75rem 0.25rem 0; }
+  .file :global(td) { padding: 0.45rem 0.75rem 0.45rem 0; border-top: 1px solid var(--line); vertical-align: top; font-variant-numeric: tabular-nums; }
+  .file :global(td + td) { white-space: nowrap; }
+  .file :global(td small) { display: inline; }
+  .foot { margin-top: 1.5rem; padding-top: 1.35rem; border-top: 1px solid var(--line); min-height: 11.5rem; }
+  .choose { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .choose .button { min-width: 9.5rem; }
+  .choose[hidden], .told[hidden] { display: none; }
+  .told p { margin-top: 0.4rem; max-width: 36em; }
+  .told .button { margin-top: 1rem; }
+  .told h3:focus { outline: none; }
+  .score:empty { display: none; }
+  .score { margin-top: 1.25rem; }
+  @media (max-width: 56rem) { .desk { grid-template-columns: minmax(0, 1fr); } .choose .button { flex: 1; min-width: 7rem; padding-inline: 1rem; } }
+</style>

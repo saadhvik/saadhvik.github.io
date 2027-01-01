@@ -1,0 +1,120 @@
+---
+import "@fontsource-variable/google-sans-flex/opsz.css";
+import "../styles/global.css";
+import sans from "@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-opsz-normal.woff2?url";
+import { profile } from "../data/profile";
+
+interface Props {
+  title: string;
+  description: string;
+  /** The picture shown when the page is shared, 1200 by 630. */
+  image?: string;
+  imageAlt?: string;
+}
+const {
+  title,
+  description,
+  image = "/og.png",
+  imageAlt = "I build AI systems, then try to prove them wrong. Saadhvik Muddana, AI engineer.",
+} = Astro.props;
+const here = new URL(Astro.url.pathname, Astro.site).href;
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.fullName,
+  alternateName: profile.name,
+  jobTitle: profile.title,
+  url: profile.site,
+  sameAs: [profile.linkedin, profile.github],
+  affiliation: { "@type": "CollegeOrUniversity", name: "University of Cincinnati" },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={here} />
+    <meta name="theme-color" content="#a5d6f8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={here} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      // Going up a level, or pressing Back, slides the page off to the right instead of bringing one in.
+      addEventListener("pagereveal", ({ viewTransition }) => {
+        const { from, entry, navigationType } = window.navigation?.activation ?? {};
+        if (!viewTransition || !from?.url) return;
+        const depth = (url) => new URL(url).pathname.split("/").filter((part) => part && part !== "index.html").length;
+        const back = navigationType === "traverse" ? entry.index < from.index : depth(entry.url) < depth(from.url);
+        if (!back) return;
+        viewTransition.types.delete("push");
+        viewTransition.types.add("back");
+      });
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wide bar">
+        <a class="name" href="/">{profile.name}</a>
+        <nav aria-label="Main">
+          <a href="/#work">Work</a>
+          <a href="/#about">About</a>
+          <a href="/resume/">Résumé</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="foot">
+      <div class="wide row small quiet">
+        <p>{profile.name}, {profile.place}</p>
+        <p>Every number here comes from the results files in my <a href={profile.github}>public repos</a>. <a href={`${profile.github}/saadhvik.github.io/tree/source`}>Code for this site</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: 0.75rem; top: -5rem; z-index: 30; background: var(--ink); color: var(--paper); padding: 0.75rem 1rem; border-radius: 0.75rem; }
+  .skip:focus { top: 0.5rem; }
+  /* Things that slide in start outside the page, so the page is cut off at its own edges. */
+  main { overflow-x: clip; }
+  main:focus { outline: none; }
+  .top { position: sticky; top: 0; z-index: 20; view-transition-name: top; }
+  /* Frosted glass, clear at the top of the page and white once something is behind it. */
+  .top::before { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / 0.94); backdrop-filter: saturate(1.8) blur(20px); border-bottom: 1px solid rgb(20 60 95 / 0.09); }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .top::before { --from-top: scroll(); animation: frost linear both; animation-timeline: var(--from-top); animation-range: 0 5rem; }
+    }
+  }
+  @keyframes frost { from { opacity: 0; } }
+  .bar { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.5rem; }
+  .bar a { text-decoration: none; display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .bar nav a:hover { color: var(--blue); }
+  .name { font-weight: 620; letter-spacing: -0.015em; }
+  nav { display: flex; gap: clamp(1rem, 2.4vw, 2rem); font-size: 0.9375rem; }
+  .foot { border-top: 1px solid var(--line); }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 2.5rem; padding-block: 1.6rem 2rem; }
+  @media (max-width: 34rem) {
+    nav { gap: 0.95rem; }
+    /* The name leads home and the page is short, so a phone keeps the three links people use. */
+    .bar nav a[href="/#about"] { display: none; }
+  }
+  @media (max-width: 22rem) { .bar nav a[href="/#contact"] { display: none; } }
+  @media print { .top, .foot, .skip { display: none; } }
+</style>

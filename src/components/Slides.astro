@@ -1,0 +1,271 @@
+---
+// The four main projects as slides. They move on by themselves once, and stop for good as soon as you take over.
+import Sorting from "./objects/Sorting.astro";
+import Attack from "./objects/Attack.astro";
+import TopTen from "./objects/TopTen.astro";
+import Tiles from "./objects/Tiles.astro";
+import { projects } from "../data/projects";
+
+const objects = { fixreferee: Sorting, "service-desk-agent": Attack, "clinical-trial-match": TopTen, "orbit-8": Tiles };
+const slides = projects.filter((project) => project.home.line);
+---
+
+<div class="deck">
+  <ul class="track">
+    {slides.map(({ slug, name, home, tryIt, roles }) => {
+      const Object = objects[slug as keyof typeof objects];
+      return (
+        <li class={`slide ${slug}`} data-roles={roles.join(" ")}>
+          <article>
+            <div class="words">
+              <h3><a href={`/work/${slug}/`}>{name}</a></h3>
+              <p class="line">{home.line}</p>
+              <div class="rest">
+                <p>{home.says}</p>
+                <p class="go">
+                  <a class="button plain" href={`/work/${slug}/#try`}>{tryIt}</a>
+                  <a class="link" href={`/work/${slug}/`}>Case study<span class="hidden"> for {name}</span></a>
+                </p>
+              </div>
+            </div>
+            <div class="object"><Object /></div>
+          </article>
+        </li>
+      );
+    })}
+  </ul>
+  <div class="remote">
+    <div class="tabs" role="group" aria-label="Choose a project">
+      {slides.map(({ name }, i) => <button type="button" aria-current={i === 0 ? "true" : "false"}><i></i><span>{name}</span></button>)}
+    </div>
+    <button class="toggle" type="button" aria-label="Pause the slides">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+        <path class="pause" d="M8.2 6h1.9c.5 0 .9.4.9.9v10.2c0 .5-.4.9-.9.9H8.2c-.5 0-.9-.4-.9-.9V6.9c0-.5.4-.9.9-.9Zm5.7 0h1.9c.5 0 .9.4.9.9v10.2c0 .5-.4.9-.9.9h-1.9c-.5 0-.9-.4-.9-.9V6.9c0-.5.4-.9.9-.9Z" />
+        <path class="play" d="M8.5 6.3c0-.8.9-1.3 1.6-.9l8.3 5.3c.7.4.7 1.4 0 1.8l-8.3 5.3c-.7.4-1.6-.1-1.6-.9V6.3Z" />
+        <path class="again" d="M12 5.5V3.2c0-.5-.6-.8-1-.4L7.6 5.9c-.3.3-.3.7 0 1l3.4 3.1c.4.4 1 .1 1-.4V7.4a4.9 4.9 0 1 1-4.9 5.6.95.95 0 0 0-1.9.2A6.8 6.8 0 1 0 12 5.5Z" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  import { calm, slideTo } from "../lib/motion";
+
+  /** Long enough to read the words at an easy pace, then look at the picture. */
+  const seconds = (slide: HTMLElement) => 4 + slide.querySelector<HTMLElement>(".words")!.innerText.trim().split(/\s+/).length / 3.6;
+  const deck = document.querySelector<HTMLElement>(".deck");
+  if (deck) {
+    const track = deck.querySelector<HTMLElement>(".track")!;
+    const remote = deck.querySelector<HTMLElement>(".remote")!;
+    const toggle = deck.querySelector<HTMLButtonElement>(".toggle")!;
+    const everySlide = [...deck.querySelectorAll<HTMLElement>(".slide")];
+    const everyTab = [...deck.querySelectorAll<HTMLButtonElement>(".tabs button")];
+    let slides = everySlide, tabs = everyTab;
+    let now = 0;
+    let state: "playing" | "paused" | "ended" = calm() ? "paused" : "playing";
+    let inView = false;
+    let clock: Animation | undefined;
+    let cancel: (() => void) | undefined;
+
+    const middle = (slide: HTMLElement) => slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
+
+    function show(next = state) {
+      state = next;
+      deck!.dataset.state = state;
+      toggle.setAttribute("aria-label", { playing: "Pause the slides", paused: "Play the slides", ended: "Play the slides again" }[state]);
+    }
+    // The bar that fills up inside the current tab is also the timer, so the two can never disagree.
+    function wind() {
+      clock?.cancel();
+      clock = undefined;
+      if (state !== "playing") return;
+      clock = tabs[now]!.querySelector("i")!.animate({ transform: ["scaleX(0)", "scaleX(1)"] }, { duration: seconds(slides[now]!) * 1000, fill: "forwards" });
+      if (!inView) clock.pause();
+      clock.onfinish = () => {
+        if (now + 1 < slides.length) return go(now + 1);
+        show("ended");
+        wind();
+      };
+    }
+    function mark(i: number) {
+      now = i;
+      everyTab.forEach((tab) => tab.setAttribute("aria-current", String(tab === tabs[now])));
+      wind();
+    }
+    function go(i: number) {
+      cancel?.();
+      mark(i);
+      cancel = slideTo(track, middle(slides[i]!), () => (cancel = undefined));
+    }
+    function takeOver() {
+      if (state !== "playing") return;
+      show("paused");
+      wind();
+    }
+
+    everyTab.forEach((tab) => tab.addEventListener("click", () => {
+      takeOver();
+      go(tabs.indexOf(tab));
+    }));
+    toggle.addEventListener("click", () => {
+      if (state === "playing") return takeOver();
+      const again = state === "ended" || now === slides.length - 1;
+      show("playing");
+      if (again) go(0);
+      else wind();
+    });
+    // Swiping, scrolling sideways, or tabbing into another slide.
+    track.addEventListener("scroll", () => {
+      if (cancel) return;
+      const near = slides.reduce((best, slide, i) => (Math.abs(middle(slide) - track.scrollLeft) < Math.abs(middle(slides[best]!) - track.scrollLeft) ? i : best), 0);
+      if (near === now) return;
+      takeOver();
+      mark(near);
+    }, { passive: true });
+    const letGo = () => cancel?.();
+    track.addEventListener("touchstart", letGo, { passive: true });
+    track.addEventListener("wheel", (event) => Math.abs(event.deltaX) > Math.abs(event.deltaY) && letGo(), { passive: true });
+    track.addEventListener("focusin", (event) => (event.target as HTMLElement).matches(":focus-visible") && takeOver());
+    track.addEventListener("click", (event) => {
+      takeOver();
+      // The edge of the next slide shows at the side. Pressing it brings that slide in.
+      const pressed = slides.findIndex((slide) => slide.contains(event.target as Node));
+      if (event.detail > 0 && pressed >= 0 && pressed !== now) {
+        event.preventDefault();
+        go(pressed);
+      }
+    });
+
+    // The clock only runs while the slides are properly on screen.
+    let onScreen = false, clear = false;
+    const float = () => deck.classList.toggle("near", onScreen && clear);
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry!.intersectionRatio > 0.2;
+      float();
+      inView = entry!.intersectionRatio > 0.55;
+      if (inView) clock?.play();
+      else clock?.pause();
+    }, { threshold: [0.2, 0.25, 0.55, 0.6] }).observe(track);
+    // The pill waits until the words and buttons have scrolled clear of the place where it floats.
+    new IntersectionObserver(([entry]) => {
+      clear = entry!.boundingClientRect.bottom <= entry!.rootBounds!.bottom;
+      float();
+    }, { rootMargin: "0px 0px -84px", threshold: [0, 0.25, 0.5, 0.75, 1] }).observe(everySlide[0]!.querySelector(".go")!);
+
+    // Picking a role hides some slides.
+    deck.addEventListener("filtered", () => {
+      cancel?.();
+      slides = everySlide.filter((slide) => !slide.hidden);
+      tabs = everyTab.filter((tab, i) => ((tab.hidden = everySlide[i]!.hidden), !tab.hidden));
+      remote.hidden = slides.length < 2;
+      track.scrollLeft = 0;
+      if (slides.length) mark(0);
+    });
+
+    show();
+    mark(0);
+  }
+</script>
+
+<style>
+  .deck { position: relative; margin-top: clamp(1.1rem, 2vw, 1.75rem); }
+  .track {
+    position: relative; display: flex; gap: clamp(0.6rem, 1.4vw, 1.25rem); overflow: auto hidden; overscroll-behavior-x: contain;
+    padding-inline: max(var(--edge), (100% - 80rem) / 2); scroll-snap-type: x mandatory;
+  }
+  :global(.js) .track { scrollbar-width: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: center; border-radius: var(--round); overflow: clip; background: var(--mist); }
+  .slide[hidden] { display: none; }
+  article { height: 100%; min-height: min(38rem, 72svh); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .words { display: flex; flex-direction: column; padding: clamp(1.6rem, 3.4vw, 3rem); padding-right: 0; }
+  h3 { width: fit-content; font-size: 1.1875rem; letter-spacing: -0.012em; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .line { margin-top: 0.55rem; font-size: clamp(1.6rem, 2.9vw, 2.6rem); font-weight: 620; line-height: 1.1; letter-spacing: -0.024em; text-wrap: balance; }
+  .rest { margin-top: auto; padding-top: 1.75rem; max-width: 34em; font-size: clamp(1.0625rem, 1.35vw, 1.2rem); }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; margin-top: 1.25rem; }
+  .object { display: grid; align-content: center; }
+  .object :global(.panel) { background: none; }
+
+  .service-desk-agent { background: linear-gradient(160deg, #93cef7, #cfe9fc 75%); }
+  .service-desk-agent :global(.quiet), .service-desk-agent .link { color: var(--ink); }
+  .service-desk-agent :global(ol), .service-desk-agent :global(li) { border-color: rgb(20 60 95 / 0.2); }
+
+  .orbit-8 { background: var(--ink); color: #fff; }
+  .orbit-8 article { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .orbit-8 .words { display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: auto 1fr; column-gap: var(--gap); padding-right: clamp(1.6rem, 3.4vw, 3rem); }
+  .orbit-8 .rest { grid-area: 1 / 2 / 3 / 3; margin: 0; padding: 0; }
+  .orbit-8 :global(.quiet) { color: #b6c0c9; }
+  .orbit-8 .link { color: #8fcbf9; }
+  .orbit-8 .button { background: rgb(255 255 255 / 0.17); color: #fff; }
+  .orbit-8 .button:hover { background: rgb(255 255 255 / 0.26); }
+  .orbit-8 :global(:focus-visible) { outline-color: #fff; }
+  .orbit-8 .object :global(.tiles) { border-radius: 0; }
+  .orbit-8 .object :global(.grid) { grid-template-columns: repeat(25, 1fr); }
+  .orbit-8 .object :global(.credit) { margin: 0; padding: 0 clamp(1.1rem, 2.4vw, 1.75rem) 1.2rem; }
+
+  /* The pill of tabs, and the pause button. On a wide screen a whole slide fits, so it rests underneath and never covers the words. */
+  .remote { display: none; justify-content: center; gap: 0.6rem; margin-top: 1.25rem; padding-inline: var(--edge); pointer-events: none; opacity: 0; scale: 0.86; translate: 0 1.5rem; transition: opacity 0.25s, scale 0.6s var(--snappy), translate 0.6s var(--smooth); }
+  :global(.js) .remote:not([hidden]) { display: flex; }
+  .near .remote, .remote:focus-within { opacity: 1; scale: 1; translate: 0 0; }
+  .near .remote > * { pointer-events: auto; }
+  .tabs, .toggle { background: rgb(255 255 255 / 0.86); backdrop-filter: saturate(1.8) blur(20px); box-shadow: 0 0 0 1px rgb(20 60 95 / 0.09), 0 10px 34px -8px rgb(20 70 110 / 0.32); }
+  .tabs { display: flex; gap: 0.15rem; padding: 0.3rem; border-radius: 99rem; }
+  .tabs button { position: relative; overflow: clip; border: 0; border-radius: 99rem; min-height: 2.65rem; padding: 0.3rem 1.1rem; background: none; font-weight: 540; white-space: nowrap; transition: background 0.3s; }
+  .tabs button[hidden] { display: none; }
+  .tabs button:hover { background: rgb(29 45 61 / 0.07); }
+  .tabs button[aria-current="true"] { background: rgb(100 185 245 / 0.24); }
+  .tabs i { position: absolute; inset: 0; background: #a9d8fa; transform: scaleX(0); transform-origin: 0 50%; }
+  [data-state="ended"] [aria-current="true"] i, [data-state="paused"] [aria-current="true"] i { transform: none; }
+  .tabs span { position: relative; }
+  .toggle { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: 0; border: 0; border-radius: 50%; transition: scale 0.6s var(--snappy); }
+  .toggle:active { scale: 0.92; transition-duration: 0.12s; }
+  .toggle path { transition: opacity 0.2s; }
+  .toggle path { opacity: 0; }
+  [data-state="playing"] .pause, [data-state="paused"] .play, [data-state="ended"] .again { opacity: 1; }
+  .remote :focus-visible { border-radius: 99rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* The whole row slides in from the side as you scroll down to it. */
+      .track { --arriving: view(); animation: arrive linear both; animation-timeline: var(--arriving); animation-range: entry 0% cover 38%; }
+      /* As one slide gives way to the next, its words and its picture travel at different speeds. */
+      .slide { view-timeline: --pass inline; }
+      .words { --with: --pass; --far: 5rem; animation: pass linear both; animation-timeline: var(--with); }
+      .object { --with: --pass; --far: 17rem; animation: pass linear both; animation-timeline: var(--with); }
+      .orbit-8 .object { animation: none; }
+      .orbit-8 .object :global(.grid) { --with: --pass; animation: zoom linear both; animation-timeline: var(--with); }
+      .orbit-8 .object :global(.tiles) { overflow: clip; }
+    }
+  }
+  @keyframes arrive { from { transform: translateX(26vw); } }
+  @keyframes pass { from { transform: translateX(var(--far)); } 50% { transform: none; } to { transform: translateX(calc(-1 * var(--far))); } }
+  @keyframes zoom { from, to { transform: scale(1.35); } 50% { transform: none; } }
+
+  @media (max-width: 62rem) {
+    /* Here a slide can be taller than the screen, so the pill floats until the slide ends. */
+    .remote { position: sticky; bottom: 1rem; z-index: 5; }
+    article, .orbit-8 article { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 0; }
+    .words, .orbit-8 .words { display: block; padding: clamp(1.6rem, 4vw, 2.5rem) clamp(1.35rem, 4vw, 2.5rem) 0; }
+    .rest, .orbit-8 .rest { margin-top: 0.9rem; padding-top: 0; }
+    .orbit-8 .words { padding-bottom: 1.75rem; }
+    .object :global(.panel), .orbit-8 .object :global(.bar), .orbit-8 .object :global(.credit) { padding-inline: clamp(1.35rem, 4vw, 2.5rem); }
+    .orbit-8 .object { align-content: end; }
+    .orbit-8 .object :global(.grid) { grid-template-columns: repeat(20, 1fr); }
+  }
+  /* On a phone the names become dots, and the current one stretches. */
+  @media (max-width: 44rem) {
+    .rest, .orbit-8 .rest { margin-top: 0.7rem; }
+    .object { align-content: start; }
+    .object :global(.panel) { padding-block: 1.75rem 1.5rem; }
+    .orbit-8 .object :global(.segments span) { padding-inline: 0.75rem; font-size: 0.9375rem; }
+    .orbit-8 .words { padding-bottom: 1.4rem; }
+    .orbit-8 .object :global(.grid) { grid-template-columns: repeat(10, 1fr); }
+    .tabs { align-items: center; padding: 0 0.7rem; }
+    .tabs button, .tabs button:hover, .tabs button[aria-current="true"] { width: 1.6rem; min-height: 3.25rem; padding: 0; background: none; border-radius: 0; transition: width 0.6s var(--smooth); }
+    .tabs button[aria-current="true"] { width: 4rem; }
+    .tabs button::before, .tabs i { content: ""; position: absolute; inset: calc(50% - 4px) auto auto 0.5rem; width: calc(100% - 1rem); height: 8px; border-radius: 99rem; background: #a3b2bf; }
+    .tabs i { background: var(--ink); }
+    .tabs span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+</style>

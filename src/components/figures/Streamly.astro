@@ -1,0 +1,79 @@
+---
+import Figure from "../Figure.astro";
+import Choice from "../Choice.astro";
+import { results, source } from "../../lib/results";
+const { shares, error } = results.streamly;
+const channels = { google: "Google", meta: "Meta", tiktok: "TikTok", email: "Email", referral: "Referrals" };
+const methods = { last_touch: "Credit the last ad", first_touch: "Credit the first ad", linear: "Split it evenly", shapley: "Shapley method" };
+type Channel = keyof typeof channels;
+type Method = keyof typeof methods;
+const TOP = 0.7;
+const start: Method = "last_touch";
+const data = Object.fromEntries((Object.keys(methods) as Method[]).map((m) => [m, { shares: shares[m], error: error[m] }]));
+---
+
+<Figure title="Who gets credit for the sale?" files={[{ label: "the output of validate.py", href: source("streamly-growth-platform", "src/streamly/attribution/validate.py") }]}>
+  <div class="credit" data-methods={JSON.stringify(data)}>
+    <Choice name="method" legend="How do you split the credit?" picked={start} options={(Object.entries(methods)).map(([value, label]) => ({ value, label }))} />
+    <div class="key small">
+      <p><span class="truth"></span> true effect</p>
+      <p><span class="disc"></span> credit this method gives</p>
+    </div>
+    <ul>
+      {(Object.entries(channels) as [Channel, string][]).map(([id, name]) => {
+        const truth = shares.truth[id];
+        const given = shares[start][id];
+        return (
+          <li data-channel={id} style={`--t:${truth / TOP};--g:${given / TOP}`} data-truth={truth}>
+            <p class="name">{name}</p>
+            <div class="track">
+              <span class="gap"></span><span class="truth"></span><span class="disc"></span>
+            </div>
+            <p class="small read"><span data-given>{Math.round(given * 100)}%</span> credit, {Math.round(truth * 100)}% true</p>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="off" role="status">Off by <strong><span data-error>{(error[start] * 100).toFixed(1)}</span> points</strong> per channel on average.</p>
+  </div>
+  <p slot="note">Generated data: 60,000 made-up customers whose true channel effects were hidden from every method. Longer blue bars mean bigger mistakes.</p>
+</Figure>
+
+<script>
+  interface Method { shares: Record<string, number>; error: number }
+  const figure = document.querySelector<HTMLElement>(".credit");
+  if (figure) {
+    const methods = JSON.parse(figure.dataset.methods ?? "{}") as Record<string, Method>;
+    figure.addEventListener("change", (event) => {
+      const method = methods[(event.target as HTMLInputElement).value];
+      if (!method) return;
+      for (const row of figure.querySelectorAll<HTMLElement>("[data-channel]")) {
+        const given = method.shares[row.dataset.channel ?? ""] ?? 0;
+        row.style.setProperty("--g", String(given / 0.7));
+        row.querySelector("[data-given]")!.textContent = `${Math.round(given * 100)}%`;
+      }
+      figure.querySelector("[data-error]")!.textContent = (method.error * 100).toFixed(1);
+    });
+  }
+</script>
+
+<style>
+  .key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-bottom: 1.25rem; }
+  .key p { display: flex; align-items: center; gap: 0.5rem; }
+  .truth { display: inline-block; width: 3px; border-radius: 3px; height: 1.6rem; background: var(--ink); }
+  ul { border-bottom: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: 14% minmax(0, 1fr) 11.5rem; align-items: center; gap: 1.25rem; border-top: 1px solid var(--line); min-height: 4.25rem; }
+  .name { font-size: clamp(1.05rem, 1.5vw, 1.25rem); }
+  .track { position: relative; height: 1px; background: #a9b8c5; }
+  .track > * { position: absolute; top: 1px; translate: -50% -50%; }
+  .track .truth { left: calc(var(--t) * 100%); }
+  .track .disc { left: calc(var(--g) * 100%); transition: left 0.5s var(--smooth); }
+  .track .gap { translate: 0 -50%; height: 0.85rem; border-radius: 99rem; background: var(--sky); left: calc(min(var(--t), var(--g)) * 100%); width: calc((max(var(--t), var(--g)) - min(var(--t), var(--g))) * 100%); transition: left 0.5s var(--smooth), width 0.5s var(--smooth); }
+  .read { text-align: right; }
+  .off { font-size: clamp(1.35rem, 2.4vw, 2.1rem); letter-spacing: -0.025em; margin-top: 1.5rem; line-height: 1.25; }
+  .off strong { font-weight: 620; }
+  @media (max-width: 44rem) {
+    li { grid-template-columns: 1fr auto; padding-block: 0.9rem 1.5rem; gap: 1.1rem 1rem; }
+    .track { grid-column: 1 / -1; grid-row: 2; }
+  }
+</style>

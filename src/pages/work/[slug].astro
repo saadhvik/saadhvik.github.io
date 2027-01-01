@@ -1,0 +1,185 @@
+---
+import "@fontsource/commit-mono/400.css";
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Flow from "../../components/Flow.astro";
+import Receipt from "../../components/objects/Receipt.astro";
+import InvoicePair from "../../components/objects/Invoices.astro";
+import Merge from "../../components/try/Merge.astro";
+import Fool from "../../components/try/Fool.astro";
+import Pay from "../../components/try/Pay.astro";
+import Match from "../../components/try/Match.astro";
+import Damage from "../../components/try/Damage.astro";
+import FixReferee from "../../components/figures/FixReferee.astro";
+import ServiceDesk from "../../components/figures/ServiceDesk.astro";
+import Invoices from "../../components/figures/Invoices.astro";
+import Trials from "../../components/figures/Trials.astro";
+import Orbit from "../../components/figures/Orbit.astro";
+import Streamly from "../../components/figures/Streamly.astro";
+import NorthPeak from "../../components/figures/NorthPeak.astro";
+import powerBi from "../../assets/power-bi.webp";
+import tableau from "../../assets/tableau.png";
+import { projects, type Project } from "../../data/projects";
+import { profile } from "../../data/profile";
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(i + 1) % projects.length]! },
+  }));
+}
+interface Props { project: Project; next: Project; }
+const { project, next } = Astro.props;
+const figures = {
+  fixreferee: FixReferee,
+  "service-desk-agent": ServiceDesk,
+  "ap-three-way-match": Invoices,
+  "clinical-trial-match": Trials,
+  "orbit-8": Orbit,
+  streamly: Streamly,
+  northpeak: NorthPeak,
+};
+const Picture = figures[project.slug as keyof typeof figures];
+const beside = project.slug === "fixreferee" ? Receipt : project.slug === "ap-three-way-match" ? InvoicePair : undefined;
+const tries: Record<string, typeof Merge> = { fixreferee: Merge, "service-desk-agent": Fool, "ap-three-way-match": Pay, "clinical-trial-match": Match, "orbit-8": Damage };
+const below = tries[project.slug];
+const Beside = beside;
+const Below = below;
+---
+
+<Base title={`${project.name}, by ${profile.name}`} description={project.lede} image={`/og/${project.slug}.png`} imageAlt={`${project.name}. ${project.does}`}>
+  <article>
+    <header class="dawn">
+      <div class:list={["wide", { two: Beside }]}>
+        <div>
+          <h1>{project.name.split(" ").map((word, i) => <>{i > 0 && " "}<span class="word">{word}</span></>)}</h1>
+          <p class="lede">{project.lede}</p>
+          <div class="do">
+            {project.tryIt && <a class="button" href="#try">{project.tryIt}</a>}
+            {project.live?.map(({ label, href }, i) => <a class:list={["button", { plain: project.tryIt || i > 0 }]} href={href}>{label}</a>)}
+            <a class:list={["button", { plain: project.live || project.tryIt }]} href={`${profile.github}/${project.repo}`}>Read the code</a>
+          </div>
+        </div>
+        {Beside && <div class="beside"><Beside large /></div>}
+      </div>
+      <div class="wide">
+        <dl class="facts small">
+          <div><dt>Data</dt><dd>{project.data}</dd></div>
+          <div><dt>Built with</dt><dd>{project.builtWith}</dd></div>
+          {project.status && <div><dt>Status</dt><dd>{project.status}</dd></div>}
+        </dl>
+      </div>
+      {Below && <div class="wide below"><Below /></div>}
+    </header>
+
+    <Picture />
+
+    <div class="wide body">
+      <section>
+        <h2>The problem</h2>
+        <p class="lede">{project.problem}</p>
+      </section>
+      <section>
+        <h2>What I decided</h2>
+        <ul class="decisions">
+          {project.decisions.map(({ what, why }) => <li><h3>{what}</h3><p>{why}</p></li>)}
+        </ul>
+      </section>
+      <section>
+        <h2>How it works</h2>
+        <p class="how">{project.how}</p>
+        <Flow steps={project.steps} />
+      </section>
+      <section>
+        <h2>Results</h2>
+        <table>
+          <thead class="hidden"><tr><th scope="col">What I measured</th><th scope="col">Result</th><th scope="col">Compared with</th></tr></thead>
+          <tbody>
+            {project.results.map(({ what, got, against, flag }) => (
+              <tr>
+                <th scope="row">{what}</th>
+                <td class="got">{got}</td>
+                <td>{against}{flag && <strong class="flag">{flag}</strong>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>What it can’t do</h2>
+        <ul class="limits">{project.limits.map((limit) => <li>{limit}</li>)}</ul>
+      </section>
+      {project.slug === "fixreferee" && (
+        <section class="reports">
+          <h2>The same trips, as reports</h2>
+          <div>
+            <figure>
+              <Image src={powerBi} alt="The Power BI summary page. Checking a report daily leaves far less out than checking it monthly, with five actions in a table." widths={[480, 830, 1200]} sizes="(max-width: 56rem) 90vw, 40vw" />
+              <figcaption><a class="link" href="https://github.com/saadhvik/fixreferee/blob/main/powerbi/README.md">Power BI</a>: what a report loses when it misses a rule change.</figcaption>
+            </figure>
+            <figure>
+              <Image src={tableau} alt="The Tableau dashboard. All charges rise on a year earlier while metered trips fall." widths={[480, 830, 1200]} sizes="(max-width: 56rem) 90vw, 40vw" />
+              <figcaption><a class="link" href="https://github.com/saadhvik/fixreferee/blob/main/tableau/README.md">Tableau</a>: are the city’s taxis really growing?</figcaption>
+            </figure>
+          </div>
+        </section>
+      )}
+    </div>
+
+    <a class="next" href={`/work/${next.slug}/`}>
+      <div class="wide">
+        <p class="quiet">Next project</p>
+        <p class="name">{next.name}</p>
+        <p class="lede">{next.does}</p>
+      </div>
+    </a>
+  </article>
+</Base>
+
+<style>
+  .dawn { margin-top: -3.5rem; padding-top: 3.5rem; }
+  .dawn > .wide:first-child { padding-block: clamp(2.5rem, 8vh, 5.5rem) clamp(2rem, 4vw, 3.5rem); }
+  .two { display: grid; grid-template-columns: 7.4fr 4.6fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
+  .beside { display: grid; justify-items: center; }
+  .beside > :global(.pair) { width: 100%; }
+  h1 { font-size: clamp(2.9rem, 6.8vw, 6rem); line-height: 1; letter-spacing: -0.032em; width: fit-content; }
+  .word { white-space: nowrap; }
+  header .lede { margin-top: clamp(1.1rem, 2vw, 1.6rem); max-width: 34em; }
+  .do { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.75rem; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem var(--gap); padding-top: 1.25rem; border-top: 1px solid rgb(20 60 95 / 0.16); }
+  dt { font-weight: 620; }
+  .below { margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+  .body > section { display: grid; grid-template-columns: 4fr 8fr; gap: 1.25rem var(--gap); padding-block: clamp(2.5rem, 5vw, 4.25rem); border-top: 1px solid var(--line); }
+  .body h2 { font-size: clamp(1.7rem, 2.6vw, 2.25rem); letter-spacing: -0.03em; }
+  .body .lede, .how, .limits { max-width: 42em; }
+  .decisions { display: grid; gap: 2rem; }
+  .decisions p { margin-top: 0.4rem; max-width: 40em; }
+  tbody tr { border-top: 1px solid var(--line); }
+  tbody tr:first-child { border-top: 0; }
+  tbody tr:first-child > * { padding-top: 0; }
+  tbody th, td { padding: 0.9rem 1.25rem 0.9rem 0; vertical-align: baseline; }
+  .got { font-size: clamp(1.4rem, 2.1vw, 1.8rem); font-weight: 620; letter-spacing: -0.035em; line-height: 1.1; white-space: nowrap; }
+  .flag { display: inline-block; margin-left: 0.6rem; padding: 0.05rem 0.65rem; border-radius: 99rem; background: #fbe3e0; color: #a01d13; font-weight: 560; font-size: 0.9375rem; white-space: nowrap; }
+  .limits { display: grid; gap: 0.9rem; }
+  .reports { grid-template-columns: minmax(0, 1fr) !important; }
+  .reports > div { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem var(--gap); align-items: start; margin-top: 0.75rem; }
+  .reports img { border-radius: 0.9rem; box-shadow: 0 0 0 1px rgb(20 60 95 / 0.09), 0 18px 44px -14px rgb(20 70 110 / 0.28); width: 100%; }
+  figcaption { margin-top: 1rem; }
+
+  .next { display: block; background: var(--mist); text-decoration: none; transition: background 0.25s; }
+  .next:hover { background: var(--air); }
+  .next .wide { padding-block: clamp(3rem, 6vw, 5rem); }
+  .name { font-size: clamp(2.2rem, 5vw, 4.25rem); font-weight: 620; letter-spacing: -0.03em; line-height: 1.08; margin-block: 0.35rem 0.6rem; width: fit-content; }
+  .next:focus-visible { outline-offset: -8px; }
+
+  @media (max-width: 56rem) {
+    .two, .body > section, .reports > div { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 40rem) {
+    tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding-block: 0.9rem; }
+    tbody tr:first-child { padding-top: 0; }
+    tbody th, td { padding: 0; }
+    td:last-child { grid-column: 1 / -1; margin-top: 0.3rem; font-size: 0.9375rem; }
+  }
+</style>

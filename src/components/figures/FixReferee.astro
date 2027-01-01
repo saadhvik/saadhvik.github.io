@@ -1,0 +1,49 @@
+---
+import Figure from "../Figure.astro";
+import Sorting from "../objects/Sorting.astro";
+import { results, source, type Verdict } from "../../lib/results";
+
+const { fixes } = results.fixreferee;
+const order = { bad: 0, unknown: 1, good: 2 };
+const sorted = [...fixes].sort((a, b) => order[a.truth] - order[b.truth]);
+const models: Record<string, string> = { openai: "GPT", anthropic: "Claude", google: "Gemini", alibaba: "Qwen", mistral: "Mistral", deepseek: "DeepSeek" };
+const changes: Record<string, string> = {
+  C01: "Surcharge rose to $1.00",
+  C02: "Surcharge hidden in the tax column",
+  C03: "Codes changed from decimals to whole numbers",
+  C04: "Airport fee column renamed",
+  C05: "Airport fee rose to $1.75",
+  C06: "A new company began reporting",
+  C07: "New congestion fee",
+  C08: "Congestion fee left empty, then filled in",
+};
+const truths = { good: "Good", bad: "Wrong", unknown: "Can’t be settled" };
+const verdicts: Record<Verdict, string> = { APPROVE: "Approved", NEEDS_HUMAN: "Sent to a person", REJECT: "Rejected" };
+---
+
+<Figure
+  title="40 AI fixes, two judges"
+  files={[
+    { label: "verdicts.json", href: source("fixreferee", "results/referee/verdicts.json") },
+    { label: "labels_v2.json", href: source("fixreferee", "results/fixes/labels_v2.json") },
+  ]}
+>
+  <Sorting />
+  <details slot="note">
+    <summary>See all 40 as a table</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="All 40 fixes">
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">What changed in the data</th><th scope="col">The fix was</th><th scope="col">Ordinary tests</th><th scope="col">FixReferee</th></tr></thead>
+        <tbody>{sorted.map((fix) => <tr><td>{models[fix.model]}</td><td>{changes[fix.change]}</td><td>{truths[fix.truth]}</td><td>{verdicts[fix.tests]}</td><td>{verdicts[fix.referee]}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </details>
+</Figure>
+
+<style>
+  details summary { cursor: pointer; padding-block: 0.6rem; text-decoration: underline; text-underline-offset: 0.2em; width: fit-content; }
+  .scroll { overflow-x: auto; }
+  table { min-width: 44rem; margin-block: 0.5rem 1rem; }
+  th, td { padding: 0.45rem 1rem 0.45rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+  thead th { font-weight: 620; border-top: 0; }
+</style>

@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found, Saadhvik Muddana" description="This page doesn’t exist.">
+  <section class="dawn">
+    <div class="wide">
+      <h1>This page doesn’t exist.</h1>
+      <p class="lede">The site was rebuilt, so an old link may have moved.</p>
+      <p class="do"><a class="button" href="/">Go to the home page</a> <a class="button plain" href="/#work">See my projects</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  section { min-height: 78vh; margin-top: -3.5rem; padding-top: 3.5rem; }
+  .wide { padding-block: clamp(2rem, 8vh, 6rem); }
+  h1 { font-size: clamp(2.6rem, 6.4vw, 5.5rem); line-height: 1; letter-spacing: -0.044em; }
+  .lede { margin-block: 1.5rem; }
+  .do { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+</style>

@@ -1,0 +1,50 @@
+---
+import Figure from "../Figure.astro";
+import { results, source, millions } from "../../lib/results";
+const { ordered, gross, net, recognized } = results.northpeak;
+const steps = [
+  { name: "Demand", counts: "Everything customers ordered", value: ordered },
+  { name: "Gross revenue", counts: "Without cancelled orders", value: gross, lost: "cancelled" },
+  { name: "Net revenue", counts: "Without returns, too", value: net, lost: "returned" },
+  { name: "Recognized revenue", counts: "Only what has shipped", value: recognized, lost: "not shipped yet" },
+];
+---
+
+<Figure title="One shop, four correct answers for sales" files={[{ label: "metric_definitions.md", href: source("northpeak-analytics-platform", "docs/metric_definitions.md") }]}>
+  <ul>
+    {steps.map(({ name, counts, value, lost }, i) => {
+      const before = steps[i - 1]?.value ?? value;
+      return (
+        <li>
+          <div class="who"><h3>{name}</h3><p class="small quiet">{counts}</p></div>
+          <div class="bar">
+            <span class="kept" style={`width:${(value / ordered) * 100}%`}><strong>${millions(value, 2)}</strong></span>
+            {lost && <span class="lost" style={`width:${((before - value) / ordered) * 100}%`}><span class="small">${millions(before - value, 2)} {lost}</span></span>}
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+  <p slot="note">Same orders, January 2019 to January 2024. NorthPeak defines each number once, so every report means the same thing by it.</p>
+</Figure>
+
+<style>
+  ul { border-bottom: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: 30% minmax(0, 1fr); border-top: 1px solid var(--line); }
+  .who { padding: 1.1rem 1rem 1.1rem 0; }
+  h3 { font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
+  .bar { display: flex; min-height: 5rem; }
+  .kept { background: var(--sky); border-radius: 0 0.7rem 0.7rem 0; margin-block: 0.5rem; display: flex; align-items: center; padding-inline: 1rem; }
+  .kept strong { font-size: clamp(1.4rem, 2.4vw, 2.1rem); font-weight: 620; letter-spacing: -0.04em; }
+  .lost { position: relative; display: flex; align-items: center; margin-block: 0.5rem; background: repeating-linear-gradient(135deg, #a9b8c5 0 1.5px, transparent 1.5px 8px); }
+  .lost > span { position: absolute; left: 0; bottom: 0; white-space: nowrap; background: var(--paper); padding-inline: 0.4rem; }
+  @media (max-width: 68rem) {
+    li { padding-bottom: 2rem; }
+    .lost > span { left: auto; right: 0; bottom: -1.65rem; padding-inline: 0; }
+  }
+  @media (max-width: 44rem) {
+    li { grid-template-columns: minmax(0, 1fr); }
+    .who { padding-bottom: 0.6rem; }
+    .bar { min-height: 4.5rem; }
+  }
+</style>

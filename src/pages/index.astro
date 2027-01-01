@@ -1,0 +1,133 @@
+---
+import Base from "../layouts/Base.astro";
+import Opening from "../components/Opening.astro";
+import Work from "../components/Work.astro";
+import { profile, work, education, papers, patents, certificates, misses } from "../data/profile";
+---
+
+<Base
+  title="Saadhvik Muddana, AI engineer"
+  description="I build AI systems, then try to prove them wrong. Seven projects with public code and results. Open to full-time AI and machine learning roles from June 2027."
+>
+  <Opening />
+  <Work />
+
+  <section class="misses" aria-labelledby="misses-title">
+    <div class="wide split">
+      <div class="side">
+        <h2 id="misses-title">What didn’t work</h2>
+        <p class="lede">All four are still in the write-ups, next to the results.</p>
+      </div>
+      <ul>
+        {misses.map(({ what, then, slug, name }) => (
+          <li>
+            <h3>{what}</h3>
+            <p>{then} <a class="link" href={`/work/${slug}/`}>{name}</a></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wide">
+      <h2 id="about-title">Where I’ve been</h2>
+      <dl class="specs">
+        <div>
+          <dt>Work</dt>
+          {work.map(({ years, place, role, did }) => (
+            <dd><h3>{role}, {place}</h3><p class="small quiet nums">{years}</p><p>{did}</p></dd>
+          ))}
+        </div>
+        <div>
+          <dt>Education</dt>
+          {education.map(({ years, place, degree, note }) => (
+            <dd><h3>{degree}</h3><p class="small quiet nums">{years}</p><p>{place}. {note}.</p></dd>
+          ))}
+        </div>
+        <div>
+          <dt>Published</dt>
+          {papers.map(({ year, title, where, role, href }) => (
+            <dd><h3><a href={href}>{title}</a></h3><p class="small quiet">{role}. {where}, {year}</p></dd>
+          ))}
+          <dd class="also">
+            <div><h3>Patent applications</h3>{patents.map(({ title, number }) => <p>{title} <span class="small quiet nums">{number}</span></p>)}</div>
+            <div><h3>Certificates</h3>{certificates.map((name) => <p>{name}</p>)}</div>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wide">
+      <h2 id="contact-title">Hiring for {profile.available}? I’d like to&nbsp;talk.</h2>
+      <p class="mail"><a href={`mailto:${profile.emails.school}`}>{profile.emails.school}</a></p>
+      <div class="ways">
+        <button class="button" type="button" data-copy={profile.emails.school}>Copy my email</button>
+        <a class="button plain" href={profile.linkedin}>LinkedIn</a>
+        <a class="button plain" href={profile.github}>GitHub</a>
+        <a class="button plain" href={profile.resume}>Résumé (PDF)</a>
+      </div>
+      <p class="small quiet">After I graduate, use <a href={`mailto:${profile.emails.personal}`}>{profile.emails.personal}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const copy = document.querySelector<HTMLButtonElement>("[data-copy]");
+  copy?.addEventListener("click", async () => {
+    const label = "Copy my email";
+    try {
+      await navigator.clipboard.writeText(copy.dataset.copy ?? "");
+      copy.textContent = "Copied";
+    } catch {
+      copy.textContent = "Select the address to copy it";
+    }
+    setTimeout(() => (copy.textContent = label), 2500);
+  });
+</script>
+
+<style>
+  .misses { margin-top: var(--section); padding-block: var(--section); background: linear-gradient(180deg, #fff, var(--mist) 12rem calc(100% - 12rem), #fff); }
+  .split { display: grid; grid-template-columns: 5fr 7fr; gap: 2.5rem var(--gap); align-items: start; }
+  .side { position: sticky; top: 6.5rem; }
+  .side .lede { margin-top: 0.9rem; max-width: 20em; }
+  .misses li { padding-block: 1.75rem; border-top: 1px solid var(--line); }
+  .misses li:first-child { border-top: 0; padding-top: 0.4rem; }
+  .misses li p { margin-top: 0.5rem; max-width: 40em; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .misses li { --arriving: view(); animation: from-side linear both; animation-timeline: var(--arriving); animation-range: entry 0% cover 32%; }
+      .mail { --arriving: view(); animation: from-side linear both; animation-timeline: var(--arriving); animation-range: entry 0% cover 36%; }
+    }
+  }
+  @keyframes from-side { from { transform: translateX(16vw); } }
+
+  .about { padding-block: 1rem var(--section); }
+  .specs { margin-top: clamp(2rem, 4vw, 3.25rem); }
+  .specs > div { display: grid; grid-template-columns: 3fr 9fr; gap: 2rem var(--gap); padding-block: 2rem; border-top: 1px solid var(--line); }
+  dt { font-size: clamp(1.3rem, 1.8vw, 1.5rem); font-weight: 620; letter-spacing: -0.018em; line-height: 1.2; }
+  dd { grid-column: 2; }
+  dd h3 { font-size: 1.1875rem; line-height: 1.32; max-width: 38em; }
+  dd h3 a { font-weight: 560; }
+  dd p:last-child:not(.small) { margin-top: 0.35rem; max-width: 42em; }
+  .also { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--gap); }
+  .also p { margin-top: 0.5rem !important; }
+  .also .quiet { display: block; }
+
+  .contact { padding-block: var(--section); background: linear-gradient(0deg, #a5d6f8, #cbe7fb 30%, #fff); }
+  .mail { font-size: clamp(1.45rem, 5vw, 4.25rem); font-weight: 620; letter-spacing: -0.03em; line-height: 1.1; margin-block: clamp(1rem, 2.4vw, 1.75rem) clamp(1.5rem, 3vw, 2.25rem); }
+  .mail a { text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
+  .ways { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 1.5rem; }
+  .contact .quiet { color: var(--ink); }
+
+  @media (max-width: 56rem) {
+    .split, .specs > div { grid-template-columns: minmax(0, 1fr); }
+    .specs > div { gap: 1.4rem; }
+    .side { position: static; }
+    dd { grid-column: 1; }
+  }
+  @media (max-width: 34rem) { .also { grid-template-columns: minmax(0, 1fr); } }
+</style>

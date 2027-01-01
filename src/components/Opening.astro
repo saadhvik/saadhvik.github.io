@@ -1,0 +1,70 @@
+---
+// The first screen. Who he is, and one real ride that an AI's fix would have thrown away.
+import "@fontsource/commit-mono/400.css";
+import Receipt from "./objects/Receipt.astro";
+import { profile } from "../data/profile";
+---
+
+<section class="dawn opening">
+  <div class="wide grid">
+    <div class="hello">
+      <h1>I build AI systems, then try to prove them wrong.</h1>
+      <p class="lede">
+        I’m Saadhvik, an AI engineer. At the University of Cincinnati, my models cut <strong>an 8-hour simulation to under a second</strong>.
+        Before that, I spent 14 months at Infosys. I finish my master’s in May 2027, and I’m looking for a full-time AI or machine
+        learning role from {profile.available}.
+      </p>
+      <div class="do">
+        <a class="button" href="#contact">Get in touch</a>
+        <a class="button plain" href="/resume/">Read my résumé</a>
+      </div>
+    </div>
+    <div class="paper">
+      <Receipt out />
+      <p class="story small">A real ride, from New York’s public files. An AI’s fix would have thrown it out, and all 9 tests passed it. <a class="link" href="/work/fixreferee/#try">Judge the fix</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .opening { margin-top: -3.5rem; padding-top: 3.5rem; }
+  .grid { display: grid; grid-template-columns: minmax(0, 7.7fr) minmax(0, 4.3fr); align-items: center; column-gap: clamp(2rem, 5vw, 5.5rem); padding-block: clamp(1.25rem, 3.5vh, 2.5rem) 1rem; }
+  h1 { font-size: clamp(2.9rem, 6.4vw, 5.5rem); line-height: 1; letter-spacing: -0.03em; }
+  .lede { margin-top: clamp(1.25rem, 2.6vh, 1.75rem); max-width: 33em; }
+  .do { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: clamp(1.4rem, 3vh, 2rem); }
+  .paper { display: grid; justify-items: center; }
+  .paper :global(.receipt) { width: min(100%, 19.5rem); font-size: 0.89rem; }
+  .story { width: min(100%, 19.5rem); margin-top: 1.2rem; }
+  .paper :global(.slip) { animation: none; padding-block: 1.6rem 1.7rem; }
+  /* The source line is on the project page. Here the words underneath say it. */
+  .paper :global(.from) { display: none; }
+  .paper :global(.stamp) { top: 72%; left: 48%; }
+
+  /* The receipt feeds in from the top in three pushes, the way a till prints. Then the stamp lands on it. */
+  @media (prefers-reduced-motion: no-preference) {
+    .paper :global(.stamp) { animation: land 0.42s 1.75s var(--snappy) both; }
+    @media (min-width: 56.01rem) { .paper > :global(.receipt) { animation: till 1.6s 0.05s both, knock 0.4s 1.9s ease-out; } }
+  }
+  @keyframes land { from { opacity: 0; scale: 2; } }
+  @keyframes knock { 30% { translate: 0 6px; rotate: 1.4deg; } }
+  @keyframes till {
+    from { transform: translateY(-118%); animation-timing-function: var(--smooth); }
+    34% { transform: translateY(-72%); animation-timing-function: var(--smooth); }
+    66% { transform: translateY(-30%); animation-timing-function: var(--smooth); }
+    to { transform: none; }
+  }
+
+  @media (max-width: 56rem) {
+    .grid { grid-template-columns: minmax(0, 1fr); padding-top: 2rem; }
+    .paper { margin-top: 2.25rem; }
+    .story { width: 100%; max-width: 32em; }
+    /* On a phone it slides in from the side as you scroll to it. */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        .paper { view-timeline: --paper block; }
+        .paper > :global(.receipt) { --with: --paper; animation: feed linear both; animation-timeline: var(--with); animation-range: entry 0% cover 40%; }
+      }
+    }
+  }
+  @keyframes feed { from { transform: translateX(46vw) rotate(9deg); } }
+</style>

@@ -1,0 +1,149 @@
+---
+// Four projects as slides, then three in short.
+import Slides from "./Slides.astro";
+import Invoices from "./objects/Invoices.astro";
+import Credit from "./objects/Credit.astro";
+import Ladder from "./objects/Ladder.astro";
+import { projects, roles } from "../data/projects";
+
+const objects = { "ap-three-way-match": Invoices, streamly: Credit, northpeak: Ladder };
+const inShort = projects.filter((project) => !project.home.line);
+---
+
+<section id="work" class="work" aria-labelledby="work-title">
+  <div class="wide">
+    <div class="head">
+      <h2 id="work-title">The work, and how it held&nbsp;up</h2>
+      <fieldset class="roles segments" data-glide>
+        <legend class="hidden">Show the projects closest to a role</legend>
+        <label><input type="radio" name="role" value="all" checked data-plural="every" /><span>All</span></label>
+        {roles.map((role) => <label><input type="radio" name="role" value={role.id} data-plural={role.plural} /><span>{role.label}</span></label>)}
+      </fieldset>
+      <p class="hidden" role="status" id="shown"></p>
+    </div>
+  </div>
+
+  <Slides />
+
+  <div class="wide">
+    <div class="shorts">
+      {inShort.map(({ slug, name, home, data, builtWith, roles }) => {
+        const Object = objects[slug as keyof typeof objects];
+        return (
+          <article class="short" data-roles={roles.join(" ")}>
+            <div class="object"><Object /></div>
+            <div class="words">
+              <h3><a href={`/work/${slug}/`}>{name}</a></h3>
+              <p>{home.says}</p>
+              <p class="small quiet">{data}. {builtWith}.</p>
+              <p class="links"><a class="link" href={`/work/${slug}/`}>Read the case study<span class="hidden"> for {name}</span></a></p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { calm, glide } from "../lib/motion";
+
+  const radios = [...document.querySelectorAll<HTMLInputElement>('input[name="role"]')];
+  const items = [...document.querySelectorAll<HTMLElement>("[data-roles]")];
+  const deck = document.querySelector<HTMLElement>(".deck");
+  const shown = document.querySelector<HTMLElement>("#shown");
+
+  function update() {
+    const radio = radios.find((radio) => radio.checked);
+    if (!radio) return;
+    let total = 0;
+    for (const item of items) {
+      const fits = radio.value === "all" || (item.dataset.roles ?? "").split(" ").includes(radio.value);
+      item.hidden = !fits;
+      if (fits) total += 1;
+    }
+    deck?.dispatchEvent(new Event("filtered"));
+    if (shown) shown.textContent = `${total} projects shown${radio.value === "all" ? "" : ` for ${radio.dataset.plural} roles`}.`;
+  }
+
+  // Projects that stay slide to their new place, and the rest fade.
+  let turn = 0;
+  function showMoving() {
+    if (!document.startViewTransition || calm()) return update();
+    turn += 1;
+    const mine = turn;
+    const page = document.documentElement;
+    const moving = [deck, ...items.filter((item) => !deck?.contains(item)), document.querySelector<HTMLElement>("#work + *")].filter((item) => item !== null);
+    moving.forEach((item, i) => (item.style.viewTransitionName = `row-${i}`));
+    page.classList.add("filtering");
+    const change = document.startViewTransition(update);
+    change.ready.catch(() => {}); // Picking again cuts the first one short, which is fine.
+    change.finished.finally(() => {
+      // Someone picked again before this finished. The later one tidies up.
+      if (mine !== turn) return;
+      for (const item of moving) item.style.viewTransitionName = "";
+      page.classList.remove("filtering");
+    });
+  }
+
+  // ?for=engineering opens the list already filtered, so one link can suit one job.
+  const wanted = new URLSearchParams(location.search).get("for");
+  for (const radio of radios) {
+    if (radio.value === wanted) {
+      radio.checked = true;
+      update();
+    }
+    radio.addEventListener("change", () => {
+      showMoving();
+      const url = new URL(location.href);
+      if (radio.value === "all") url.searchParams.delete("for");
+      else url.searchParams.set("for", radio.value);
+      try {
+        history.replaceState(history.state, "", url);
+      } catch {
+        // Some embedded previews refuse to change the address. The filter still works.
+      }
+    });
+  }
+  const row = document.querySelector<HTMLElement>(".roles");
+  if (row) glide(row);
+</script>
+
+<style>
+  .work { padding-top: clamp(1.75rem, 4vh, 3rem); }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 1.5rem; }
+  .roles { display: none; }
+  h2 { font-size: clamp(1.9rem, 3vw, 2.75rem); }
+  :global(.js) .roles { display: flex; }
+
+  article[hidden] { display: none; }
+  .shorts { margin-top: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--line); }
+  .short { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding-block: clamp(1.75rem, 3vw, 2.5rem); border-bottom: 1px solid var(--line); }
+  h3 { font-size: clamp(1.4rem, 2.1vw, 1.75rem); letter-spacing: -0.022em; line-height: 1.1; width: fit-content; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  h3 + p { margin-top: 0.5rem; max-width: 40em; }
+  .short .small { margin-top: 0.9rem; max-width: 42em; }
+  .links { margin-top: 0.7rem; }
+  .links a { padding-block: 0.3rem; }
+
+  /* Each picture slides in from the left as you scroll, and its words from the right. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .short { view-timeline: --row block; }
+      .short .object { --with: --row; --far: -22vw; animation: row-in linear both; animation-timeline: var(--with); animation-range: entry 0% cover 34%; }
+      .short .words { --with: --row; --far: 14vw; animation: row-in linear both; animation-timeline: var(--with); animation-range: entry 0% cover 34%; }
+    }
+  }
+  @keyframes row-in { from { transform: translateX(var(--far)); } }
+  /* On a phone the roles stay on one line and slide sideways. */
+  @media (max-width: 44rem) {
+    .roles { flex-wrap: nowrap; width: auto; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); border-radius: 0; background: none; overflow-x: auto; scrollbar-width: none; }
+    .roles label { flex: none; }
+    .roles span { white-space: nowrap; }
+    .roles input:not(:checked) + span { background: rgb(74 114 148 / 0.14); margin-right: 0.4rem; }
+    .roles :global(.marker) { display: none; }
+    .roles input:checked + span { background: var(--ink) !important; color: #fff; margin-right: 0.4rem; }
+  }
+  @media (max-width: 40rem) { .short { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,32 @@
+{
+  "name": "saadhvik.github.io",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "pull": "node scripts/pull-results.mjs",
+    "resume": "node scripts/print-resume.mjs",
+    "publish-site": "node scripts/publish.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/google-sans-flex": "^6.0.2",
+    "@fontsource/commit-mono": "^6.0.2",
+    "astro": "^7.5.5",
+    "motion": "^15.0.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

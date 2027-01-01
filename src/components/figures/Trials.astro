@@ -1,0 +1,48 @@
+---
+import Figure from "../Figure.astro";
+import Choice from "../Choice.astro";
+import { results, source } from "../../lib/results";
+const names = ["Keyword search", "Search by meaning", "Both together", "Plus a general re-ranker", "Plus a medical re-ranker"];
+const { stages } = results.trials;
+---
+
+<Figure title="The popular re-ranker made it worse. The medical one made it better." files={[{ label: "results.json", href: source("clinical-trial-match-rag", "reports/results.json") }]}>
+  <div class="stages" data-year="2022">
+    <Choice name="year" legend="Which patients?" picked="2022" options={[{ value: "2022", label: "50 patients, 2022" }, { value: "2021", label: "75 patients, 2021" }]} />
+    <ul>
+      {stages.map((stage, i) => (
+        <li class:list={{ best: i === 4, worse: i === 3 }} style={`--y2021:${stage[2021]};--y2022:${stage[2022]}`}>
+          <p class="name">{names[i]}</p>
+          <div class="bar"><span></span><p><strong class="y2021">{stage[2021].toFixed(3)}</strong><strong class="y2022">{stage[2022].toFixed(3)}</strong></p></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p slot="note">Bars show nDCG@10, a score for how well the top 10 results are ordered. A perfect order scores 1, the full width.</p>
+</Figure>
+
+<script>
+  const figure = document.querySelector<HTMLElement>(".stages");
+  figure?.addEventListener("change", (event) => (figure.dataset.year = (event.target as HTMLInputElement).value));
+</script>
+
+<style>
+  ul { border-bottom: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: 30% minmax(0, 1fr); align-items: center; border-top: 1px solid var(--line); }
+  .name { font-size: clamp(1.05rem, 1.5vw, 1.25rem); padding-block: 1.1rem; padding-right: 1rem; }
+  .best .name { font-weight: 620; }
+  .bar { position: relative; align-self: stretch; display: flex; align-items: center; border-right: 2px solid #a9b8c5; padding-block: 0.4rem; }
+  .stages[data-year="2021"] li { --v: var(--y2021); }
+  .stages[data-year="2022"] li { --v: var(--y2022); }
+  .bar span { position: absolute; inset: 0.55rem 0; border-radius: 0 0.6rem 0.6rem 0; transform-origin: 0 50%; transform: scaleX(var(--v)); background: var(--air); transition: transform 0.45s var(--smooth); }
+  .best .bar span { background: var(--sky); }
+  .worse .bar span { background: repeating-linear-gradient(135deg, var(--air) 0 6px, var(--paper) 6px 9px); }
+  .bar p { position: absolute; left: calc(var(--v) * 100%); padding-left: 0.6rem; font-size: 1.2rem; transition: left 0.45s var(--smooth); }
+  .bar strong { font-weight: 620; }
+  [data-year="2021"] .y2022, [data-year="2022"] .y2021 { display: none; }
+  @media (max-width: 44rem) {
+    li { grid-template-columns: minmax(0, 1fr); padding-bottom: 0.9rem; }
+    .name { padding-block: 0.8rem 0.4rem; }
+    .bar { min-height: 2.4rem; }
+  }
+</style>

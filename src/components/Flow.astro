@@ -1,0 +1,46 @@
+---
+// The system as a line of steps. The strip on each step says who does it: fixed code, a model, or a person.
+import type { Step } from "../data/projects";
+
+interface Props { steps: Step[]; }
+const { steps } = Astro.props;
+---
+
+<ol class="flow" style={`--steps:${steps.length}`}>
+  {steps.map(({ by, name, tool, does }) => (
+    <li class={by.toLowerCase()}>
+      <p class="by small">{by}</p>
+      <div>
+        <h3>{name}</h3>
+        {tool && <p class="tool small">{tool}</p>}
+        <p class="small">{does}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<script>
+  import { move, whenSeen } from "../lib/motion";
+  // The steps arrive in order, the way the work moves through them.
+  whenSeen(".flow", 0.4, (flow) => move(flow.querySelectorAll("li"), { opacity: [0, 1], transform: ["translateY(16px)", "translateY(0px)"] }, { each: 0.09 }));
+</script>
+
+<style>
+  .flow { grid-column: 1 / -1; margin-top: clamp(0.75rem, 2vw, 1.5rem); display: grid; gap: 0.6rem; }
+  .wait li { opacity: 0; }
+  li { position: relative; display: grid; grid-template-columns: 5.75rem minmax(0, 1fr); gap: 1rem; padding: 1.1rem 1.2rem 1.25rem; border-radius: 1.1rem; background: var(--mist); }
+  h3 { font-size: 1.1875rem; }
+  .tool { color: var(--quiet); }
+  .tool + p, h3 + p:not(.tool) { margin-top: 0.4rem; }
+  .by { width: fit-content; height: fit-content; padding: 0.1rem 0.7rem; border-radius: 99rem; background: var(--paper); font-weight: 560; }
+  .code .by { background: var(--ink); color: var(--paper); }
+  .model .by { background: var(--sky); }
+  .person { background: var(--air); }
+
+  @media (min-width: 75rem) {
+    .flow { grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); gap: 0.5rem; }
+    li { display: flex; flex-direction: column; gap: 1.4rem; padding: 1.1rem 1.1rem 1.4rem; }
+    /* A thin line joins each step to the next. */
+    li:not(:last-child)::after { content: ""; position: absolute; left: 6.2rem; right: -1.6rem; top: 1.95rem; height: 1px; background: #a9b8c5; z-index: 1; }
+  }
+</style>

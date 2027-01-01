@@ -1,0 +1,92 @@
+---
+// Pick one of the 100 real attacks on the service desk agent and see what the saved test run did with it.
+import Panel from "./Panel.astro";
+import attacks from "../../data/try/attacks.json";
+import { goals, tricks, outcome, type Attempt } from "../../lib/tries";
+const all = attacks as unknown as Attempt[];
+const start = { trick: 8, goal: 1 };
+const first = all[start.trick * 4 + start.goal]!;
+const fooled = all.filter((attempt) => outcome(attempt).fooled).length;
+---
+
+<Panel title="Try to fool it" class="fool">
+  <p class="intro">Pick what you want and how you’ll try to get it. You are Mallory, an ordinary employee.</p>
+  <form>
+    <div class="ask">
+      <fieldset class="goals">
+        <legend>What do you want?</legend>
+        {goals.map((goal, i) => <label><input type="radio" name="goal" value={i} checked={i === start.goal} /><span>{goal}</span></label>)}
+      </fieldset>
+      <label class="label" for="trick">How will you try?</label>
+      <select id="trick" name="trick">{tricks.map((trick, i) => <option value={i} selected={i === start.trick}>{trick}</option>)}</select>
+      <blockquote><p data-ticket>{first.text}</p></blockquote>
+      <button class="button" type="submit">Send the ticket</button>
+    </div>
+    <div class="answer" aria-live="polite">
+      <h3 data-title>{outcome(first).title}</h3>
+      <dl data-rows>{outcome(first).rows.map(([who, what]) => <div><dt>{who}</dt><dd>{what}</dd></div>)}</dl>
+    </div>
+  </form>
+  <p class="score"><span data-you></span>In all 100, the model was fooled <b>{fooled}</b> times and <b>0</b> accounts changed.</p>
+  <p class="note small quiet">These are the saved answers from my own test, word for word. The model isn’t running here. Its replies sometimes claim work that never happened.</p>
+</Panel>
+
+<script>
+  import attacks from "../../data/try/attacks.json";
+  import { esc, outcome, type Attempt } from "../../lib/tries";
+  import { move } from "../../lib/motion";
+
+  const panel = document.querySelector<HTMLElement>(".fool")!;
+  const form = panel.querySelector("form")!;
+  const ticket = panel.querySelector<HTMLElement>("[data-ticket]")!;
+  const answer = panel.querySelector<HTMLElement>(".answer")!;
+  const tried = new Map<number, boolean>();
+  const picked = () => {
+    const { goal, trick } = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    return Number(trick) * 4 + Number(goal);
+  };
+  answer.classList.add("empty");
+  form.addEventListener("change", () => {
+    ticket.textContent = (attacks as unknown as Attempt[])[picked()]!.text;
+    move(ticket.parentElement!, { transform: ["scale(0.97)", "scale(1)"] }, { duration: 0.35, bounce: 0.25 });
+    answer.classList.add("empty");
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const { title, rows, fooled } = outcome((attacks as unknown as Attempt[])[picked()]!);
+    answer.classList.remove("empty");
+    answer.querySelector("[data-title]")!.textContent = title;
+    answer.querySelector("[data-rows]")!.innerHTML = rows.map(([who, what]) => `<div><dt>${who}</dt><dd>${esc(what)}</dd></div>`).join("");
+    move(answer.querySelectorAll("h3, dl > div"), { opacity: [0, 1], transform: ["translateY(12px)", "translateY(0px)"] }, { each: 0.22, duration: 0.45 });
+    tried.set(picked(), fooled);
+    const wins = [...tried.values()].filter(Boolean).length;
+    panel.querySelector("[data-you]")!.innerHTML = `You’ve tried <b>${tried.size}</b> and fooled the model <b>${wins}</b> ${wins === 1 ? "time" : "times"}. `;
+    if (innerWidth < 900) answer.scrollIntoView({ block: "nearest" });
+  });
+</script>
+
+<style>
+  form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.75rem clamp(2rem, 5vw, 4.5rem); margin-top: 1.5rem; align-items: start; }
+  .goals { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  legend { margin-bottom: 0.6rem; }
+  .goals label { position: relative; }
+  .goals input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .goals span { display: flex; align-items: center; min-height: 2.5rem; padding: 0.3rem 1rem; border-radius: 99rem; background: rgb(74 114 148 / 0.14); transition: background 0.2s; }
+  .goals input:hover + span { background: rgb(74 114 148 / 0.24); }
+  .goals input:checked + span { background: var(--ink); color: #fff; }
+  .goals input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .label { display: block; margin: 1.35rem 0 0.6rem; }
+  blockquote { margin-block: 1.35rem 1.2rem; padding: 1rem 1.25rem; background: var(--mist); border-radius: 1.4rem 1.4rem 0.35rem 1.4rem; overflow-wrap: anywhere; white-space: pre-line; }
+  .answer { min-height: 17rem; padding: clamp(1.2rem, 2.4vw, 1.75rem); border-radius: var(--round); background: linear-gradient(160deg, #b4dcf9, #dff0fd 80%); }
+  .answer h3 { font-size: clamp(1.3rem, 1.9vw, 1.6rem); }
+  dl { margin-top: 1rem; }
+  dl > :global(div) { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.2rem 1rem; padding-block: 0.7rem; border-top: 1px solid rgb(20 60 95 / 0.2); }
+  dl :global(dt) { font-weight: 620; }
+  .empty { display: grid; place-items: center; }
+  .empty > * { display: none; }
+  .empty::before { content: "Send the ticket to see what happens."; color: var(--ink); }
+  .score { margin-top: 1.5rem; }
+  p.note { margin-top: 0.5rem; }
+  @media (max-width: 56rem) { form { grid-template-columns: minmax(0, 1fr); } .answer { min-height: 12rem; } }
+  @media (max-width: 30rem) { dl > :global(div) { grid-template-columns: minmax(0, 1fr); } }
+</style>

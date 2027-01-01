@@ -1,0 +1,84 @@
+---
+// 100 real satellite photos from EuroSAT, the set Orbit-8 was tested on. Each one stands for 1 in 100 test images.
+import { getImage } from "astro:assets";
+import satellite from "../../assets/satellite.webp";
+import { results } from "../../lib/results";
+interface Props { id?: string }
+const { id = "tiles" } = Astro.props;
+const at = (line: { ber: number; accuracy: number }[]) => Math.round(line.find((point) => point.ber === 1e-4)!.accuracy * 100);
+const right = { orbit: at(results.orbit.compact), full: at(results.orbit.full) };
+// A fixed shuffle, so the page looks the same every time. Which photos go dark is arbitrary. How many is not.
+const order = Array.from({ length: 100 }, (_, i) => i).sort((a, b) => ((a * 37 + 11) % 101) - ((b * 37 + 11) % 101));
+const rank = order.reduce<number[]>((ranks, tile, place) => ((ranks[tile] = place), ranks), []);
+const image = await getImage({ src: satellite, format: "webp", quality: 74 });
+---
+
+<div>
+  <div class="tiles" data-model="orbit" data-orbit={right.orbit} data-full={right.full} style={`--photo:url(${image.src})`}>
+    <div class="grid" role="img" aria-label="One hundred satellite photos of cities, fields, rivers and roads">
+      {Array.from({ length: 100 }, (_, i) => (
+        <i class:list={{ o: rank[i]! >= right.orbit, f: rank[i]! >= right.full }} style={`--x:${((i % 20) / 19) * 100}%;--y:${(Math.floor(i / 20) / 4) * 100}%`} />
+      ))}
+    </div>
+    <div class="bar">
+      <fieldset class="segments" data-glide>
+        <legend class="hidden">After damage to its memory, which model reads the photos?</legend>
+        <label><input type="radio" name={id} value="orbit" checked /><span>Orbit-8</span></label>
+        <label><input type="radio" name={id} value="full" /><span>Same model, full precision</span></label>
+      </fieldset>
+      <p role="status"><strong class="count">{right.orbit}</strong> of 100 still right after 1 in 10,000 memory bits flipped</p>
+    </div>
+  </div>
+  <p class="small quiet credit">Photos from the EuroSAT dataset, made with Copernicus Sentinel data. How many go dark is measured. Which ones is random.</p>
+</div>
+
+<script>
+  import { glide, move, whenSeen } from "../../lib/motion";
+
+  for (const board of document.querySelectorAll<HTMLElement>(".tiles")) {
+    const row = board.querySelector<HTMLElement>("[data-glide]")!;
+    let chosen = false;
+    glide(row);
+    // Reaching it shows the ordinary model losing most of the photos, then Orbit-8 keeping them.
+    whenSeen(".deck .tiles", 0.6, () => {
+      const pick = (model: string) => {
+        if (chosen) return;
+        const radio = row.querySelector<HTMLInputElement>(`[value=${model}]`)!;
+        radio.checked = true;
+        radio.dispatchEvent(new Event("change", { bubbles: true }));
+      };
+      setTimeout(pick, 700, "full");
+      setTimeout(pick, 3400, "orbit");
+    });
+    row.addEventListener("change", (event) => {
+      chosen ||= event.isTrusted;
+      const model = (event.target as HTMLInputElement).value;
+      const before = new Set(board.querySelectorAll(board.dataset.model === "full" ? ".f" : ".o"));
+      board.dataset.model = model;
+      board.querySelector(".count")!.textContent = board.dataset[model] ?? "";
+      const after = new Set(board.querySelectorAll(model === "full" ? ".f" : ".o"));
+      const lost = [...after].filter((tile) => !before.has(tile)).sort(() => Math.random() - 0.5);
+      const found = [...before].filter((tile) => !after.has(tile)).sort(() => Math.random() - 0.5);
+      // Photos go dark one after another, and come back the same way.
+      if (lost.length) move(lost, { opacity: [1, 0.07] }, { each: 0.009, duration: 0.25 });
+      if (found.length) move(found, { opacity: [0.07, 1] }, { each: 0.007, duration: 0.25 });
+    });
+  }
+</script>
+
+<style>
+  .credit { margin-top: 0.8rem; }
+  .tiles { border-radius: var(--round); overflow: clip; background: var(--ink); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(20, 1fr); }
+  .grid i { aspect-ratio: 1; background: var(--photo) var(--x) var(--y) / 2000% 500%; }
+  [data-model="orbit"] .o, [data-model="full"] .f { opacity: 0.07; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding: 1.1rem clamp(1.1rem, 2.4vw, 1.75rem); }
+  .bar strong { font-size: 1.45rem; letter-spacing: -0.03em; }
+  .bar .segments { background: rgb(255 255 255 / 0.16); }
+  .bar .segments :global(.marker) { background: rgb(255 255 255 / 0.95); }
+  .bar input:checked + span { color: var(--ink); }
+  @media (max-width: 44rem) {
+    .grid { grid-template-columns: repeat(10, 1fr); }
+    .bar { gap: 0.8rem; }
+  }
+</style>

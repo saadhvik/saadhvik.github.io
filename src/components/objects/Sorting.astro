@@ -1,0 +1,109 @@
+---
+// The 40 real AI fixes. First as ordinary tests saw them, then sorted by FixReferee.
+import { results, type Verdict } from "../../lib/results";
+const { fixes } = results.fixreferee;
+const lanes: { verdict: Verdict; label: string }[] = [
+  { verdict: "APPROVE", label: "Approved" },
+  { verdict: "NEEDS_HUMAN", label: "Sent to a person" },
+  { verdict: "REJECT", label: "Rejected" },
+];
+const order = { good: 0, unknown: 1, bad: 2 };
+const sorted = lanes.map(({ verdict }) =>
+  fixes.map((fix, i) => ({ i, ...fix })).filter((fix) => fix.referee === verdict).sort((a, b) => order[a.truth] - order[b.truth]),
+);
+const marks = sorted.flatMap((lane, g) => lane.map(({ i, truth }, n) => ({ i, g, n, truth }))).sort((a, b) => a.i - b.i);
+const wrong = fixes.filter((fix) => fix.truth === "bad").length;
+---
+
+<div class="sorting panel" data-by="referee">
+  <div class="top">
+    <fieldset class="segments" data-glide>
+      <legend class="hidden">Who judges the 40 fixes?</legend>
+      <label><input type="radio" name="sorter" value="tests" /><span>Ordinary tests</span></label>
+      <label><input type="radio" name="sorter" value="referee" checked /><span>FixReferee</span></label>
+    </fieldset>
+    <ul class="key small">
+      <li><i class="bad"></i>Wrong fix</li>
+      <li><i class="good"></i>Good fix</li>
+      <li><i class="unknown"></i>Can’t be settled</li>
+    </ul>
+  </div>
+  <div class="field">
+    <div class="marks" aria-hidden="true">
+      <p class="lane all"><b>Approved</b> {fixes.length}, {wrong} of them wrong</p>
+      {lanes.map(({ label }, g) => <p class="lane one" style={`--g:${g}`}><b>{label}</b> {sorted[g]!.length}</p>)}
+      {marks.map(({ i, g, n, truth }) => <i class={truth} style={`--i:${i};--g:${g};--n:${n}`} />)}
+    </div>
+  </div>
+  <p class="hidden" role="status">FixReferee approved {sorted[0]!.length}, sent {sorted[1]!.length} to a person and rejected {sorted[2]!.length}.</p>
+</div>
+
+<script>
+  import { glide, move, whenSeen } from "../../lib/motion";
+
+  const board = document.querySelector<HTMLElement>(".sorting");
+  if (board) {
+    const marks = [...board.querySelectorAll<HTMLElement>(".marks i")];
+    const row = board.querySelector<HTMLElement>("[data-glide]")!;
+    const status = board.querySelector<HTMLElement>("[role=status]")!;
+    const words = { referee: status.textContent ?? "", tests: board.querySelector(".all")?.textContent?.trim() ?? "" };
+
+    const sort = (by: "tests" | "referee") => {
+      const from = marks.map((mark) => mark.getBoundingClientRect());
+      board.dataset.by = by;
+      status.textContent = words[by];
+      // Every square slides from where it was to where it belongs now.
+      marks.forEach((mark, i) => {
+        const to = mark.getBoundingClientRect();
+        const was = from[i]!;
+        const x = was.x - to.x, y = was.y - to.y;
+        if (x || y) move(mark, { transform: [`translate(${x}px, ${y}px)`, "translate(0px, 0px)"] }, { duration: 0.55, bounce: 0.12, delay: i * 0.012 });
+      });
+    };
+    let chosen = false;
+    row.addEventListener("change", (event) => {
+      chosen ||= event.isTrusted;
+      sort((event.target as HTMLInputElement).value as "tests" | "referee");
+    });
+    const pick = (by: "tests" | "referee") => {
+      const radio = row.querySelector<HTMLInputElement>(`[value=${by}]`)!;
+      radio.checked = true;
+      radio.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    glide(row);
+    // Below the fold it opens on the tests' answer, then sorts itself once when you reach it. If you
+    // have already picked for yourself, it leaves your choice alone.
+    whenSeen(".sorting", 0.5, () => {
+      if (!chosen) pick("referee");
+    });
+    if (board.classList.contains("wait")) pick("tests");
+  }
+</script>
+
+<style>
+  .sorting { padding: clamp(1.25rem, 3vw, 2.5rem); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  .key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; }
+  .key li { display: flex; align-items: center; gap: 0.5rem; }
+  .key i { width: 1.15rem; border-radius: 0.3rem; }
+  i { display: block; aspect-ratio: 1; border-radius: 22%; }
+  .good { background: var(--sky); }
+  .unknown { background: var(--paper); box-shadow: inset 0 0 0 1.5px #a9b8c5; }
+  .bad { background: linear-gradient(45deg, transparent 46%, #fff 46% 54%, transparent 54%) 50% 50% / 56% 56% no-repeat, linear-gradient(-45deg, transparent 46%, #fff 46% 54%, transparent 54%) 50% 50% / 56% 56% no-repeat, var(--ink); }
+
+  .field { container-type: inline-size; --unit: 4.9cqw; --deep: 6; --across: 20; --lane: 34.5cqw; --top: 2.6rem; --rows: 4; }
+  .marks { position: relative; height: calc(var(--top) + var(--rows) * var(--unit)); }
+  .marks i {
+    position: absolute; width: calc(var(--unit) * 0.84);
+    left: calc(var(--g) * var(--lane) + mod(var(--n), var(--deep)) * var(--unit)); top: calc(var(--top) + round(down, var(--n) / var(--deep), 1) * var(--unit));
+  }
+  [data-by="tests"] .marks i { left: calc(mod(var(--i), var(--across)) * var(--unit)); top: calc(var(--top) + round(down, var(--i) / var(--across), 1) * var(--unit)); }
+  .lane { position: absolute; top: 0; left: calc(var(--g, 0) * var(--lane)); transition: opacity 0.3s; }
+  [data-by="tests"] .one, [data-by="referee"] .all { opacity: 0; }
+
+  @media (max-width: 44rem) {
+    .field { --unit: 7.9cqw; --deep: 4; --across: 12; --top: 3.4rem; --rows: 6; }
+    .lane { font-size: 0.9375rem; line-height: 1.3; max-width: 29cqw; }
+    .all { max-width: none; }
+  }
+</style>

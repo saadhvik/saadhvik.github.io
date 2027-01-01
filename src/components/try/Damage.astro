@@ -1,0 +1,138 @@
+---
+// Orbit-8 itself, running on the visitor's own device. See lib/orbit8.ts.
+import Panel from "./Panel.astro";
+import { labels, undamaged } from "../../lib/orbit8";
+import { results, percent } from "../../lib/results";
+const at = (line: { ber: number; accuracy: number }[]) => percent(line.find((point) => point.ber === 1e-4)!.accuracy);
+const { orbit } = results;
+const right = undamaged.filter((answer, i) => answer === labels[i]).length;
+---
+
+<Panel title="Damage its memory" class="hurt">
+  <p class="intro">This is the real model, and it runs right here in your browser. Flip some of the bits it’s stored in, as radiation would, and watch it read 100 photos again. A photo goes dark when it gets it wrong.</p>
+  <div class="tools">
+    <fieldset class="segments" data-glide>
+      <legend class="hidden">Which model?</legend>
+      <label><input type="radio" name="memory" value="compact" checked /><span>Orbit-8</span></label>
+      <label><input type="radio" name="memory" value="full" /><span>Full precision</span></label>
+    </fieldset>
+    <label class="amount"><span>Flip 1 bit in</span>
+      <select name="chance"><option value="0.00001">100,000</option><option value="0.0001" selected>10,000</option><option value="0.001">1,000</option></select>
+    </label>
+    <button class="button" type="button" data-go>Flip the bits</button>
+  </div>
+  <div class="sheet" style="--sheet:url(/try/photos.webp)" data-photos="/try/photos.webp" data-weights="/try/orbit8.bin">
+    <div class="grid" role="img" aria-label="One hundred satellite photos from the model’s test set">
+      {labels.map((label, i) => <i class:list={{ lost: undamaged[i] !== label }} style={`--x:${(Math.floor(i / 5) / 19) * 100}%;--y:${((i % 5) / 4) * 100}%;--c:${Math.floor(i / 5)};--r:${i % 5}`} />)}
+    </div>
+    <p class="say" role="status"><strong data-count>{right}</strong>{" "}<span data-say>of 100 right, before any damage</span></p>
+  </div>
+  <p class="more" data-more></p>
+  <p class="note small quiet">“Full precision” is the same model, stored with four times as many bits. Every press picks new bits, so no two runs match. In my full test, at 1 in 10,000 on {orbit.tiles.toLocaleString("en-US")} photos, Orbit-8 got {at(orbit.compact)} right and full precision got {at(orbit.full)}. Photos: EuroSAT, made with Copernicus Sentinel data.</p>
+</Panel>
+
+<script>
+  import { best, bitsIn, damage, labels, nameOf, photos, score, side, undamaged, type Memory } from "../../lib/orbit8";
+  import { glide, move } from "../../lib/motion";
+
+  const panel = document.querySelector<HTMLElement>(".hurt")!;
+  const find = <T extends HTMLElement = HTMLElement>(selector: string) => panel.querySelector<T>(selector)!;
+  const tiles = [...panel.querySelectorAll<HTMLElement>(".grid i")];
+  const go = find<HTMLButtonElement>("[data-go]"), count = find("[data-count]"), say = find("[data-say]"), more = find("[data-more]");
+  const { photos: sheet, weights: numbersAt } = find(".sheet").dataset as Record<"photos" | "weights", string>;
+  glide(find("[data-glide]"));
+
+  let ready: Promise<{ weights: Float32Array; dots: Uint8ClampedArray[] }> | undefined;
+  async function load() {
+    const get = async (address: string) => {
+      const reply = await fetch(address);
+      if (!reply.ok) throw new Error(`${reply.status} for ${address}`);
+      return reply;
+    };
+    const [numbers, picture] = await Promise.all([
+      get(numbersAt).then((reply) => reply.arrayBuffer()),
+      get(sheet).then((reply) => reply.blob()).then((blob) => createImageBitmap(blob)),
+    ]);
+    const canvas = Object.assign(document.createElement("canvas"), { width: picture.width, height: picture.height });
+    const pen = canvas.getContext("2d", { willReadFrequently: true })!;
+    pen.drawImage(picture, 0, 0);
+    return {
+      weights: new Float32Array(numbers),
+      dots: Array.from({ length: photos }, (_, i) => pen.getImageData(Math.floor(i / 5) * side, (i % 5) * side, side, side).data),
+    };
+  }
+
+  /** Lets the page draw between photos, so it never freezes. */
+  const breathe = () => new Promise((done) => (document.hidden ? setTimeout(done) : requestAnimationFrame(done)));
+
+  function explain(answers: number[]) {
+    const wrong = answers.flatMap((answer, i) => (answer === labels[i] ? [] : [`${nameOf(labels[i]!)} read as ${nameOf(answer).toLowerCase()}`]));
+    const counts = Map.groupBy(answers, (answer) => answer);
+    const [same, all] = [...counts].sort((a, b) => b[1].length - a[1].length)[0]!;
+    if (all.length > 80) return `It now calls ${all.length === 100 ? "every photo" : `${all.length} of the photos`} “${nameOf(same).toLowerCase()}”.`;
+    if (!wrong.length) return "Not one mistake this time.";
+    const ranked = [...Map.groupBy(wrong, (words) => words)].sort((a, b) => b[1].length - a[1].length).slice(0, 3);
+    return `Its most common ${wrong.length === 1 ? "mistake" : "mistakes"}: ${ranked.map(([words, times]) => (times.length > 1 ? `${words} (${times.length} times)` : words)).join(", ")}.`;
+  }
+
+  go.addEventListener("click", async () => {
+    const memory = find<HTMLInputElement>("[name=memory]:checked").value as Memory;
+    const chance = Number(find<HTMLSelectElement>("[name=chance]").value);
+    go.disabled = true;
+    more.textContent = "";
+    say.textContent = "loading the model, 1.6 MB";
+    count.textContent = "";
+    try {
+      const { weights, dots } = await (ready ??= load());
+      const hurt = damage(weights, memory, chance);
+      say.textContent = `of 100 right so far`;
+      count.textContent = "0";
+      for (const tile of tiles) tile.className = "wait";
+      const answers: number[] = [];
+      let right = 0, since = performance.now();
+      for (const [i, tile] of tiles.entries()) {
+        const answer = best(score(hurt.weights, dots[i]!));
+        answers.push(answer);
+        const good = answer === labels[i];
+        right += Number(good);
+        tile.className = good ? "" : "lost";
+        if (performance.now() - since < 14) continue;
+        count.textContent = String(right);
+        await breathe();
+        since = performance.now();
+      }
+      count.textContent = String(right);
+      say.textContent = `of 100 right, after ${hurt.flipped.toLocaleString("en-US")} of its ${(bitsIn(memory) / 1e6).toFixed(1)} million bits flipped`;
+      more.textContent = explain(answers);
+      move(count, { transform: ["scale(1.25)", "scale(1)"] }, { duration: 0.4, bounce: 0.3 });
+    } catch {
+      ready = undefined;
+      say.textContent = "The model didn’t load. Try again, or see the saved results below.";
+      tiles.forEach((tile, i) => (tile.className = undamaged[i] === labels[i] ? "" : "lost"));
+    }
+    go.disabled = false;
+  });
+</script>
+
+<style>
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin-top: 1.5rem; }
+  .amount { display: flex; align-items: center; gap: 0.7rem; }
+  .amount select { width: auto; }
+  .button:disabled { opacity: 0.45; cursor: default; }
+  .sheet { margin-top: 1.35rem; border-radius: calc(var(--round) * 0.7); overflow: clip; background: var(--ink); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(20, 1fr); }
+  .grid i { grid-area: calc(var(--r) + 1) / calc(var(--c) + 1); aspect-ratio: 1; background: var(--sheet) var(--x) var(--y) / 2000% 500%; transition: opacity 0.25s; }
+  .grid .wait { opacity: 0.4; }
+  .grid .lost { opacity: 0.07; }
+  .say { display: flex; align-items: baseline; gap: 0.6rem; min-height: 4.2rem; padding: 0.9rem clamp(1.1rem, 2.4vw, 1.75rem); }
+  .say strong { flex: none; font-size: 2.1rem; line-height: 1.1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .say strong:empty { display: none; }
+  .more { min-height: 1.6rem; margin-top: 0.9rem; }
+  p.note { margin-top: 0.4rem; }
+  @media (max-width: 44rem) {
+    .grid { grid-template-columns: repeat(10, 1fr); }
+    .grid i { grid-area: auto; }
+    .segments :global(span) { padding-inline: 0.8rem; }
+    .tools > * { flex-grow: 1; }
+  }
+</style>

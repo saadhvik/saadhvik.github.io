@@ -1,0 +1,89 @@
+---
+// Pick one of the competition's 50 patients and compare what the two searches found.
+import Panel from "./Panel.astro";
+import data from "../../data/try/trials.json";
+import { fits, results, type Patient } from "../../lib/tries";
+const patients = data.patients as unknown as Patient[];
+const titles = data.titles as Record<string, string>;
+const start = 23;
+const first = patients[start]!;
+const short = (note: string) => note.replace(/^(.{0,58})\s.*$/s, "$1").replace(/[.,]?$/, "…");
+const compare = patients.map((patient) => Math.sign(fits(patient.mine) - fits(patient.keyword)));
+const count = (way: number) => compare.filter((c) => c === way).length;
+---
+
+<Panel title="Search for a patient" class="match">
+  <p class="intro">Pick a patient. Each search shows the first 10 trials it found. A blue tick means a medical assessor said the patient fits.</p>
+  <div class="pick">
+    <label class="hidden" for="patient">Patient</label>
+    <select id="patient">{patients.map(({ note }, i) => <option value={i} selected={i === start}>{i + 1}. {short(note)}</option>)}</select>
+    <button class="button plain" type="button" data-next>Another patient</button>
+    <button class="button plain" type="button" data-lost>One where I lost</button>
+  </div>
+  <blockquote><p data-note>{first.note}</p></blockquote>
+  <div class="both" aria-live="polite">
+    {([["keyword", "Keyword search"], ["mine", "My search"]] as const).map(([key, name]) => (
+      <div class={key}>
+        <h3>{name}</h3>
+        <p class="fits"><strong data-count={key}>{fits(first[key])}</strong> of 10 fit</p>
+        <ol data-list={key} set:html={results(first[key], titles)} />
+      </div>
+    ))}
+  </div>
+  <ul class="key small"><li><i class="l2"></i>Fits this patient</li><li><i class="l1"></i>Right illness, but ruled out</li><li><i class="l0"></i>Not relevant</li></ul>
+  <p class="note small quiet">Across all {patients.length} patients, my search finds more trials that fit for {count(1)}, the same number for {count(0)}, and fewer for {count(-1)}. The patients were written for the competition. The trials and the judgments are real.</p>
+</Panel>
+
+<script>
+  import { fits, results, type Patient } from "../../lib/tries";
+  import { move } from "../../lib/motion";
+
+  const panel = document.querySelector<HTMLElement>(".match")!;
+  const picker = panel.querySelector("select")!;
+  const note = panel.querySelector<HTMLElement>("[data-note]")!;
+  // All 50 patients are too much to load for everyone, so they arrive the first time someone picks one.
+  const load = () => import("../../data/try/trials.json").then(({ default: data }) => data as unknown as { patients: Patient[]; titles: Record<string, string> });
+
+  async function show(choose?: (patients: Patient[]) => number) {
+    const { patients, titles } = await load();
+    if (choose) picker.value = String(choose(patients));
+    const patient = patients[Number(picker.value)]!;
+    note.textContent = patient.note;
+    for (const key of ["keyword", "mine"] as const) {
+      panel.querySelector(`[data-count=${key}]`)!.textContent = String(fits(patient[key]));
+      const list = panel.querySelector(`[data-list=${key}]`)!;
+      list.innerHTML = results(patient[key], titles);
+      move(list.querySelectorAll("li"), { opacity: [0, 1], transform: ["translateX(24px)", "translateX(0px)"] }, { each: 0.045, duration: 0.4 });
+    }
+  }
+  picker.addEventListener("change", () => show());
+  panel.querySelector("[data-next]")!.addEventListener("click", () => show((patients) => (Number(picker.value) + 1 + Math.floor(Math.random() * (patients.length - 1))) % patients.length));
+  panel.querySelector("[data-lost]")!.addEventListener("click", () => show((patients) => {
+    const lost = patients.flatMap((patient, i) => (fits(patient.mine) < fits(patient.keyword) ? [i] : []));
+    return lost[(lost.indexOf(Number(picker.value)) + 1) % lost.length]!;
+  }));
+</script>
+
+<style>
+  .pick { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.6rem; margin-top: 1.5rem; }
+  blockquote { margin-top: 1rem; padding: 1.1rem 1.35rem; background: var(--mist); border-radius: 1.4rem; }
+  .both { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.75rem; }
+  .fits { margin-top: 0.2rem; }
+  .fits strong { font-size: clamp(2.2rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.04em; }
+  ol { margin-top: 0.7rem; }
+  ol :global(li) { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.75rem; align-items: start; padding-block: 0.5rem; border-top: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.4; }
+  ol :global(a) { text-decoration: none; }
+  ol :global(a:hover) { text-decoration: underline; }
+  ol :global(.l0), ol :global(.l1) { color: var(--quiet); }
+  .both :global(li i), .key i { width: 1.25rem; height: 1.25rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #a9b8c5; }
+  .both :global(li.l1 i), .key .l1 { background: linear-gradient(90deg, #a9b8c5 50%, transparent 50%); }
+  .both :global(li.l2 i), .key .l2 { box-shadow: none; background: var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231d1d1f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.8 10.4 2.8 2.8 5.6-6'/%3E%3C/svg%3E"); }
+  .key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 1.25rem; }
+  .key li { display: flex; align-items: center; gap: 0.55rem; }
+  @media (max-width: 52rem) {
+    .pick { grid-template-columns: 1fr 1fr; }
+    .pick select { grid-column: 1 / -1; }
+    .pick .button { padding-inline: 0.6rem; }
+  }
+  @media (max-width: 40rem) { blockquote { font-size: 0.9375rem; padding: 0.9rem 1.1rem; } .both { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,25 @@
+---
+// A row of options where one is always picked. Plain radio buttons, so arrow keys work.
+interface Props { name: string; legend: string; options: { value: string; label: string }[]; picked: string; }
+const { name, legend, options, picked } = Astro.props;
+---
+
+<fieldset class="choice">
+  <legend class="small quiet">{legend}</legend>
+  <div class="segments">
+    {options.map(({ value, label }) => (
+      <label><input type="radio" name={name} value={value} checked={value === picked} /><span>{label}</span></label>
+    ))}
+  </div>
+</fieldset>
+
+<script>
+  import { glide } from "../lib/motion";
+  for (const row of document.querySelectorAll<HTMLElement>(".choice > div")) glide(row);
+</script>
+
+<style>
+  .choice { display: none; margin-bottom: 1.75rem; }
+  :global(.js) .choice { display: block; }
+  legend { margin-bottom: 0.5rem; }
+</style>

@@ -1,0 +1,110 @@
+---
+import Figure from "../Figure.astro";
+import { results, source, percent, count } from "../../lib/results";
+const { full, compact } = results.orbit;
+const steps = full.map((point, i) => ({
+  odds: count(Math.round(1 / point.ber)),
+  full: point.accuracy,
+  compact: compact[i]?.accuracy ?? 0,
+  fullFlips: Math.round(point.flips),
+  compactFlips: Math.round(compact[i]?.flips ?? 0),
+}));
+const W = 1000, H = 400, start = 4;
+const x = (i: number) => (i / (steps.length - 1)) * W;
+const y = (share: number) => H - share * H;
+const path = (key: "full" | "compact") => steps.map((step, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(step[key]).toFixed(1)}`).join("");
+const first = steps[start]!;
+---
+
+<Figure title="Flip bits in its memory. See what survives." files={[{ label: "p5_fault_injection.json", href: source("orbit-8", "reports/p5_fault_injection.json") }]}>
+  <div class="flips" data-steps={JSON.stringify(steps)}>
+    <div class="dial">
+      <label for="damage">Bits flipped: <output for="damage">1 in {first.odds}</output></label>
+      <input id="damage" type="range" min="0" max={steps.length - 1} step="1" value={start} aria-valuetext={`1 in ${first.odds}`} />
+      <p class="ends small"><span>1 in {steps[0]?.odds}</span><span>1 in {steps.at(-1)?.odds}</span></p>
+    </div>
+    <div class="plot">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="Accuracy as more bits flip. Orbit-8 stays near 96% up to 1 in 3,333 bits, then falls to 70% at 1 in 333. The full-precision model falls to 22% at 1 in 100,000 and is guessing by 1 in 10,000.">
+        {[0, 0.5, 1].map((share) => <path class="grid" d={`M0 ${y(share)}H${W}`} />)}
+        <path class="full" d={path("full")} />
+        <path class="compact" d={path("compact")} />
+      </svg>
+      <span class="scale small" style="top:0">100%</span><span class="scale small" style="top:50%">50%</span><span class="scale small" style="top:100%">0%</span>
+      <span class="now" style={`left:${(start / (steps.length - 1)) * 100}%`} aria-hidden="true"></span>
+      <span class="ring at-full" style={`left:${(start / (steps.length - 1)) * 100}%;top:${100 - first.full * 100}%`} aria-hidden="true"></span>
+      <span class="disc at-compact" style={`left:${(start / (steps.length - 1)) * 100}%;top:${100 - first.compact * 100}%`} aria-hidden="true"></span>
+    </div>
+    <div class="read">
+      <p><span class="disc"></span> Orbit-8, 8-bit <strong data-out="compact">{percent(first.compact)}</strong> <span class="small quiet"><span data-out="compactFlips">{count(first.compactFlips)}</span> bits flipped</span></p>
+      <p><span class="ring"></span> Full precision <strong data-out="full">{percent(first.full)}</strong> <span class="small quiet"><span data-out="fullFlips">{count(first.fullFlips)}</span> bits flipped</span></p>
+    </div>
+  </div>
+  <p slot="note">
+    Average of 5 runs on {count(results.orbit.tiles)} images it had never seen. Guessing among 10 classes scores about 11%. The 8-bit model is smaller, so
+    fewer of its bits flip, but it also does better at matched numbers of flips.
+  </p>
+</Figure>
+
+<script>
+  interface Step { odds: string; full: number; compact: number; fullFlips: number; compactFlips: number }
+  const figure = document.querySelector<HTMLElement>(".flips");
+  const dial = figure?.querySelector<HTMLInputElement>("input");
+  if (figure && dial) {
+    const steps = JSON.parse(figure.dataset.steps ?? "[]") as Step[];
+    const put = (name: string, words: string) => {
+      const spot = figure.querySelector(`[data-out="${name}"]`);
+      if (spot) spot.textContent = words;
+    };
+    dial.addEventListener("input", () => {
+      const i = Number(dial.value);
+      const step = steps[i];
+      if (!step) return;
+      const left = `${(i / (steps.length - 1)) * 100}%`;
+      const move = (name: string, top?: number) => {
+        const mark = figure.querySelector<HTMLElement>(name);
+        if (!mark) return;
+        mark.style.left = left;
+        if (top !== undefined) mark.style.top = `${100 - top * 100}%`;
+      };
+      move(".now");
+      move(".at-full", step.full);
+      move(".at-compact", step.compact);
+      put("full", `${(step.full * 100).toFixed(1)}%`);
+      put("compact", `${(step.compact * 100).toFixed(1)}%`);
+      put("fullFlips", step.fullFlips.toLocaleString("en-US"));
+      put("compactFlips", step.compactFlips.toLocaleString("en-US"));
+      const words = `1 in ${step.odds}`;
+      figure.querySelector("output")!.textContent = words;
+      dial.setAttribute("aria-valuetext", `${words}. Orbit-8 ${(step.compact * 100).toFixed(1)}%, full precision ${(step.full * 100).toFixed(1)}%`);
+    });
+  }
+</script>
+
+<style>
+  .flips { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: 1.75rem var(--gap); }
+  .dial { grid-column: 1; }
+  label { display: block; font-size: clamp(1.2rem, 1.75vw, 1.55rem); letter-spacing: -0.012em; }
+  output { font-weight: 620; }
+  input { appearance: none; width: 100%; height: 2.75rem; margin: 0.4rem 0 0; background: linear-gradient(#bccbd8 0 0) 50% 50% / 100% 4px no-repeat; cursor: grab; }
+  input::-webkit-slider-thumb { appearance: none; width: 1.9rem; height: 1.9rem; background: var(--paper); border: 0; box-shadow: 0 0 0 1px rgb(20 60 95 / 0.12), 0 3px 10px rgb(20 60 95 / 0.28); border-radius: 50%; }
+  input::-moz-range-thumb { width: 1.9rem; height: 1.9rem; background: var(--paper); border: 0; box-shadow: 0 0 0 1px rgb(20 60 95 / 0.12), 0 3px 10px rgb(20 60 95 / 0.28); border-radius: 50%; }
+  .ends { display: flex; justify-content: space-between; }
+  .plot { grid-column: 1; position: relative; margin-inline: 0; height: clamp(15rem, 30vw, 25rem); margin-block: 1.75rem 0.75rem; }
+  svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  svg path { fill: none; vector-effect: non-scaling-stroke; }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .full { stroke: var(--ink); stroke-width: 2.5; }
+  .compact { stroke: var(--sky); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .scale { position: absolute; left: 0; translate: 0 -100%; }
+  .now { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); }
+  .plot .ring, .plot .disc { position: absolute; translate: -50% -50%; }
+  .now, .plot .ring, .plot .disc { transition: left 0.18s var(--smooth), top 0.18s var(--smooth); }
+  .read { grid-column: 2; grid-row: 2; align-self: center; display: grid; gap: 2rem; }
+  .read p { font-size: 1.1rem; }
+  .read strong { display: block; font-size: clamp(3rem, 6vw, 5.6rem); font-weight: 620; letter-spacing: -0.055em; line-height: 1; }
+  .read .disc, .read .ring { vertical-align: -0.12em; margin-right: 0.35rem; }
+  @media (max-width: 56rem) {
+    .flips { grid-template-columns: minmax(0, 1fr); }
+    .read { grid-column: 1; grid-row: auto; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+// One real taxi ride from the city's public file, drawn as the receipt it would have printed.
+import { results, count } from "../../lib/results";
+interface Props { out?: boolean }
+const { out = false } = Astro.props;
+const { receipt } = results.fixreferee;
+const [day, clock] = receipt.pickup.split(" ") as [string, string];
+const [year, month, date] = day.split("-");
+const time = `${Number(clock.slice(0, 2)) || 12}:${clock.slice(3, 5)} AM`;
+const paid = receipt.charges.filter(({ amount }) => amount > 0);
+---
+
+<div class:list={["receipt", { out }]} data-receipt>
+  <div class="slip">
+    <p class="head">New York City<br />Yellow Taxi</p>
+    <p class="row"><span>{month}/{date}/{year}</span><span>{time}</span></p>
+    <p class="row extra"><span>Distance</span><span>{receipt.miles} mi</span></p>
+    <dl>
+      {paid.map(({ name, amount }) => (
+        <div class:list={["row", { fee: name === "Improvement surcharge" }]}><dt>{name}</dt><dd>{amount.toFixed(2)}</dd></div>
+      ))}
+      <div class="row total"><dt>Total</dt><dd>${receipt.total.toFixed(2)}</dd></div>
+    </dl>
+    <p class="row after"><span>After the AI’s fix</span><span class="mark"><span class="ask">?</span><span class="bad">invalid</span></span></p>
+    <p class="from">Drawn from row {count(receipt.row)} of the city’s public file, {receipt.file}</p>
+    <p class="stamp" aria-hidden="true">Thrown out</p>
+  </div>
+</div>
+
+<style>
+  .receipt { width: min(100%, 22rem); filter: drop-shadow(0 1px 1px rgb(20 60 95 / 0.16)) drop-shadow(0 28px 36px rgb(20 70 110 / 0.24)); rotate: 2.4deg; }
+  .slip {
+    position: relative; padding: 2.1rem 1.6rem 2.6rem; background: linear-gradient(100deg, #fff 60%, #f6f9fb); font: 400 0.9rem/1.35 var(--code); letter-spacing: -0.02em;
+    /* The torn edge at the bottom. */
+    --tooth: 0.7rem;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--tooth) 0.36rem repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 0.35rem) no-repeat;
+    animation: print 1.15s var(--smooth) 0.15s backwards;
+  }
+  .head { text-align: center; font-size: 1.05rem; line-height: 1.3; margin-bottom: 1.3rem; }
+  .row { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.19rem; }
+  dl { margin-block: 0.8rem; padding-block: 0.8rem; border-block: 1px dashed #9aa7b3; }
+  /* Someone went over this line with a highlighter. */
+  .fee { margin-inline: -0.45rem; padding-inline: 0.45rem; background: linear-gradient(177deg, transparent 6%, #bfe2fb 10% 88%, transparent 93%); }
+  .total { font-size: 1.3rem; padding-top: 0.6rem; }
+  .after { align-items: baseline; }
+  .mark { display: grid; justify-items: end; }
+  .mark > * { grid-area: 1 / 1; }
+  .bad { color: var(--red); opacity: 0; }
+  .from { margin-top: 1.3rem; color: var(--quiet); font-size: 0.75rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .stamp {
+    position: absolute; left: 51%; top: 62%; translate: -50% -50%; rotate: -13deg; padding: 0.4rem 0.9rem 0.45rem; white-space: nowrap; opacity: 0;
+    color: var(--red); border: 4px solid; border-radius: 0.5rem; font: 700 2.05rem/1 var(--sans); letter-spacing: -0.02em; mix-blend-mode: multiply;
+  }
+  .out .stamp { opacity: 0.88; }
+  .out .ask { opacity: 0; }
+  .out .bad { opacity: 1; }
+  @keyframes print { from { clip-path: inset(0 0 100% 0); translate: 0 -1.5rem; } to { clip-path: inset(0 0 0 0); } }
+</style>

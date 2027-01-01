@@ -1,0 +1,42 @@
+---
+// Of the first ten trials each search shows, how many the patient can really join, on average.
+import { results } from "../../lib/results";
+const [keyword, , , , medical] = results.trials.stages;
+const searches = [
+  { name: "Keyword search", fits: keyword!.top10 * 10 },
+  { name: "My search", fits: medical!.top10 * 10 },
+];
+---
+
+<div class="topten panel">
+  {searches.map(({ name, fits }, s) => (
+    <div class:list={["list", { mine: s === 1 }]}>
+      <p class="name">{name}</p>
+      <ol aria-hidden="true">
+        {Array.from({ length: 10 }, (_, i) => <li style={`--fill:${Math.max(0, Math.min(1, fits - i))};--w:${[92, 78, 86, 70, 95, 82, 74, 90, 68, 84][i]}%;--n:${i}`}><span></span></li>)}
+      </ol>
+      <p class="score"><strong>{fits.toFixed(1)}</strong> of the top 10 fit the patient</p>
+    </div>
+  ))}
+</div>
+
+<script>
+  import { move, whenSeen } from "../../lib/motion";
+  whenSeen(".topten", 0.45, (panel) => {
+    for (const list of panel.querySelectorAll(".list")) {
+      move(list.querySelectorAll("li span"), { transform: ["scaleX(0)", "scaleX(1)"] }, { each: 0.06, duration: 0.5 });
+    }
+  });
+</script>
+
+<style>
+  .topten { padding: clamp(1.5rem, 4vw, 3rem); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.25rem, 4vw, 3.5rem); align-content: center; }
+  .name { font-weight: 620; margin-bottom: 1rem; }
+  ol { display: grid; gap: 0.5rem; }
+  li { width: var(--w); height: clamp(0.75rem, 1.25vw, 1.05rem); border-radius: 99rem; background: #d9e6f0; overflow: hidden; }
+  li span { display: block; height: 100%; width: calc(var(--fill) * 100%); background: #9cb1c3; transform-origin: 0 50%; }
+  .mine span { background: var(--sky); }
+  .score { margin-top: 1.4rem; line-height: 1.35; }
+  .score strong { display: block; font-size: clamp(2.6rem, 5vw, 4.25rem); line-height: 1; letter-spacing: -0.045em; }
+  .wait li span { transform: scaleX(0); }
+</style>

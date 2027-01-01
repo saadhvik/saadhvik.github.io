@@ -1,0 +1,113 @@
+/* Sky, white and near-black. Sky is for backgrounds and data, blue is only for things you can press. */
+:root {
+  color-scheme: only light;
+  --sky: #64b9f5;
+  --air: #c9e6fb;
+  --mist: #f0f7fc;
+  --paper: #fff;
+  --ink: #1d1d1f;
+  --quiet: #586270;
+  --line: #d3dde6;
+  --blue: #0b6bcb;
+  --green: #1b7a3d;
+  --red: #c8281c;
+  --edge: clamp(1.25rem, 4.6vw, 4rem);
+  --gap: clamp(1.5rem, 4vw, 4rem);
+  --section: clamp(5rem, 11vw, 9.5rem);
+  --round: clamp(1.25rem, 2.2vw, 1.75rem);
+  --sans: "Google Sans Flex Variable", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --code: "Commit Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* Two real springs, sampled. Smooth never overshoots. Snappy does, by a hair, and is for things you press. */
+  --smooth: linear(0, 0.087, 0.256, 0.431, 0.582, 0.701, 0.79, 0.856, 0.902, 0.934, 0.956, 0.97, 0.981, 0.987, 0.992, 0.995, 0.996, 0.998, 1);
+  --snappy: linear(0, 0.085, 0.26, 0.45, 0.618, 0.75, 0.847, 0.914, 0.956, 0.982, 0.996, 1.003, 1.006, 1.006, 1.005, 1.004, 1.003, 1.002, 1.001, 1.001, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body { margin: 0; font: 400 1.0625rem/1.5 var(--sans); color: var(--ink); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; }
+h1, h2, h3 { font-weight: 620; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 4.5vw, 3.75rem); line-height: 1.06; letter-spacing: -0.024em; }
+h3 { font-size: clamp(1.3rem, 1.8vw, 1.5rem); line-height: 1.2; letter-spacing: -0.018em; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; }
+th { font-weight: 400; text-align: left; }
+strong, b { font-weight: 620; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 0.25rem; }
+::selection { background: var(--air); }
+
+.wide { padding-inline: var(--edge); max-width: calc(80rem + 2 * var(--edge)); margin-inline: auto; }
+.lede { font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.42; letter-spacing: -0.008em; }
+.small { font-size: 0.9375rem; line-height: 1.5; letter-spacing: 0; }
+.quiet { color: var(--quiet); }
+.nums { font-variant-numeric: tabular-nums; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A sky that fades to white, used at the top of every page. */
+.dawn { background: linear-gradient(180deg, #a5d6f8 0, #cbe7fb min(14rem, 32%), #ecf6fd min(34rem, 70%), #fff min(52rem, 100%)); }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.875rem; padding: 0.5rem 1.4rem; border: 0; border-radius: 99rem;
+  background: var(--blue); color: var(--paper); font-weight: 560; text-decoration: none; white-space: nowrap; transition: background 0.2s, scale 0.6s var(--snappy);
+}
+.button:hover { background: #095bad; }
+.button.plain { background: rgb(29 45 61 / 0.09); color: var(--ink); }
+.button.plain:hover { background: rgb(29 45 61 / 0.15); }
+.button:active { scale: 0.96; transition-duration: 0.2s, 0.12s; }
+.button:focus-visible { border-radius: 99rem; }
+.link { color: var(--blue); text-decoration: none; }
+.link:hover { text-decoration: underline; }
+
+/* The soft panel every object and chart sits on. */
+.panel { background: var(--mist); border-radius: var(--round); }
+
+/* The two marks used in the charts: a ring for before, a disc for now. */
+.ring, .disc { display: inline-block; width: 1rem; height: 1rem; border-radius: 50%; border: 3px solid var(--ink); background: var(--paper); flex: none; }
+.disc { background: var(--ink); }
+
+/* A row of choices with one white marker that glides between them. See lib/motion.ts. */
+.glides { position: relative; }
+.marker { position: absolute; left: 0; top: 0; border-radius: 99rem; background: var(--paper); box-shadow: 0 1px 2px rgb(29 55 80 / 0.16), 0 3px 10px rgb(29 55 80 / 0.1); transition: translate 0.55s var(--smooth), width 0.55s var(--smooth), height 0.55s var(--smooth); }
+.glides label > input { z-index: 1; }
+.glides label > span { position: relative; }
+.glides label > input:checked + span { background: none !important; box-shadow: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Moving between pages works like a phone. A deeper page slides in over this one, and going back slides it off
+   again. The bar at the top stays where it is. See the script in layouts/Base.astro. */
+@view-transition { navigation: auto; types: push; }
+html:active-view-transition-type(push, back)::view-transition-old(root), html:active-view-transition-type(push, back)::view-transition-new(root) { animation: 0.62s var(--smooth) both; mix-blend-mode: normal; }
+html:active-view-transition-type(push)::view-transition-old(root) { animation-name: shift-left; }
+html:active-view-transition-type(push)::view-transition-new(root) { animation-name: from-right; box-shadow: 0 0 60px rgb(20 60 95 / 0.25); }
+html:active-view-transition-type(back)::view-transition-old(root) { animation-name: to-right; z-index: 1; box-shadow: 0 0 60px rgb(20 60 95 / 0.25); }
+html:active-view-transition-type(back)::view-transition-new(root) { animation-name: from-left; }
+@keyframes from-right { from { transform: translateX(100%); } }
+@keyframes shift-left { to { transform: translateX(-28%); filter: brightness(0.93); } }
+@keyframes to-right { to { transform: translateX(100%); } }
+@keyframes from-left { from { transform: translateX(-28%); filter: brightness(0.93); } }
+::view-transition-group(*) { animation-duration: 0.7s; animation-timing-function: var(--smooth); }
+::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.28s; }
+/* Filtering the project list moves only the projects. The rest of the page stays put. */
+.filtering::view-transition-old(root) { display: none; }
+.filtering::view-transition-new(root) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* The track behind a row of choices. */
+.segments { display: flex; flex-wrap: wrap; width: fit-content; padding: 0.2rem; border-radius: 1.5rem; background: rgb(74 114 148 / 0.14); }
+.segments label { position: relative; }
+.segments input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.segments span { display: flex; align-items: center; min-height: 2.5rem; padding: 0.25rem 1.05rem; border-radius: 99rem; font-weight: 500; }
+.segments input:checked + span { background: var(--paper); box-shadow: 0 1px 3px rgb(29 55 80 / 0.2); }
+.segments input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 1px; }

@@ -1,0 +1,20 @@
+---
+interface Props { title: string; files: { label: string; href: string }[]; }
+const { title, files } = Astro.props;
+---
+
+<figure class="figure wide">
+  <h2>{title}</h2>
+  <div class="body"><slot /></div>
+  <figcaption class="small">
+    <slot name="note" />
+    <p class="quiet">Drawn from {files.map((file, i) => <>{i > 0 && " and "}<a href={file.href}>{file.label}</a></>)}</p>
+  </figcaption>
+</figure>
+
+<style>
+  .figure { padding-block: clamp(3.5rem, 7vw, 6rem); }
+  h2 { max-width: 20ch; font-size: clamp(1.8rem, 3.3vw, 2.75rem); }
+  .body { margin-top: clamp(1.75rem, 3vw, 2.75rem); }
+  figcaption { margin-top: 1.75rem; display: grid; gap: 0.5rem; max-width: 46rem; }
+</style>

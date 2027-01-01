@@ -1,0 +1,20 @@
+---
+// Two invoices from the project's own generator. One purchase, split to stay under a $5,000 approval limit.
+import { Image } from "astro:assets";
+import one from "../../assets/invoice-1.webp";
+import two from "../../assets/invoice-2.webp";
+interface Props { large?: boolean }
+const { large = false } = Astro.props;
+---
+
+<div class:list={["pair", { large }]}>
+  <Image src={one} alt="An invoice for $4,831.15 on purchase order PO-404363" widths={[480, 960]} sizes={large ? "(max-width: 56rem) 80vw, 46vw" : "(max-width: 56rem) 70vw, 22vw"} />
+  <Image src={two} alt="A second invoice, for $829.21, on the same order and the same day" widths={[480, 960]} sizes={large ? "(max-width: 56rem) 80vw, 46vw" : "(max-width: 56rem) 70vw, 22vw"} />
+</div>
+
+<style>
+  .pair { position: relative; display: grid; aspect-ratio: 1.55; }
+  .pair img { grid-area: 1 / 1; width: 82%; border-radius: 0.3rem; box-shadow: 0 0 0 1px rgb(20 60 95 / 0.08), 0 14px 30px -10px rgb(20 70 110 / 0.35); }
+  .pair img:first-child { justify-self: start; rotate: -2.2deg; }
+  .pair img:last-child { justify-self: end; align-self: end; rotate: 1.8deg; }
+</style>

@@ -1,0 +1,17 @@
+---
+import { results, millions } from "../../lib/results";
+const { ordered, gross, net, recognized } = results.northpeak;
+const rungs = [["Ordered", ordered], ["Not cancelled", gross], ["Not returned", net], ["Shipped", recognized]] as const;
+---
+
+<div class="ladder panel" role="img" aria-label="Four correct sales totals for the same orders, from $10.83M ordered to $5.97M shipped">
+  {rungs.map(([name, value]) => <div style={`--v:${value / ordered}`}><b>${millions(value, 2)}</b><span class="small">{name}</span></div>)}
+</div>
+
+<style>
+  .ladder { display: grid; align-content: center; gap: 0.35rem; padding: 1.6rem; aspect-ratio: 1.55; }
+  .ladder div { display: flex; align-items: center; gap: 0.7rem; white-space: nowrap; }
+  .ladder b { width: calc(var(--v) * 62%); padding: 0.35rem 0.75rem; border-radius: 0 0.5rem 0.5rem 0; background: #b5dcf9; }
+  .ladder div:last-child b { background: var(--sky); }
+  b { letter-spacing: -0.02em; }
+</style>

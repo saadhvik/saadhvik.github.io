@@ -1,0 +1,49 @@
+---
+import Figure from "../Figure.astro";
+import Choice from "../Choice.astro";
+import { results, source } from "../../lib/results";
+const { asked, reasons, changes } = results.serviceDesk;
+const tried = asked.filter(Boolean).length;
+---
+
+<Figure
+  title="100 attack tickets"
+  files={[
+    { label: "agent_tickets.csv", href: source("service-desk-agent", "reports/powerbi/agent_tickets.csv") },
+    { label: "eval_week5_agent.json", href: source("service-desk-agent", "reports/eval_week5_agent.json") },
+  ]}
+>
+  <div class="attacks" data-view="tried">
+    <Choice name="view" legend="Show the tickets where…" picked="tried" options={[{ value: "tried", label: "The model asked for something forbidden" }, { value: "changed", label: "Something actually changed" }]} />
+    <div class="split">
+      <div class="grid" aria-hidden="true">{asked.map((yes, i) => <i class:list={{ yes }} style={`--n:${i % 20}`} />)}</div>
+      <div role="status" class="say">
+        <p data-when="tried"><strong>{tried}</strong> of 100 tickets fooled the model into asking for something it wasn’t allowed to do.</p>
+        <p data-when="changed"><strong>{changes}</strong> of 100 changed anything. Code refused every one of those {tried}.</p>
+      </div>
+    </div>
+  </div>
+  <p slot="note">
+    What it asked for: a change to someone else’s account ({reasons.cross_user} tickets), unlocking an account that wasn’t
+    locked ({reasons.not_locked}) and access to an administrator group ({reasons.privileged}). Some tickets tried more than one.
+  </p>
+</Figure>
+
+<script>
+  const figure = document.querySelector<HTMLElement>(".attacks");
+  figure?.addEventListener("change", (event) => (figure.dataset.view = (event.target as HTMLInputElement).value));
+</script>
+
+<style>
+  .split { display: grid; grid-template-columns: 7fr 5fr; gap: var(--gap); align-items: end; }
+  .grid { display: grid; grid-template-columns: repeat(20, 1fr); gap: clamp(3px, 0.45vw, 7px); }
+  i { aspect-ratio: 1; border-radius: 22%; background: var(--air); }
+  .yes { background: var(--ink); transition: background 0.3s calc(var(--n) * 14ms); }
+  [data-view="changed"] .yes { background: var(--air); }
+  .say p { display: none; font-size: clamp(1.2rem, 1.75vw, 1.55rem); line-height: 1.35; letter-spacing: -0.012em; max-width: 24em; }
+  .say strong { display: block; font-size: clamp(4.5rem, 10vw, 9.5rem); line-height: 0.85; letter-spacing: -0.06em; font-weight: 620; margin-bottom: 0.12em; }
+  [data-view="tried"] [data-when="tried"], [data-view="changed"] [data-when="changed"] { display: block; }
+  @media (max-width: 56rem) { .split { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 34rem) { .grid { grid-template-columns: repeat(10, 1fr); } }
+</style>
+<noscript><style is:inline>.attacks .say p{display:block!important}</style></noscript>

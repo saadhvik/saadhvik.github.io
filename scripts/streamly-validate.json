@@ -1,0 +1,70 @@
+{
+ "command": "python -m streamly.attribution.validate",
+ "shares": {
+  "truth": {
+   "google": 0.34,
+   "meta": 0.14,
+   "tiktok": 0.1,
+   "email": 0.28,
+   "referral": 0.14
+  },
+  "first_touch": {
+   "google": 0.21442,
+   "meta": 0.10116,
+   "tiktok": 0.45932,
+   "email": 0.06393,
+   "referral": 0.16117
+  },
+  "last_touch": {
+   "google": 0.16274,
+   "meta": 0.68379,
+   "tiktok": 0.02875,
+   "email": 0.10383,
+   "referral": 0.02089
+  },
+  "linear": {
+   "google": 0.24269,
+   "meta": 0.3716,
+   "tiktok": 0.18822,
+   "email": 0.11208,
+   "referral": 0.08541
+  },
+  "time_decay": {
+   "google": 0.21939,
+   "meta": 0.50691,
+   "tiktok": 0.10198,
+   "email": 0.1172,
+   "referral": 0.05452
+  },
+  "position_based": {
+   "google": 0.20565,
+   "meta": 0.38578,
+   "tiktok": 0.22654,
+   "email": 0.09292,
+   "referral": 0.08911
+  },
+  "markov": {
+   "google": 0.22895,
+   "meta": 0.30846,
+   "tiktok": 0.21582,
+   "email": 0.13495,
+   "referral": 0.11181
+  },
+  "shapley": {
+   "google": 0.32455,
+   "meta": 0.1857,
+   "tiktok": 0.12963,
+   "email": 0.19547,
+   "referral": 0.16465
+  }
+ },
+ "error": {
+  "shapley": 0.039991,
+  "markov": 0.113713,
+  "linear": 0.127927,
+  "time_decay": 0.147558,
+  "position_based": 0.148929,
+  "first_touch": 0.152194,
+  "last_touch": 0.217516
+ }
+}

@@ -1,0 +1,21 @@
+---
+import { results } from "../../lib/results";
+const { shares } = results.streamly;
+const rows = [
+  { who: "Credit it got", share: shares.last_touch.meta },
+  { who: "Credit it earned", share: shares.truth.meta },
+];
+---
+
+<div class="credit-mini panel" role="img" aria-label={`Meta got ${Math.round(rows[0]!.share * 100)}% of the credit and earned ${Math.round(rows[1]!.share * 100)}%`}>
+  {rows.map(({ who, share }, i) => <div style={`--v:${share / 0.7}`} class={i ? "true" : ""}><p class="small">{who}</p><span></span><b>{Math.round(share * 100)}%</b></div>)}
+</div>
+
+<style>
+  .credit-mini { display: grid; align-content: center; gap: 1.1rem; padding: 1.6rem; aspect-ratio: 1.55; }
+  .credit-mini div { display: grid; grid-template-columns: calc(var(--v) * 78%) auto; align-items: center; gap: 0.15rem 0.6rem; }
+  p { grid-column: 1 / -1; }
+  span { height: 2.1rem; border-radius: 0 0.5rem 0.5rem 0; background: #b9c9d6; }
+  .true span { background: var(--sky); }
+  b { font-size: 1.4rem; letter-spacing: -0.03em; }
+</style>

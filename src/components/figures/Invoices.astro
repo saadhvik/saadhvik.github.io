@@ -1,0 +1,65 @@
+---
+import Figure from "../Figure.astro";
+import { results, source, percent, count } from "../../lib/results";
+const { runs, target } = results.invoices;
+const TOP = 0.01;
+const names = [
+  { name: "First version", note: "Missed the limit" },
+  { name: "New method, on new data", note: "Passed" },
+  { name: "Same method, on more new data", note: "Passed" },
+  { name: "After closing the split-invoice gap, on three more new sets", note: "Passed" },
+];
+const at = (rate: number) => (rate / TOP) * 100;
+---
+
+<Figure
+  title="One miss, then three passes on data it had never seen"
+  files={[
+    { label: "router_test.json", href: source("ap-three-way-match", "artifacts/router_test.json") },
+    { label: "split_fix.json", href: source("ap-three-way-match", "artifacts/split_fix.json") },
+  ]}
+>
+  <div class="runs">
+    <p class="limit small" aria-hidden="true">My limit: 0.5%</p>
+    {runs.map((run, i) => (
+      <div class="run">
+        <div class="about">
+          <h3>{names[i]?.name}</h3>
+          <p class="small quiet">{run.paid} of {count(run.bad)} bad invoices paid</p>
+        </div>
+        <div class="track">
+          <span class="line"></span>
+          <span class="target" style={`left:${at(target)}%`}></span>
+          <span class="range" style={`left:${at(run.paid / run.bad)}%;width:${at(run.upper - run.paid / run.bad)}%`}></span>
+          <span class="stop" style={`left:${at(run.upper)}%`}></span>
+          <p class="value small" style={`--x:${at(run.upper) / 100}`}><strong>{percent(run.upper, 2)}</strong> at worst. {names[i]?.note}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+  <p slot="note">
+    Each blue bar runs from the share of bad invoices it paid to the highest true share the data allows, at 95% confidence.
+    The full width is 1%.
+  </p>
+</Figure>
+
+<style>
+  .runs { position: relative; border-bottom: 1px solid var(--line); --side: 34%; padding-top: 2rem; }
+  .limit { position: absolute; top: 0; left: calc(var(--side) + (100% - var(--side)) * 0.5); translate: -50% 0; }
+  .run { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); align-items: center; border-top: 1px solid var(--line); }
+  .about { padding: 1.25rem 1.5rem 1.25rem 0; }
+  h3 { font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
+  .track { position: relative; align-self: stretch; min-height: 6.5rem; }
+  .line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #a9b8c5; }
+  .target { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed var(--ink); }
+  .range { position: absolute; top: 50%; height: 1.1rem; margin-top: -0.55rem; background: var(--sky); border-radius: 0.3rem 0 0 0.3rem; }
+  .stop { position: absolute; top: 50%; width: 3px; border-radius: 3px; height: 1.9rem; margin: -0.95rem 0 0 -2px; background: var(--ink); }
+  .value { position: absolute; top: calc(50% + 1.05rem); left: calc(var(--x) * 100%); translate: calc(var(--x) * -100%) 0; white-space: nowrap; background: var(--paper); padding-inline: 0.35rem; }
+  .value strong { font-size: 1.15rem; font-weight: 620; }
+  @media (max-width: 44rem) {
+    .runs { --side: 0%; }
+    .run { grid-template-columns: minmax(0, 1fr); }
+    .about { padding-bottom: 0; }
+    .track { min-height: 6rem; }
+  }
+</style>
