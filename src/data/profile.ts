@@ -13,15 +13,15 @@ export const profile = {
 
 export const work = [
   {
-    years: "2025 to now",
+    years: "September 2025 to May 2026",
     place: "University of Cincinnati",
     role: "Research assistant",
-    did: "Built PyTorch and scikit-learn models that stand in for a physics simulation. A run went from 8 hours to under a second, and 85% of candidate designs are screened out early. Drift and anomaly checks across more than 200 tables cut out-of-spec records by 25%.",
+    did: "Built PyTorch and scikit-learn models that stand in for a physics simulation. A run went from 8 hours to under a second, and 85% of candidate designs were screened out early. Drift and anomaly checks across more than 200 tables cut out-of-spec records by 25%.",
   },
   {
     years: "May 2024 to July 2025",
     place: "Infosys, Bengaluru",
-    role: "Data scientist and engineer",
+    role: "Data scientist and engineer (intern)",
     did: "Built and deployed a machine learning platform, made of microservices with H2O and NIA, for corporate data scientists to build and train models. Analyzed large datasets in Spark and Hive to improve technician safety.",
   },
   {
