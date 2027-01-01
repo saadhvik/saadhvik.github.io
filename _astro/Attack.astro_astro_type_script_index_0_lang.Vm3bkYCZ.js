@@ -1,0 +1,1 @@
+import{a as e,r as t}from"./motion.CTVi9tEU.js";e(`.attack`,.45,e=>{t(e.querySelectorAll(`blockquote`),{opacity:[0,1],transform:[`scale(0.92)`,`scale(1)`]},{duration:.45,bounce:.2}),t(e.querySelectorAll(`li`),{opacity:[0,1],transform:[`translateY(14px)`,`translateY(0px)`]},{delay:.45,each:.32})});

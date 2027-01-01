@@ -1,0 +1,1 @@
+import{a as e,r as t}from"./motion.CTVi9tEU.js";e(`.topten`,.45,e=>{for(let n of e.querySelectorAll(`.list`))t(n.querySelectorAll(`li span`),{transform:[`scaleX(0)`,`scaleX(1)`]},{each:.06,duration:.5})});

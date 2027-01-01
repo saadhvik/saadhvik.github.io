@@ -1,0 +1,1 @@
+import{n as e}from"./motion.CTVi9tEU.js";for(let t of document.querySelectorAll(`.choice > div`))e(t);
